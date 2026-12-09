@@ -34,3 +34,4 @@ Recovered research sources and associated verification programs. Each entry link
 - [A subset-sum lemma for Fermat exponents](zero-sum-subsets/) gives the cyclic partial-sum proof and checks every applicable multiset through order twelve.
 - [Hofstadter nested sequences as words](hofstadter-nested-words/) records the G, F/M and H discrepancy arguments and the proposed correction frequency.
 - [Planar uniform spanning trees](planar-tree-moments/) gives exact variance and grove identities, plus conditional third-moment and avalanche-tail arguments.
+- [Permanent directions](permanent-directions/) gives an exact radial counterexample and anchored-coordinate monotonicity proofs.
