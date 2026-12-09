@@ -29,3 +29,4 @@ Recovered research sources and associated verification programs. Each entry link
 - [Audits for the quarter-lattice zeta(3), pi^3 attempt](zeta3_pi3_refinement_audit/) — replayed `pearson_audit.py`, `quarter_certificate.py`, `finite_audit.py`, `run_audits.py`.
 - [zeta7 computations](zeta7_computations/).
 - [Randomized Fibonacci moments and coupling](randomized-fibonacci/). Includes an exact enumeration of the sampling histories through n = 10.
+- [Equidistribution and cyclic rank matching](equidistribution/) gives bounded and sublinear displacement characterizations, optimal one-dimensional matching and finite checks.
