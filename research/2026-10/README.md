@@ -35,3 +35,4 @@ Recovered research sources and associated verification programs. Each entry link
 - [Hofstadter nested sequences as words](hofstadter-nested-words/) records the G, F/M and H discrepancy arguments and the proposed correction frequency.
 - [Planar uniform spanning trees](planar-tree-moments/) gives exact variance and grove identities, plus conditional third-moment and avalanche-tail arguments.
 - [Permanent directions](permanent-directions/) gives an exact radial counterexample and anchored-coordinate monotonicity proofs.
+- [Johnson-slice curvature](johnson-slice-curvature/) records equal-block saddles, the tangent trace and the supporting reservoir and swap identities.
