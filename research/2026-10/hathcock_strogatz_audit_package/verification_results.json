@@ -1,0 +1,97 @@
+{
+  "random_trials": 100,
+  "max_green_kernel_absolute_error": 4.7576244254442755e-11,
+  "max_laplace_absolute_error": 1.1657341758564144e-15,
+  "max_cumulant_relative_error": 9.430763332275781e-14,
+  "symbolic_cramer_identity": true,
+  "symbolic_cumulants_orders_1_to_4": [
+    true,
+    true,
+    true,
+    true
+  ],
+  "neutral_quadratic": [
+    {
+      "N": 10,
+      "mean_error": 8.881784197001252e-16,
+      "variance_error": 3.552713678800501e-15,
+      "largest_eigenmean": 3.9364863377456802,
+      "mean": 5.757936507936508,
+      "variance": 16.84267510707987
+    },
+    {
+      "N": 100,
+      "mean_error": 0.0,
+      "variance_error": 0.0,
+      "largest_eigenmean": 5.311509724863995,
+      "mean": 10.364755035279241,
+      "variance": 34.919184540377394
+    },
+    {
+      "N": 400,
+      "mean_error": 1.7763568394002505e-15,
+      "variance_error": 7.105427357601002e-15,
+      "largest_eigenmean": 5.840081292565018,
+      "mean": 13.137359382353015,
+      "variance": 45.979695022435806
+    }
+  ],
+  "neutral_flat_diffusion": [
+    {
+      "N": 30,
+      "max_laplace_error_to_sech": 0.00011484675490128216
+    },
+    {
+      "N": 100,
+      "max_laplace_error_to_sech": 1.0340203643349755e-05
+    },
+    {
+      "N": 400,
+      "max_laplace_error_to_sech": 6.462863423040144e-07
+    },
+    {
+      "N": 1600,
+      "max_laplace_error_to_sech": 4.0405917584029893e-08
+    }
+  ],
+  "joint_mixed_weak_bias_BVP_values": {
+    "0.2": 0.905761431393822,
+    "1.0": 0.6363252551695388,
+    "3.0": 0.31674275671884233
+  },
+  "joint_mixed_weak_bias": [
+    {
+      "N": 30,
+      "max_laplace_error_to_BVP": 8.070306268309624e-05
+    },
+    {
+      "N": 100,
+      "max_laplace_error_to_BVP": 7.264568026854601e-06
+    },
+    {
+      "N": 400,
+      "max_laplace_error_to_BVP": 4.5402549503359424e-07
+    },
+    {
+      "N": 1600,
+      "max_laplace_error_to_BVP": 2.837636897679019e-08
+    }
+  ],
+  "weak_bias_mixed_quadratic_checks": [
+    {
+      "N": 100,
+      "mean_minus_2logN": -0.38245854293568016,
+      "variance_minus_8logN": -11.126021299598339
+    },
+    {
+      "N": 400,
+      "mean_minus_2logN": -0.38758949117583263,
+      "variance_minus_8logN": -11.378088409190958
+    },
+    {
+      "N": 1600,
+      "mean_minus_2logN": -0.3888328913729975,
+      "variance_minus_8logN": -11.454739425095717
+    }
+  ]
+}

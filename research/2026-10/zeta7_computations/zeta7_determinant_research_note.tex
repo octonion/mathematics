@@ -1,0 +1,565 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}\newcommand{\dd}{\,\mathrm d}
+\newcommand{\vp}{v_p}\newcommand{\Gauss}{\mathrm G}
+\DeclareMathOperator{\Span}{Span}
+\title{\texorpdfstring{$\zeta(7)$}{Zeta(7)}: audited determinant extensions\newline and the remaining arithmetic gap}
+\author{Research working note}
+\date{9 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+This note records a proof attempt, not a proof of irrationality of $\zeta(7)$.
+We verify the positive rational functional underlying the determinant approach,
+prove a uniform comparison showing that its leading quadratic analytic rate
+is unchanged when the zeta weight increases by two, and establish an exact
+Schur-complement formulation for additional rational orthogonality conditions.
+A separate periodic matrix has an unconditional coefficient-denominator lower
+bound $\liminf N^{-2}\log c_N\ge21/4$. Exact rational arithmetic and certified
+real evaluations reject the tested direct extensions, including 490 positive
+families with variable matrix dimension and 160 fifth-derivative families.
+These finite computations do not prove an asymptotic impossibility theorem.
+The remaining requirement is a construction whose complete arithmetic
+normalization preserves sufficiently rapid nonzero decay.
+\end{abstract}
+
+\section{Status and the precise proof criterion}
+
+The immediate starting point is the September 2026 determinant construction
+for $\zeta(5)$ \cite{Fauzan,Calegari,Zeta5Lean}. A claimed direct extension to
+$\zeta(7)$ has an explicit error in its outer prime-cost integral: integrating
+the stated local formulas gives $453803/288000$, whereas the paper's table
+gives $-11002997/720000$ \cite{Anand,Issue,ToledoAudit}. We have independently
+checked the relevant piecewise-rational calculation. This invalidates the
+displayed decay argument; it does not disprove irrationality or establish
+that the determinant family can never work.
+
+We do not use the $\zeta(7)$ claim as an input. We also do not infer a theorem
+from any finite numerical scan. The following elementary criterion is the
+target of all the constructions in this note.
+
+\begin{lemma}\label{lem:criterion}
+Suppose $P_n\in\Z[X]$, $\deg P_n\le Cn$, and
+\[
+0<|P_n(\xi)|\le \exp(-cn^2+o(n^2))
+\]
+for constants $c,C>0$ and infinitely many $n$. Then $\xi$ is irrational.
+\end{lemma}
+\begin{proof}
+If $\xi=a/b$ with $a\in\Z$ and $b\in\Z_{>0}$, then
+$b^{\deg P_n}P_n(a/b)$ is a nonzero integer. Thus
+$|P_n(a/b)|\ge b^{-Cn}$, contradicting the quadratic decay.
+\end{proof}
+
+For a nonzero polynomial in $\Q[X]$, ``primitive polynomial'' means its unique
+rational multiple in $\Z[X]$ with relatively prime coefficients and positive
+leading coefficient. We evaluate its absolute value; a positive Gram
+determinant can have a primitive polynomial of either sign at the target.
+Rational changes of basis multiply the determinant by a rational square and
+therefore cannot change this primitive polynomial.
+
+\section{The positive functional and exact isolation}
+
+For an integer $s\ge2$, set
+\[
+ w_s(y)=\frac{2(2\pi)^{s-1}y^s}{(s-1)!}
+          \sum_{\ell\ge1}\ell^{s-1}e^{-2\pi\ell y},\qquad y>0,
+ \quad
+ \mu_s(R)=\int_0^\infty R(y^2)w_s(y)\dd y.
+\]
+The density is strictly positive, tends to $1/\pi$ at zero, and has an
+exponential tail. For $e\ge0$,
+\begin{equation}\label{eq:moments}
+ \mu_s(t^e)=(-1)^e B_{2e+2}
+ \frac{(2e+s)!}{(s-1)!(2e+2)!}\in\Q.
+\end{equation}
+Indeed, termwise integration gives
+$2(2e+s)!\zeta(2e+2)/((s-1)!(2\pi)^{2e+2})$, and Euler's formula gives
+\eqref{eq:moments}. Pr\'evost's Stieltjes transform identity
+\cite{Prevost} gives, for $a>0$,
+\begin{equation}\label{eq:transform}
+ \mu_s\bigl((t+a^2)^{-1}\bigr)
+ =a^{s-1}\zeta(s,a)-\frac1{2a}-\frac1{s-1}.
+\end{equation}
+At an integer $j\ge1$ this becomes
+\begin{equation}\label{eq:pole}
+ \mu_s\bigl((t+j^2)^{-1}\bigr)
+ =j^{s-1}\bigl(\zeta(s)-H_j^{(s)}\bigr)
+       -\frac1{s-1}+\frac1{2j}.
+\end{equation}
+
+In particular, the required $\zeta(7)$ identity is
+\[
+ \mu_7\bigl((t+j^2)^{-1}\bigr)
+ =j^6\bigl(\zeta(7)-H_j^{(7)}\bigr)-\frac16+\frac1{2j}.
+\]
+Define $\mu_{s,X}$ on rational functions with simple negative integer-square
+poles by replacing $\zeta(s)$ with $X$ in \eqref{eq:pole} and retaining
+\eqref{eq:moments} on polynomial parts. Uniqueness of partial fractions
+makes this a well-defined $\Q$-linear map to $\Q[X]_{\le1}$.
+
+Write $D_j(t)=\prod_{a=1}^j(t+a^2)$. For $0\le N<K$, $r\ge1$, and any
+positive matrix size $h$, let
+\begin{equation}\label{eq:gram}
+ W(t)=\frac{D_N(t)^r}{D_K(t)},\qquad
+ G_{s,h}(X)=\bigl[\mu_{s,X}(W t^{i+j})\bigr]_{0\le i,j<h}.
+\end{equation}
+At $X=\zeta(s)$ this is a positive-definite Gram matrix. Its determinant is
+nonzero, and its coefficients are rational. The problem is the size after
+primitive normalization, not isolation or real nonvanishing.
+
+\section{A uniform analytic comparison}\label{sec:comparison}
+
+The following result supplies a quantitative version of the shared-tail
+observation. It applies beyond consecutive square-pole kernels.
+
+\begin{theorem}\label{thm:comparison}
+Let $W=A/D$, where $A$ and $D$ are monic products of real linear factors
+$t+c$ with $c>0$. Put $\alpha=\deg A$, and for $s\ge2$ define
+\[
+ \Delta_{s,h}(W)=\det\left[
+ \int_0^\infty W(y^2)y^{2(i+j)}w_s(y)\dd y
+ \right]_{0\le i,j<h}.
+\]
+Then
+\begin{equation}\label{eq:comparison}
+ [s(s+1)]^{-h}
+ \le\frac{\Delta_{s+2,h}(W)}{\Delta_{s,h}(W)}
+ \le \bigl[4(h+\alpha+s)^2\bigr]^h.
+\end{equation}
+Consequently, if $s$ is fixed and $h,\alpha=O(n)$, then
+\[
+ \log\Delta_{s+2,h}(W)-\log\Delta_{s,h}(W)=O(n\log n).
+\]
+The conclusion allows $W$ itself to depend on $n$.
+\end{theorem}
+
+\begin{proof}
+Put $x=2\pi y$, $u=e^{-x}$, and
+$S_m(u)=\sum_{\ell\ge1}\ell^m u^\ell$. For $m\ge0$,
+\begin{equation}\label{eq:sums}
+ \frac{S_m(u)}{(1-u)^2}\le S_{m+2}(u)
+ \le\frac{(m+1)(m+2)}{(1-u)^2}S_m(u).
+\end{equation}
+For the first inequality, the coefficient of $u^j$ on the left is
+$\sum_{\ell=1}^j(j-\ell+1)\ell^m\le j^{m+2}$.
+For the second, use
+\[
+ (1-u)S_{m+1}(u)
+ =\sum_{j\ge1}\bigl(j^{m+1}-(j-1)^{m+1}\bigr)u^j
+ \le(m+1)S_m(u)
+\]
+twice, as an inequality of positive functions on $0<u<1$.
+Since $1\le x/(1-e^{-x})\le1+x$, \eqref{eq:sums} yields
+\begin{equation}\label{eq:densityratio}
+ \frac1{s(s+1)}\le\frac{w_{s+2}(y)}{w_s(y)}\le(1+2\pi y)^2.
+\end{equation}
+
+The Gram determinant has Andr\'eief's integral representation
+\begin{equation}\label{eq:andreief}
+ \Delta_{s,h}(W)=\frac1{h!}\int_{(0,\infty)^h}
+ \prod_{i<j}(y_i^2-y_j^2)^2
+ \prod_{i=1}^h W(y_i^2)w_s(y_i)\dd y_i.
+\end{equation}
+All integrands are nonnegative. The lower bound follows immediately.
+
+For the upper bound, put $L=h+\alpha+s$, $\varepsilon=1/L$, and
+$a=1-\varepsilon$. The exponential series gives
+\[
+ w_s(ay)\ge a^s e^{\varepsilon x}w_s(y).
+\]
+Moreover,
+\[
+ \sup_{x\ge0}(1+x)^2e^{-\varepsilon x}
+ =4\varepsilon^{-2}e^{-2+\varepsilon}.
+\]
+Therefore
+\[
+ w_{s+2}(y)\le4L^2e^{-2+1/L}a^{-s}w_s(ay).
+\]
+Substitute $z_i=ay_i$ in \eqref{eq:andreief}. The Jacobian and Vandermonde
+contribute $a^{-h-2h(h-1)}$, and
+$W(t/a^2)\le a^{-2\alpha}W(t)$. Consequently the ratio of determinants is
+at most
+\[
+ \left[4L^2e^{-2+1/L}a^{-(2h+2\alpha+s-1)}\right]^h.
+\]
+As $2h+2\alpha+s-1=2L-s-1$ and
+$\log(L/(L-1))\le1/(L-1)$, the logarithm of the additional exponential factor
+is at most
+\[
+ -2+\frac1L+\frac{2L-s-1}{L-1}
+ =\frac1L-\frac{s-1}{L-1}\le0.
+\]
+This proves the stated upper bound.
+\end{proof}
+
+For $s=5$ the lower factor is $30^{-h}$. Thus changing only the weight from
+five to seven supplies no new quadratic decay. Any successful transfer must
+also address the arithmetic or change the kernel or polynomial space.
+The theorem does not prohibit improving an existing nonsharp analytic bound
+for either weight.
+
+\section{Additional rational orthogonality conditions}\label{sec:schur}
+
+The usual choice $h=K-N$ is not forced. Let $P=K-N$, write
+\[
+ D=\prod_{j=N+1}^K(t+j^2),\qquad A=D_N^{r-1},\qquad W=A/D,
+\]
+and set $h=P+d$ with $d\ge0$.
+
+\begin{proposition}\label{prop:schur}
+In the monic triangular basis
+\[
+ 1,t,\ldots,t^{P-1},D,tD,\ldots,t^{d-1}D,
+\]
+the Gram matrix is
+\[
+ \begin{pmatrix}XB+C&E\\E^{\mathsf T}&H\end{pmatrix},
+\]
+where $B,C,E,H$ are rational, $B$ is nonsingular, and $H$ is positive definite.
+For $d>0$,
+\begin{equation}\label{eq:schur}
+ \det G_{s,P+d}(X)
+ =\det H\,\det\bigl(XB+C-EH^{-1}E^{\mathsf T}\bigr).
+\end{equation}
+Its degree in $X$ is exactly $P$. With the empty determinant convention,
+\[
+ [X^P]\det G_{s,P+d}(X)
+ =(-1)^{P(P-1)/2}\det H
+   \prod_{j=N+1}^K j^{s-1}A(-j^2).
+\]
+\end{proposition}
+\begin{proof}
+Products involving one lower basis vector cancel $D$ and hence have rational
+polynomial moments. Explicitly,
+$E_{ij}=\mu_s(A t^{i+j})$ and
+$H_{ab}=\mu_s(AD t^{a+b})$.
+Positivity of $AD$ on the positive axis proves positivity of $H$.
+The coefficient of $X$ in the upper block is the discrete evaluation form
+\[
+ B_{ij}=\sum_{v=N+1}^K
+ \frac{v^{s-1}A(-v^2)}{D'(-v^2)}(-v^2)^{i+j}.
+\]
+Its Vandermonde factorization gives
+$\det B=(-1)^{P(P-1)/2}\prod_{v=N+1}^K v^{s-1}A(-v^2)\ne0$.
+The basis change has determinant one. The standard Schur determinant formula
+now proves every assertion.
+\end{proof}
+
+At $X=\zeta(s)$, adjoining one more rational polynomial direction subtracts
+a rational positive-semidefinite matrix of rank at most one from the Schur
+complement. Its determinant decreases. This is a real analytic improvement,
+but $H^{-1}$ can introduce new denominators. Removing the rational scalar
+$\det H$ does not change the primitive polynomial, so the computation below
+does not charge an artificial normalization for that scalar.
+
+\section{Exact tests of the positive construction}
+
+The computations form every matrix entry in $\Q[X]$, including the full
+polynomial quotient in partial fractions. For $h>P$ they use
+\eqref{eq:schur}; when the $X$ coefficient is invertible they compute the
+characteristic polynomial of $-B^{-1}C$, otherwise they use exact determinant
+interpolation. They clear all coefficient denominators and divide out the
+integer content. Arb ball arithmetic evaluates the resulting integer
+polynomial at $\zeta(7)$, increasing precision until zero is excluded.
+
+The main variable-dimension scan contains 490 cases: $K=16,24,32$; distinct
+choices of $N$ from the integer parts of $K/12,K/8,K/6,K/4,K/3$; numerator
+powers $r=2,3,4,5,6,8,10$; and matrix sizes near
+$(K-N)/2,3(K-N)/4,K-N,5(K-N)/4,3(K-N)/2$.
+Every tested primitive polynomial has absolute value greater than one.
+The smallest log values divided by $K^2$, among the tested choices at each
+fixed $K$, are shown below.
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+$K$&$N$&$r$&$h$&degree&$\log|P(\zeta(7))|$&$\log|P|/K^2$\\
+\midrule
+16&2&6&10&10&140.2467156&0.5478387\\
+24&4&8&10&10&348.5966526&0.6052025\\
+32&8&6&12&12&637.0910052&0.6221592\\
+\bottomrule
+\end{tabular}
+\end{center}
+These rows use different parameter ratios and do not define one asymptotic
+family. They are diagnostics, not lower bounds for all $K$.
+
+Two independently implemented rational engines agree coefficient by
+coefficient on six selected cases, including $h<P$, $h=P$, $h>P$, and a
+$\zeta(5)$ control. Direct full-Hankel calculations also agree with the Schur
+method in six checks. The control $s=5,K=8,N=1,r=6,h=7$ gives
+$\log|P(\zeta(5))|\approx-16.3012$.
+An independent published computational report tests other square-pole
+families and records the same qualitative difficulty \cite{ToledoHankel};
+we distinguish that report's measurements from our own computations.
+
+\section{A proved denominator barrier for a second matrix}
+
+Consider the matrix from the period-one double-integral construction:
+\[
+ M_N=6\zeta(7)I_N+A_N,\qquad
+ (A_N)_{ij}=
+ \begin{cases}
+ -6H_i^{(7)},&i=j,\\
+ \displaystyle\frac{H_j^{(6)}-H_i^{(6)}}{j-i},&i\ne j,
+ \end{cases}
+ \quad 0\le i,j<N.
+\]
+It comes from
+\[
+ (M_N)_{ij}=\frac1{5!}\int_0^1\!\int_0^1
+ \frac{x^iy^j[-\log(xy)]^5}{1-xy}\dd x\dd y.
+\]
+Let $F_N(X)=\det(XI_N+A_N/6)$, and let $c_N$ be the least positive integer
+such that $c_NF_N\in\Z[X]$. Since $F_N$ is monic, this is already primitive.
+
+\begin{theorem}\label{thm:periodic}
+For this particular family,
+\[
+ \liminf_{N\to\infty}\frac{\log c_N}{N^2}\ge\frac{21}{4}.
+\]
+\end{theorem}
+\begin{proof}
+First, every matrix $A_L$ of size $L\ge2$ is nonsingular. Its submatrix on
+indices $1,\ldots,L-1$ has diagonal entries at most $-6$. Its off-diagonal
+entries satisfy, for $1\le i<j$,
+\[
+ 0<(A_L)_{ij}\le\frac1{5i^5(j-i)}.
+\]
+Thus the Frobenius norm of its off-diagonal part is at most
+$\sqrt{2\zeta(10)\zeta(2)}/5<1$. This submatrix is negative definite.
+The initial diagonal entry is zero and its coupling vector is nonzero;
+its Schur complement is strictly positive. Hence $A_L$ is nonsingular.
+
+Let $p>7$ be prime with $p^2>N$. Every entry of $p^7A_N$ is $p$-integral.
+Group indices $i$ by residue modulo $p$. Entries between distinct groups
+vanish modulo $p$. Within a group $i=a+kp$, its reduction is exactly the
+matrix $A_L$ on $k=0,\ldots,L-1$, reduced modulo $p$.
+This follows by retaining only multiples of $p$ in the harmonic sums;
+the off-diagonal denominator contributes one further $p$ precisely within
+the group.
+
+Fix an integer $J\ge2$. For
+$N/(J+1)<p\le N/2$ and sufficiently large $N$, every group has size between
+two and $J+1$. Outside a fixed finite set of primes depending on $J$, its
+reduction is nonsingular. Therefore
+\[
+ v_p(\det(A_N/6))=-7N,\qquad v_p(c_N)\ge7N.
+\]
+For $N/2<p<N$, there are $N-p$ groups of size two and $2p-N$ singletons.
+The size-two block is
+$A_2=\bigl(\begin{smallmatrix}0&1\\1&-6\end{smallmatrix}\bigr)$, of determinant
+$-1$, and each singleton block is zero. In
+$\det(YI+p^7A_N/6)$ the coefficient of $Y^{2p-N}$ is a unit modulo $p$.
+Scaling back shows that the corresponding coefficient of $F_N$ has valuation
+$-14(N-p)$. Thus $v_p(c_N)\ge14(N-p)$.
+
+The prime number theorem now yields
+\begin{align*}
+ \liminf_{N\to\infty}N^{-2}\log c_N
+ &\ge7\left(\frac12-\frac1{J+1}\right)
+       +14\int_{1/2}^1(1-t)\dd t\\
+ &=\frac{21}{4}-\frac7{J+1}.
+\end{align*}
+Let $J\to\infty$.
+\end{proof}
+
+This is a coefficient-denominator theorem, not an asymptotic lower bound
+on $|F_N(\zeta(7))|$. It does not prove that the family is impossible.
+Exact tests give positive normalized log values from modest sizes onward;
+for example at $N=16$, the raw monic log value is about $-657.260$, the
+denominator log is about $1159.462$, and the primitive log value is about
+$502.202$.
+
+\section{A signed fifth-derivative construction}
+
+A distinct route replaces positive square-pole moments by derivatives of
+rational functions with double poles. It is motivated by the simultaneous
+approximation construction in Lai's October preprint \cite{Lai}.
+For integers $K,M,d\ge1$, put
+\[
+ R(t)=(-1)^{dM}\frac{K!^2}{M!^d}
+             \frac{(t-M)_M^d}{(t)_{K+1}^2}.
+\]
+If $dM+2h\le2K+1$, define on products of polynomials of degree less than $h$
+\[
+ \mathcal L(P)=-\frac1{720}\sum_{m=T+1}^{\infty}(RP)^{(5)}(m),\quad T\ge0.
+\]
+Write $RP=\sum_j(A_{1,j}/(t+j)+A_{2,j}/(t+j)^2)$. The degree bound gives
+$\sum_jA_{1,j}=0$, so the entire $\zeta(6)$ contribution vanishes and
+\[
+ \mathcal L_X(P)=\sum_{j=0}^K
+ \left[(X-H_{j+T}^{(7)})A_{2,j}(P)
+       -\frac{H_{j+T}^{(6)}}6A_{1,j}(P)\right].
+\]
+More explicitly,
+\[
+ w_j=\binom Kj^2\binom{M+j}{j}^{d},\qquad
+ g_j=(d+2)H_j-dH_{M+j}-2H_{K-j},
+\]
+\[
+ A_{2,j}(P)=w_jP(-j),\qquad
+ A_{1,j}(P)=w_j\bigl(P'(-j)+g_jP(-j)\bigr).
+\]
+Thus the matrix of $\mathcal L_X(PQ)$ has entries in $\Q[X]_{\le1}$ and
+isolates only $\zeta(7)$. Its $X$ coefficient is a positive discrete Gram
+matrix, hence is nonsingular in the tested size range.
+
+For the choice $K=6n,M=2n,h=3n,d=3,T=0$, an auxiliary-prime argument proves
+nonvanishing under a hypothetical rational value. Namely, for primes
+$q=9m+1$ outside the denominator of that value, put $n=2m$. A Hermite
+interpolation basis at $0,-1,\ldots,-(3m-1)$ gives
+\[
+ v_q\det[\mathcal L_X(t^{i+j})]_{i,j<6m}=-36m
+ \qquad(X\in\Q\text{ fixed and }q\nmid\operatorname{den}(X)).
+\]
+Here is the proof, with all expansions interpreted $q$-adically. Put
+$K=12m$, $M=4m$, and $h=6m$. For $j<q$, the coefficients
+$u_j=-H_j^{(6)}/6$ and $v_j=X-H_j^{(7)}+g_ju_j$ satisfy
+$u_j\in\Z_q$ and $v_j\in q^{-1}\Z_q$. For $j=q+\ell$ with
+$0\le\ell<3m$, direct factorial valuations show $w_j\in\Z_q^\times$, and
+\[
+ u_j=-\frac16q^{-6}+O(1),\qquad
+ g_j=2q^{-1}+O(1),\qquad
+ v_j=-\frac43q^{-7}+O(q^{-6}).
+\]
+These hold because all harmonic indices involved are less than $2q$, and
+exactly one multiple of $q$ occurs in the appropriate upper harmonic sums.
+For the interpolation nodes $0,-1,\ldots,-(3m-1)$, let
+\[
+ F_k(t)=\prod_{\substack{0\le\ell<3m\\\ell\ne k}}
+          \frac{t+\ell}{\ell-k},\qquad c_k=F'_k(-k),
+\]
+\[
+ h_k(t)=(1-2c_k(t+k))F_k(t)^2,\qquad e_k(t)=(t+k)F_k(t)^2.
+\]
+This is the integral Hermite cardinal basis: $h_k$ has value one and
+derivative zero at $-k$, while $e_k$ has value zero and derivative one;
+both jets vanish at all other nodes. Define $P_k=q^3h_k$, $Q_k=q^2e_k$.
+Taylor expansion at $-\ell$ gives
+\begin{align*}
+ P_k(-q-\ell)&=q^3\delta_{k\ell}+O(q^5),&
+ P'_k(-q-\ell)&=O(q^4),\\
+ Q_k(-q-\ell)&=-q^3\delta_{k\ell}+O(q^4),&
+ Q'_k(-q-\ell)&=q^2\delta_{k\ell}+O(q^3).
+\end{align*}
+The matrix of $q\mathcal L_X(PQ)$ in this basis reduces modulo $q$ to
+independent blocks
+\[
+ w_{q+k}\begin{pmatrix}-4/3&7/6\\7/6&-1\end{pmatrix}.
+\]
+Lower-node terms and cross-block terms vanish. Every displayed block has
+determinant $-w_{q+k}^2/36$, a unit. The unscaled Hermite basis has unit
+determinant over $\Z_q$, and the rescalings give change-of-basis determinant
+valuation $15m$. Therefore the original determinant has valuation
+$-6m-2(15m)=-36m$, as claimed. Dirichlet's theorem gives infinitely many
+eligible primes. This is a nonvanishing result; it supplies no favorable
+global denominator estimate.
+
+In 160 exact parameter trials with $d=3,4,6$, $M=1,2,3$, $K\le18$, two
+matrix sizes, and $T=0$ or $M$, every primitive absolute value exceeded one.
+The least $\log|P(\zeta(7))|/h^2$ among these trials was approximately
+$2.37025$ at $(K,M,h,d,T)=(18,1,17,3,0)$.
+Larger checks at the displayed Lai ratios also remained unfavorable.
+These are finite diagnostics and are not an asymptotic theorem.
+
+\section{Arithmetic cautions and a further cancellation test}
+
+\paragraph{An arithmetic budget is not an exact denominator.}
+Extending the existing full-rank limiting budget formulas from weight five
+to seven, with numerator power six and $N/K=\alpha\le1/8$, changes the
+defined budget constant by
+\[
+ \frac{13}{12}-\frac{3\alpha}{2}-\frac{5\alpha^2}{4}.
+\]
+At $\alpha=3/40$ the change is $3701/3840\approx0.9638021$.
+This is an exact algebraic comparison of the explicit extended formulas.
+The complete all-prime weight-seven normalization theorem, including every
+completion and small-prime case, has not been proved in this attempt.
+It would be incorrect to present this budget calculation as such a theorem.
+
+\paragraph{Rational specialization can gain divisibility.}
+For $\Delta(X)=\det G_{7,11}(X)$ with $K=12,N=1,r=6$, the least valuation
+of a coefficient at $p=11$ is $-4$. Direct exact evaluation gives
+\[
+ v_{11}(\Delta(2))=-3,\qquad
+ v_{11}(\Delta(20167/20000))=-3.
+\]
+Thus exact coefficient content alone does not exclude a better argument
+after substituting a hypothetical rational $\zeta(7)$. Bounding that rational
+in a short real interval does not remove this issue. No theorem asserting
+that all possible rationality-dependent cancellations are negligible has
+been established here.
+
+\paragraph{Pairing complementary fractional poles.}
+We also tested a construction outside the consecutive integer-square setup.
+For $q=3,4,6$, let $a_i=i+1/q$, $b_i=i+1-1/q$, and use the positive modifier
+\[
+ W(t)=\sum_{i=0}^{n-1}
+ \left[\frac{a_i^{-6}}{t+a_i^2}+\frac{b_i^{-6}}{t+b_i^2}\right].
+\]
+Choose rational interpolation polynomials $P_i$ that take value $\delta_{ij}$
+at both $-a_j^2$ and $-b_j^2$. The matrix
+$[\mu_7(WP_iP_j)]$ has rational off-diagonal entries. Its diagonal uses only
+$\zeta(7,1/q)+\zeta(7,1-1/q)$, which is a rational multiple of $\zeta(7)$
+for these three conductors. Thus full-rank isolation and positivity survive.
+The exact primitive values for $n=1,2,3,4,6,8$ are much larger than one.
+This particular interpolation implementation is therefore quantitatively
+unpromising; the finite test is not a general prohibition on fractional poles.
+
+\section{What is established and what remains}
+
+The proved structural statements in this note are the analytic comparison,
+the Schur complement and degree theorem, the periodic denominator lower bound,
+and exact isolation with auxiliary-prime nonvanishing for the specified
+fifth-derivative family. Their proofs were checked independently within this
+attempt. The finite computations use exact rational matrices, primitive
+integer polynomials, and certified real evaluations; they establish only
+the statements for the parameters actually tested.
+
+A successful proof still requires either integer polynomials satisfying
+Lemma~\ref{lem:criterion}, or rational determinants under a hypothetical
+rational value whose full arithmetic lower bound contradicts a nonzero real
+upper bound. The present results do not provide that inequality.
+In particular, neither the new comparison theorem nor positive integrals
+alone prove irrationality. Further work should be judged by a favorable
+primitive arithmetic margin, not by raw determinant smallness or an
+unaudited extrapolation of denominator formulas.
+
+\begin{thebibliography}{99}\small
+\bibitem{Fauzan} A. Fauzan, \emph{$\zeta(5)$ is irrational}, initial preprint,
+17 September 2026. \url{https://zenodo.org/records/22826419}.
+\bibitem{Calegari} F. Calegari, \emph{zeta(5) is irrational}, Persiflage,
+24 September 2026.
+\url{https://galoisrepresentations.org/2026/09/24/zeta5-is-irrational/}.
+\bibitem{Zeta5Lean} Contributors to \texttt{mo271/Zeta5}, \emph{Zeta5}, Lean formalization
+and accompanying notes. \url{https://github.com/mo271/Zeta5}.
+\bibitem{Prevost} M. Pr\'evost, \emph{Remainder Pad\'e approximants for the
+Hurwitz zeta function}, Results Math. 74 (2019), article 51;
+\url{https://arxiv.org/abs/1709.05389}.
+\bibitem{Anand} P. Anand, \emph{Zeta 7 is Irrational}, claimed proof, v1,
+23 September 2026. \url{https://zenodo.org/records/22920911}.
+\bibitem{Issue} GitHub user huntrontrakkr, issue 1 on
+\texttt{gmDevi/zeta-7-21-lean}, 3 October 2026.
+\url{https://github.com/gmDevi/zeta-7-21-lean/issues/1}.
+\bibitem{ToledoAudit} C. Toledo, \emph{A claimed proof that $\zeta(7)$ is
+irrational: the inequality it rests on fails}, computational audit.
+\url{https://carlostoledo.co/reports/zeta7-anand.html}.
+\bibitem{ToledoHankel} C. Toledo, \emph{Past $\zeta(5)$: the Hankel method,
+measured}, computational report, accessed 9 October 2026.
+\url{https://carlostoledo.co/reports/zeta-hankel.html}.
+\bibitem{Lai} L. Lai, \emph{The linear independence of $1$, $\zeta(3)$, and
+$\zeta(4)$}, preprint, 5 October 2026.
+\url{https://arxiv.org/abs/2610.06838}.
+\end{thebibliography}
+\end{document}

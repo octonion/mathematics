@@ -1,0 +1,11 @@
+Exact inclusion-exclusion comparisons: 4800
+Maximum absolute discrepancy: 3.723245001446681e-16
+EXACT n=3, r=2: mean=5.607142857143, variance=3.692602040816
+EXACT n=4, r=2: mean=11.930758130758, variance=19.940536860311
+SIM n=8 r=2 count=200000, seed=20261023
+Rao-Blackwell mean=72.37173291, SE=0.04133798
+Rao-Blackwell variance=411.93416960, approximate SE=1.55369266
+Clock sample mean=72.33944654, SE=0.04919460
+Asymptotic mean first=75.77757997, corrected=72.23267227; corrected variance=418.48740391
+INDEPENDENT DP n=3, r=2: mean=5.607142857143, variance=3.692602040816
+INDEPENDENT DP n=4, r=2: mean=11.930758130758, variance=19.940536860310

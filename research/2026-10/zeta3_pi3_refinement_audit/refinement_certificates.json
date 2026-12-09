@@ -1,0 +1,70 @@
+{
+  "constant_certificates": {
+    "U_interval": [
+      "-34567099633621151/40000000000000000",
+      "-432088745420264387/500000000000000000"
+    ],
+    "C_interval": [
+      "5199042390699626549/1000000000000000000",
+      "103980847813992531/20000000000000000"
+    ],
+    "U_less_than": "-108/125",
+    "C_less_than": "26/5",
+    "all_assertions_passed": true
+  },
+  "digits": 3000,
+  "EM_N": 4000,
+  "EM_m": 1000,
+  "zeta_error_units": 1,
+  "finite_primitive_cases": [
+    {
+      "lower_power_of_10": 760,
+      "upper_power_of_10": 761,
+      "absolute_value_greater_than_1": true,
+      "sign": -1,
+      "kind": "identity",
+      "A": 21,
+      "B": 2,
+      "h": 18,
+      "rho": 2,
+      "degree": 18,
+      "max_coefficient_digits": 1373
+    },
+    {
+      "lower_power_of_10": 1045,
+      "upper_power_of_10": 1046,
+      "absolute_value_greater_than_1": true,
+      "sign": -1,
+      "kind": "reverse",
+      "A": 21,
+      "B": 2,
+      "h": 18,
+      "rho": 2,
+      "degree": 18,
+      "max_coefficient_digits": 1399
+    },
+    {
+      "lower_power_of_10": 1031,
+      "upper_power_of_10": 1032,
+      "absolute_value_greater_than_1": true,
+      "sign": -1,
+      "kind": "alternating",
+      "A": 21,
+      "B": 2,
+      "h": 18,
+      "rho": 2,
+      "degree": 18,
+      "max_coefficient_digits": 1388
+    },
+    {
+      "lower_power_of_10": 363,
+      "upper_power_of_10": 364,
+      "absolute_value_greater_than_1": true,
+      "sign": 1,
+      "kind": "compact_rank_one",
+      "h": 8,
+      "rho": 2,
+      "degree": 1
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+x: 1*w^(-1) + 1*w^(-2) blocks: [w, w]
+y: 1*w^(1) + -1 blocks: [w, 1]
+xy: 1 + -1*w^(-2) blocks: [1, w*2]
+Local estimate fails; Gonshor inequality holds for this example.

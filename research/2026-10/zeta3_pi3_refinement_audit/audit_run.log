@@ -1,0 +1,28 @@
+
+RUNNING quarter_certificate.py
+R 69833234720052809597713263422570020328079504492036995517198203621286661672207537934087376257210534848192845541851072850052026056823277292849962388036684899135768109283908023867401543860474893/14030527111985786827182653464329052727911525734697758258619623109716190639988404257722541536789372753718059348618413860573714888037293969734085142807457826617319673130439659726330210296200000 L 8/25 pieces 519 time 0.7225854396820068
+decimal 5.199042390699626
+bound < 5.5 using log2<7/10: True
+
+RUNNING local_profile.py
+ALL PASS 84
+AUX COMPRESSION TESTS 532 ZEROS 6
+[{'p': 11, 'A': 5, 'B': 1, 'd': 1, 'det': 0}, {'p': 23, 'A': 11, 'B': 2, 'd': 2, 'det': 0}, {'p': 71, 'A': 35, 'B': 1, 'd': 16, 'det': 0}, {'p': 139, 'A': 69, 'B': 15, 'd': 5, 'det': 0}, {'p': 239, 'A': 119, 'B': 18, 'd': 24, 'det': 0}, {'p': 271, 'A': 135, 'B': 20, 'd': 28, 'det': 0}]
+
+RUNNING pearson_audit.py
+Passed 325 exact Pearson/normal-index/evaluation-weight checks.
+Singular target cases: [{'p': 71, 'r': 18, 'B': 1, 'd0': 16, 'selected_d': 15, 'selected_h': 33, 'det_mod_p': 58, 'expected_vp': -69, 'target_singular': True}]
+
+RUNNING finite_audit.py
+Passed 160 coefficientwise local estimates and 6 auxiliary valuations.
+[{'A': 11, 'B': 1, 'h': 10, 'rho': 2, 'X': 0, 'p': 23, 'valuation': -22}, {'A': 11, 'B': 1, 'h': 10, 'rho': 2, 'X': 1, 'p': 23, 'valuation': -22}, {'A': 21, 'B': 2, 'h': 18, 'rho': 2, 'X': 0, 'p': 43, 'valuation': -40}, {'A': 21, 'B': 2, 'h': 18, 'rho': 2, 'X': 1, 'p': 43, 'valuation': -40}, {'A': 19, 'B': 3, 'h': 14, 'rho': 1, 'X': 0, 'p': 37, 'valuation': -34}, {'A': 19, 'B': 3, 'h': 14, 'rho': 1, 'X': 1, 'p': 37, 'valuation': -34}]
+
+RUNNING certify_refinements.py
+Constants: {'U_interval': ['-34567099633621151/40000000000000000', '-432088745420264387/500000000000000000'], 'C_interval': ['5199042390699626549/1000000000000000000', '103980847813992531/20000000000000000'], 'U_less_than': '-108/125', 'C_less_than': '26/5', 'all_assertions_passed': True}
+{'lower_power_of_10': 760, 'upper_power_of_10': 761, 'absolute_value_greater_than_1': True, 'sign': -1, 'kind': 'identity', 'A': 21, 'B': 2, 'h': 18, 'rho': 2, 'degree': 18, 'max_coefficient_digits': 1373}
+{'lower_power_of_10': 1045, 'upper_power_of_10': 1046, 'absolute_value_greater_than_1': True, 'sign': -1, 'kind': 'reverse', 'A': 21, 'B': 2, 'h': 18, 'rho': 2, 'degree': 18, 'max_coefficient_digits': 1399}
+{'lower_power_of_10': 1031, 'upper_power_of_10': 1032, 'absolute_value_greater_than_1': True, 'sign': -1, 'kind': 'alternating', 'A': 21, 'B': 2, 'h': 18, 'rho': 2, 'degree': 18, 'max_coefficient_digits': 1388}
+{'lower_power_of_10': 363, 'upper_power_of_10': 364, 'absolute_value_greater_than_1': True, 'sign': 1, 'kind': 'compact_rank_one', 'h': 8, 'rho': 2, 'degree': 1}
+Finished in 2.83660888671875 seconds
+
+All exact audits passed. The target independence theorem remains unproved.

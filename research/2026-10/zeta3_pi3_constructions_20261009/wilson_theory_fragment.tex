@@ -1,0 +1,632 @@
+% Self-contained theory fragment.  The parent document supplies theorem
+% environments, amsmath/amssymb, hyperref, and the two bibliography entries.
+
+\section{A positive Lerch measure and a genuinely common coefficient}
+\label{sec:paired-wilson-theory}
+
+This section records an exact construction and its limitations.  It does not
+prove the irrationality of $\zeta(3)/\pi^3$.  The starting point is the
+Hermite integral and the remainder Pad\'e method discussed by
+Pr\'evost~\cite{prevost}.  The terminating ${}_3F_2$ polynomials used below
+are continuous dual Hahn polynomials, within the Wilson class; this is the
+terminology of~\cite{dlmf-wilson}.
+
+Write
+\[
+ \Phi(-1,3,c)=\sum_{k=0}^{\infty}\frac{(-1)^k}{(k+c)^3}
+ \quad(c>0),
+\]
+\begin{align*}
+ X&=\Phi(-1,3,1)=\frac34\zeta(3),&
+ Y&=\Phi(-1,3,\tfrac12)=\frac{\pi^3}{4},\\
+ \rho&=\frac YX=\frac{\pi^3}{3\zeta(3)}.
+\end{align*}
+Thus irrationality of $\rho$ is equivalent to irrationality of
+$\zeta(3)/\pi^3$.  The elementary bounds $\pi>3$ and
+$\zeta(3)<1+\int_1^\infty x^{-3}\,dx=3/2$ give $\rho>6>4$.
+No irrationality assumption is used in the constructions or sign results
+below.
+
+\subsection{The positive measure and its exact moments}
+
+\begin{proposition}\label{prop:positive-lerch-measure}
+Let $f(x)=\operatorname{csch}(\pi x)$ for $x>0$, and define a measure on
+$[0,\infty)$, in the variable $t=x^2$, by
+\[
+ \mu(F)=\frac12\int_0^\infty F(x^2)x^3 f''(x)\,dx,
+ \qquad
+ d\mu(t)=\frac{t}{4}f''(\sqrt t)\,dt.
+\]
+This is a strictly positive measure with all moments finite.  Its resolvent
+and moments are
+\begin{align}
+ \mu\!\left(\frac1{t+c^2}\right)
+   &=c^2\Phi(-1,3,c)-\frac1{2c},\qquad c>0,
+   \label{eq:lerch-resolvent}\\
+ m_k:=\mu(t^k)
+   &=\frac{(-1)^k(2k+3)(2^{2k+2}-1)B_{2k+2}}2
+    =\frac{(2k+3)(2^{2k+2}-1)|B_{2k+2}|}{2},
+       \qquad k\geq0.
+   \label{eq:lerch-moments}
+\end{align}
+Here $B_{2r}$ are the Bernoulli numbers with $B_2=1/6$.  In particular,
+\[
+ (m_0,m_1,m_2,m_3,m_4)
+   =\frac14(3,5,21,153,1705),
+ \qquad 4m_k\in2\mathbb Z+1 \quad(k\geq0).
+\]
+\end{proposition}
+
+\begin{proof}
+The identity
+\[
+ f''(x)=\pi^2\operatorname{csch}(\pi x)
+                \bigl(1+2\operatorname{csch}^2(\pi x)\bigr)
+\]
+proves positivity.  The density in $dx$ tends to $1/\pi$ at zero and is
+$O(x^3e^{-\pi x})$ at infinity, so all polynomial moments exist.
+The specialization of the Hermite integral to $z=-1,s=3$ is
+\[
+ \Phi(-1,3,c)=\frac1{2c^3}
+  +\int_0^\infty
+      \frac{x(3c^2-x^2)}{(x^2+c^2)^3}f(x)\,dx.
+\]
+For $h(x)=x^3/(x^2+c^2)$ one has
+$h''(x)=2c^2x(3c^2-x^2)/(x^2+c^2)^3$.
+Twice integrating by parts, with vanishing boundary terms, proves
+\eqref{eq:lerch-resolvent}.  This also fixes the derivative order in the
+specialized weight: integrating $f^{(3)}$ from $x$ to infinity gives
+$-f''(x)$, not $-f^{(3)}(x)$.
+
+For the moments, two integrations by parts give
+\[
+ m_k=\frac{(2k+3)(2k+2)}2
+           \int_0^\infty x^{2k+1}\operatorname{csch}(\pi x)\,dx.
+\]
+Expanding $\operatorname{csch}(\pi x)=
+2\sum_{r\geq0}e^{-(2r+1)\pi x}$ and using the usual even zeta evaluation
+yields \eqref{eq:lerch-moments}.  For completeness, von Staudt--Clausen
+says that the denominator of $B_{2k+2}$ is the product of the primes $p$
+with $p-1\mid2k+2$.  Every odd such $p$ divides $2^{2k+2}-1$, so all odd
+denominators cancel.  The remaining $2$-adic valuation is exactly $-2$:
+$v_2(B_{2k+2})=-1$, and the two displayed integer factors are odd.
+Consequently $4m_k$ is an odd integer.
+\end{proof}
+
+Define, for real $y<0$,
+\[
+ g(y)=\mu\!\left(\frac1{1-yt}\right),\qquad
+ \widehat g(y)=\sum_{k\geq0}m_k y^k.
+\]
+The second expression is a \emph{formal} moment series; no convergence of
+that series is asserted.  The exact relation to the Lerch function is
+\begin{equation}\label{eq:g-to-lerch}
+ \Phi(-1,3,c)=\frac1{2c^3}+c^{-4}g(-c^{-2}).
+\end{equation}
+
+\subsection{Continuous dual Hahn denominators and exact Pad\'e-type errors}
+
+\begin{proposition}\label{prop:cdh-normalization}
+For $\alpha\geq0$ and $\beta>0$, put
+\begin{align*}
+ T_j^{\alpha,\beta}(t)
+   &={}_3F_2\!\left(\begin{matrix}-j,\ 1-i\sqrt t,\ 1+i\sqrt t\\
+                              \alpha+1,\ \beta+1\end{matrix};1\right),\\
+ H_{\alpha,\beta}(x)
+   &=\left|\frac{\Gamma(\alpha+ix)\Gamma(\beta+ix)\Gamma(1+ix)}
+                    {\Gamma(2ix)}\right|^2 \quad(x>0).
+\end{align*}
+The first expression is a real polynomial in $t$, independent of the
+choice of square root.  Its leading coefficient is
+\[
+ \kappa_j^{\alpha,\beta}
+   =\frac{(-1)^j}{(\alpha+1)_j(\beta+1)_j},
+\]
+and its orthogonality normalization in the variable $x$ is
+\begin{equation}\label{eq:cdh-general-norm}
+ \int_0^\infty T_j^{\alpha,\beta}(x^2)
+                   T_k^{\alpha,\beta}(x^2)H_{\alpha,\beta}(x)\,dx
+  =\delta_{jk}
+     \frac{2\pi j!\,\Gamma(\alpha+1)\Gamma(\beta+1)
+                          \Gamma(\alpha+\beta+j)}
+          {(\alpha+1)_j(\beta+1)_j}.
+\end{equation}
+In particular, with $V_j=T_j^{\alpha,1}$,
+\begin{align}
+ V_j(t)&=\sum_{k=0}^j
+    \frac{(-1)^k\binom jk\prod_{r=1}^k(r^2+t)}
+         {(\alpha+1)_k(k+1)!},\qquad
+ \kappa_j=\frac{(-1)^j}{(\alpha+1)_j(j+1)!},
+       \label{eq:V-explicit}\\
+ h_j:=\int_0^\infty V_j(x^2)^2H_{\alpha,1}(x)\,dx
+   &=\frac{2\pi\Gamma(\alpha+1)^2}{j+1}.
+       \label{eq:V-norm}
+\end{align}
+All zeros of $V_j$ are positive, and $V_j(-c^2)>0$ for $c>0$.
+\end{proposition}
+
+\begin{proof}
+These are the standard continuous dual Hahn orthogonality relations with
+parameters $(1,\alpha,\beta)$, divided by
+$(\alpha+1)_j(\beta+1)_j$; see~\cite{dlmf-wilson,prevost}.
+The normalization in \eqref{eq:cdh-general-norm} is for integration in
+$dx$, rather than $dt$ with $t=x^2$.  The terminating series gives the
+leading coefficient and \eqref{eq:V-explicit} directly.  The endpoint
+$\alpha=0$ follows by taking $\alpha\downarrow0$.  Near zero the only
+potential singular factor has the bounded form
+$O(x^2/(\alpha^2+x^2))$, and on the tail the gamma factors give an
+integrable exponential bound uniform for $\alpha$ in a compact interval.
+Thus dominated convergence gives the displayed continuous measure and
+norms, without an additional endpoint atom.
+The positive orthogonality measure has support $(0,\infty)$, so the
+standard zero theorem places all zeros there.  The sign of the leading
+coefficient then gives $V_j(t)>0$ for $t<0$.
+\end{proof}
+
+\begin{proposition}\label{prop:exact-pade-type-error}
+Fix a rational $\alpha\geq0$, an integer $d\geq0$, and an integer $p\geq0$.
+Set
+\[
+ D_d(y)=y^dV_d(1/y),\qquad
+ P_{d+p}(y)=[D_d(y)\widehat g(y)]_{\leq d+p},
+\]
+where brackets mean formal truncation.  These are rational polynomials,
+and for real $y<0$,
+\begin{equation}\label{eq:exact-pade-error}
+ g(y)-\frac{P_{d+p}(y)}{D_d(y)}
+   =\frac{y^{p+1}}{V_d(1/y)}
+       \mu\!\left(\frac{t^{p+1}V_d(t)}{1-yt}\right).
+\end{equation}
+Consequently the rational approximation
+\[
+ \mathcal R_{d,p}(c)=\frac1{2c^3}
+   +c^{-4}\frac{P_{d+p}(-c^{-2})}{D_d(-c^{-2})}
+ \qquad(c>0\text{ rational})
+\]
+has the exact error
+\begin{equation}\label{eq:exact-lerch-pade-error}
+ \Phi(-1,3,c)-\mathcal R_{d,p}(c)
+   =\frac{(-1)^{p+1}c^{-2p-6}}{V_d(-c^2)}
+       \mu\!\left(\frac{t^{p+1}V_d(t)}{1+t/c^2}\right).
+\end{equation}
+The denominator $V_d(-c^2)$ is nonzero.
+\end{proposition}
+
+\begin{proof}
+For each monomial of $V_d$, use the finite geometric identity
+\[
+ \frac1{1-yt}=\sum_{r=0}^{M}(yt)^r+
+                   \frac{(yt)^{M+1}}{1-yt}.
+\]
+Integrating these finite identities proves \eqref{eq:exact-pade-error};
+there is no interchange with an infinite moment series.  Equation
+\eqref{eq:g-to-lerch} gives \eqref{eq:exact-lerch-pade-error}, and
+Proposition~\ref{prop:cdh-normalization} gives nonvanishing.  Rationality
+follows from \eqref{eq:lerch-moments} and \eqref{eq:V-explicit}.
+\end{proof}
+
+The finite shift identity
+\begin{equation}\label{eq:finite-lerch-shift}
+ \Phi(-1,3,c_0)=\sum_{k=0}^{n-1}\frac{(-1)^k}{(k+c_0)^3}
+                    +(-1)^n\Phi(-1,3,c_0+n)
+\end{equation}
+turns these into approximations to $X$ and $Y$.  Independently chosen
+denominators do not supply a common integer coefficient for the two
+periods, and the integral in \eqref{eq:exact-lerch-pade-error} has no
+general sign.  The following construction addresses those two specific
+issues.
+
+\subsection{A common coefficient and a strict sign}
+
+\begin{proposition}\label{prop:common-q-cdh}
+Let $n\geq0$, $d\geq1$, and fix a rational $\alpha\geq0$.  Put
+\[
+ a=n+1,\qquad b=n+\tfrac12,\qquad x=-a^2<y=-b^2,
+ \qquad \Delta_j=aV_j(x)-bV_j(y),
+\]
+and define
+\[
+ S(t)=\Delta_{d-1}V_d(t)-\Delta_dV_{d-1}(t).
+\]
+Then $S\in\mathbb Q[t]$ has degree exactly $d$, and
+\begin{align}
+ \mathcal D_d(x,y)
+   &:=V_{d-1}(x)V_d(y)-V_d(x)V_{d-1}(y)\not=0,
+       \label{eq:cdh-D}\\
+ \mathcal D_d(x,y)
+   &=\frac{x-y}{d(d+1)(\alpha+d)}
+       \sum_{j=0}^{d-1}(j+1)V_j(x)V_j(y)<0,
+       \label{eq:cdh-CD}\\
+ S(x)&=b\mathcal D_d(x,y),\qquad
+ S(y)=a\mathcal D_d(x,y).
+       \label{eq:S-evals}
+\end{align}
+In particular,
+\begin{equation}\label{eq:genuine-common-q}
+ aS(-a^2)=bS(-b^2)\ne0,\qquad
+ q:=a^2S(-a^2)^2=b^2S(-b^2)^2>0.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The Christoffel--Darboux formula with the leading coefficients
+$\kappa_j$ and norms $h_j$ in
+\eqref{eq:V-explicit}--\eqref{eq:V-norm} reads
+\[
+ \sum_{j=0}^{d-1}\frac{V_j(x)V_j(y)}{h_j}
+  =\frac{\kappa_{d-1}}{\kappa_dh_{d-1}}
+       \frac{V_d(x)V_{d-1}(y)-V_{d-1}(x)V_d(y)}{x-y}.
+\]
+Substitution gives \eqref{eq:cdh-CD}.  Every factor $V_j(x)V_j(y)$ is
+positive, and $x-y<0$, proving the strict sign.  Direct substitution in
+$S$ gives \eqref{eq:S-evals}.  Finally, the product over the positive
+zeros of $V_j$ shows that $cV_j(-c^2)$ is strictly increasing for $c>0$.
+Hence $\Delta_j>0$, including $\Delta_0=a-b>0$, and the coefficient of
+$t^d$ in $S$ is $\Delta_{d-1}\kappa_d\ne0$.
+\end{proof}
+
+\begin{proposition}\label{prop:common-q-errors}
+More generally, let $S\in\mathbb Q[t]$ be any polynomial satisfying
+\eqref{eq:genuine-common-q}.  For $c=a,b$ define
+\[
+ U_c(t)=\frac{S(-c^2)^2-S(t)^2}{t+c^2}\in\mathbb Q[t],\qquad
+ I_c=\mu\!\left(\frac{S(t)^2}{t+c^2}\right)>0,
+ \qquad \sigma=(-1)^n,
+\]
+and put
+\begin{align}
+ R_X&=\sum_{k=0}^{n-1}\frac{(-1)^k}{(k+1)^3}
+       +\sigma\left(\frac1{2a^3}+\frac{\mu(U_a)}q\right),
+       \label{eq:RX}\\
+ R_Y&=\sum_{k=0}^{n-1}\frac{(-1)^k}{(k+1/2)^3}
+       +\sigma\left(\frac1{2b^3}+\frac{\mu(U_b)}q\right).
+       \label{eq:RY}
+\end{align}
+These are rational and have the exact errors
+\begin{equation}\label{eq:common-q-errors}
+ q(X-R_X)=\sigma I_a,\qquad q(Y-R_Y)=\sigma I_b.
+\end{equation}
+Their coupled eliminant has a strict sign:
+\begin{align}
+ J&:=\sigma q(R_Y-\rho R_X)
+    =\rho I_a-I_b
+    =\mu\!\left(S(t)^2
+           \left[\frac{\rho}{t+a^2}-\frac1{t+b^2}\right]\right)>0,
+       \label{eq:positive-coupled-J}\\
+ J&\geq\left(\rho-\frac{a^2}{b^2}\right)I_a
+       \geq(\rho-4)I_a.
+       \label{eq:J-lower}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Polynomial division and \eqref{eq:lerch-resolvent} give
+\[
+ \mu(U_c)=S(-c^2)^2\mu\!\left(\frac1{t+c^2}\right)-I_c
+          =q\Phi(-1,3,c)-\frac{q}{2c^3}-I_c.
+\]
+Together with \eqref{eq:finite-lerch-shift}, this proves
+\eqref{eq:common-q-errors}.  Since $Y=\rho X$, eliminating the two exact
+period terms gives \eqref{eq:positive-coupled-J}.  For $t\geq0$,
+\[
+ \frac{t+a^2}{t+b^2}\leq\frac{a^2}{b^2}\leq4<\rho.
+\]
+The bracket in \eqref{eq:positive-coupled-J} is therefore strictly
+positive, and is at least $(\rho-4)/(t+a^2)$.  The measure is positive
+with infinite support and $S$ is nonzero, so $I_a,I_b,J$ are all
+strictly positive.
+\end{proof}
+
+\subsection{The complete integer-polynomial lattice}
+
+Scaling $S$ by a nonzero rational number leaves $R_X,R_Y$ unchanged and
+multiplies $q,I_a,I_b$ by its square.  Thus it is natural to take a
+primitive integer polynomial $S$.  The next proposition describes all
+integer solutions, whether primitive or not.
+
+\begin{proposition}\label{prop:integer-common-q-lattice}
+Let
+\[
+ a=n+1,\qquad B=2n+1=2b,\qquad C=4n+3=2a+B,
+ \qquad n\geq0,
+\]
+so that $2a-B=1$ and $\gcd(a,B)=1$.  Define
+\[
+ S_0(t)=4t+4a^2+2aB+B^2,\qquad
+ L(t)=(t+a^2)(4t+B^2).
+\]
+An integer polynomial satisfies $aS(-a^2)=bS(-b^2)$ if and only if it
+has the unique representation
+\begin{equation}\label{eq:integer-lattice}
+ S(t)=\ell S_0(t)+L(t)T(t),\qquad
+             \ell\in\mathbb Z,\quad T\in\mathbb Z[t].
+\end{equation}
+Its evaluations and common coefficient are
+\begin{equation}\label{eq:lattice-q}
+ S(-a^2)=BC\ell,\qquad S(-b^2)=2aC\ell,\qquad
+ q=a^2B^2C^2\ell^2.
+\end{equation}
+Thus $q\ne0$ precisely when $\ell\ne0$.
+
+For an integer polynomial with $\ell\ne0$, the quotient polynomials in
+Proposition~\ref{prop:common-q-errors} satisfy
+\begin{equation}\label{eq:U-integrality}
+ U_a\in\mathbb Z[t],\qquad U_b\in4\mathbb Z[t],\qquad
+ \mu(U_a)\in\tfrac14\mathbb Z,\qquad \mu(U_b)\in\mathbb Z.
+\end{equation}
+If $D_B=\operatorname{lcm}(1,2,\ldots,B)$ and $\delta_n=4D_B^3$, then
+\begin{equation}\label{eq:safe-clearing-factor}
+ \delta_n qR_X\in\mathbb Z,\qquad
+ \delta_n qR_Y\in\mathbb Z.
+\end{equation}
+The clearing factor is sufficient; it need not be minimal.
+\end{proposition}
+
+\begin{proof}
+Initially $S(-b^2)\in\mathbb Z[1/2]$.  The equality
+$S(-b^2)=2aS(-a^2)/B$, with $B$ odd and $\gcd(a,B)=1$, forces
+\[
+ S(-a^2)=Bk,\qquad S(-b^2)=2ak
+                  \quad\text{for some }k\in\mathbb Z.
+\]
+Modulo the odd integer $C$, the two evaluation points agree because
+$4a^2-B^2=(2a-B)(2a+B)=C$ and $4$ is invertible modulo $C$.
+Their integral values therefore agree modulo $C$.  Their difference is
+$(B-2a)k=-k$, so $k=C\ell$ for an integer $\ell$.
+
+A direct calculation gives
+$S_0(-a^2)=BC$ and $S_0(-b^2)=2aC$.
+Consequently $S-\ell S_0$ vanishes at both points.  Divide first by the
+monic polynomial $t+a^2$ in $\mathbb Z[t]$.  The resulting integer
+polynomial vanishes at $-B^2/4$; the primitive polynomial $4t+B^2$
+therefore divides it in $\mathbb Z[t]$ by Gauss's lemma.  This proves
+\eqref{eq:integer-lattice}.  The evaluations determine $\ell$ uniquely,
+and then $T$ is unique.  The converse follows by substitution.
+
+The assertion about $U_a$ follows from monic division.  The integer
+polynomial $S(-b^2)^2-S(t)^2$ vanishes at $-B^2/4$, so it is divisible
+in $\mathbb Z[t]$ by $4t+B^2$.  Dividing instead by $t+b^2$ multiplies
+the quotient by $4$, which proves $U_b\in4\mathbb Z[t]$.
+The moment integrality in Proposition~\ref{prop:positive-lerch-measure}
+proves the remaining claims in \eqref{eq:U-integrality}.
+Finally, every integer denominator in the finite sums in
+\eqref{eq:RX}--\eqref{eq:RY}, including the odd denominator $B$ and
+the denominator $a$, divides $D_B$.  Cubing this least common multiple
+and multiplying by $4$ also clears the factors $1/(2a^3)$,
+$1/(2b^3)$ and the quarter-integral moments.  This proves
+\eqref{eq:safe-clearing-factor}.
+\end{proof}
+
+\begin{proposition}\label{prop:endpoint-zero-divisibility}
+In the notation of Proposition~\ref{prop:integer-common-q-lattice}, let
+$r\geq1$.  If $t^r$ divides an integer solution $S$ with lattice
+parameter $\ell$, then
+\begin{equation}\label{eq:zero-divisibility}
+ (aB)^{2r}\mid\ell.
+\end{equation}
+Conversely, for every $\ell$ satisfying \eqref{eq:zero-divisibility},
+there is an integer $T$ in \eqref{eq:integer-lattice} for which
+$t^r\mid S$.  This converse has no prescribed upper bound on the
+degree of $S$.
+\end{proposition}
+
+\begin{proof}
+The following partial fraction identity is exact:
+\[
+ \frac{S_0(t)}{L(t)}
+       =-\frac{B}{t+a^2}+\frac{8a}{4t+B^2}.
+\]
+The coefficient of $t^j$ in its expansion at zero is
+\begin{equation}\label{eq:lattice-Taylor-coefficient}
+ c_j=(-1)^j
+       \frac{(2a)^{2j+3}-B^{2j+3}}{a^{2j+2}B^{2j+2}}.
+\end{equation}
+Its numerator is coprime to $aB$: reduction modulo any prime dividing
+$a$ or $B$ proves this, using that $B$ is odd and $\gcd(a,B)=1$.
+Thus its reduced denominator is exactly $(aB)^{2j+2}$.
+
+Because $L(0)\ne0$, the condition $t^r\mid S$ is equivalent to
+$T\equiv-\ell S_0/L\pmod{t^r}$.  Its first $r$ coefficients can be
+integers precisely when $(aB)^{2r}\mid\ell$, since these denominators
+are nested.  Choosing these coefficients of $T$, and arbitrary
+integral higher coefficients, proves the converse.
+\end{proof}
+
+\paragraph{The other sign of the squared coupling.}
+The lattice above concerns the plus-sign condition used in the tested
+construction.  Equality of the two squares in $q$ also permits
+$aS(-a^2)=-bS(-b^2)$.  That separate branch has the complete
+parametrization
+\[
+ S(t)=\ell S_-(t)+L(t)T(t),\qquad
+ S_-(t)=4t+4a^2-2aB+B^2,\qquad
+ \ell\in\mathbb Z,\quad T\in\mathbb Z[t],
+\]
+with
+\[
+ S(-a^2)=-B\ell,\qquad S(-b^2)=2a\ell,\qquad
+ q=a^2B^2\ell^2.
+\]
+Indeed, the initial integrality argument gives evaluations $Bk,-2ak$;
+one subtracts $-kS_-$ and applies the same two polynomial divisions.
+There is no further divisibility by $C$ in this branch.  Endpoint zeros
+still have exactly the same cost $(aB)^{2r}\mid\ell$.  To see this, use
+\[
+ \frac{S_-(t)}{L(t)}
+  =\frac1C\left(\frac B{t+a^2}+\frac{8a}{4t+B^2}\right).
+\]
+Its $t^j$ coefficient is
+\[
+ (-1)^j\frac{(2a)^{2j+3}+B^{2j+3}}
+                    {C a^{2j+2}B^{2j+2}}.
+\]
+The numerator is divisible by $C=2a+B$ because the exponent is odd;
+after division by $C$ it is coprime to $aB$.  The reduced denominator
+is therefore again $(aB)^{2j+2}$.  The positivity argument uses only
+the squared equality and also applies to this branch.  Its coefficient
+formula lacks the factor $C^2$, which changes the resulting lower
+bounds only by a polynomial factor.  This algebraic remark is separate
+from the numerical tests of the plus-sign construction.
+
+\subsection{Endpoint and degree lower bounds}
+
+\begin{proposition}\label{prop:squared-remainder-lower-bounds}
+Let $a\geq1$, let $S\in\mathbb R[t]$ be nonzero of degree $d$, and
+write $s_d$ for its leading coefficient.  For the measure in
+Proposition~\ref{prop:positive-lerch-measure}, put
+\[
+ I_a(S)=\mu\!\left(\frac{S(t)^2}{t+a^2}\right),\qquad
+ H_d^{\rm odd}=\sum_{j=0}^{d}\frac1{2j+1}.
+\]
+Then
+\begin{align}
+ I_a(S)&\geq\frac{S(0)^2}{4a^2H_d^{\rm odd}},
+       \label{eq:endpoint-lower-bound}\\
+ I_a(S)&\geq
+       \frac{s_d^2(2d)!(2d+1)!}{4\cdot16^d a^2}.
+       \label{eq:factorial-lower-bound}
+\end{align}
+Both inequalities apply to arbitrary real polynomials; no arithmetic
+assumption is needed.
+\end{proposition}
+
+\begin{proof}
+Use the endpoint continuous dual Hahn weight
+\[
+ H_*(x)=H_{0,1/2}(x)=4\pi^2x\operatorname{csch}(\pi x).
+\]
+The density comparison is
+\begin{equation}\label{eq:lower-weight-comparison}
+ \frac{\frac12 x^3f''(x)/(x^2+a^2)}{H_*(x)}
+    =\frac{x^2(1+2\operatorname{csch}^2(\pi x))}{8(x^2+a^2)}
+    \geq\frac1{4\pi^2a^2}.
+\end{equation}
+To verify its constant, the partial fraction expansion of $\coth u$
+gives, for $u>0$,
+\[
+ \operatorname{csch}^2u
+ =\frac1{u^2}
+   -2\sum_{k=1}^{\infty}
+       \frac{\pi^2k^2-u^2}{(u^2+\pi^2k^2)^2}
+ \geq\frac1{u^2}-\frac13.
+\]
+Hence
+\[
+ x^2(1+2\operatorname{csch}^2(\pi x))
+     \geq\frac2{\pi^2}+\frac{x^2}{3}
+     \geq\frac{2(x^2+a^2)}{\pi^2a^2},
+\]
+where the last inequality uses $\pi^2a^2\geq6$.  This proves
+\eqref{eq:lower-weight-comparison}.
+
+Put $W_j=T_j^{0,1/2}$.  Proposition~\ref{prop:cdh-normalization} and
+the terminating Chu--Vandermonde identity give
+\begin{align*}
+ W_j(0)&={}_2F_1(-j,1;3/2;1)=\frac1{2j+1},\\
+ \int_0^\infty W_j(x^2)^2H_*(x)\,dx&=\frac{\pi^2}{2j+1},\\
+ \kappa_j^{0,1/2}&=\frac{(-1)^j}{j!(3/2)_j}.
+\end{align*}
+Expanding $S$ in this orthogonal basis and applying Cauchy--Schwarz
+to evaluation at zero yields
+\[
+ \int_0^\infty S(x^2)^2H_*(x)\,dx
+       \geq\frac{\pi^2S(0)^2}{H_d^{\rm odd}}.
+\]
+Orthogonal projection onto the top-degree term also gives
+\[
+ \int_0^\infty S(x^2)^2H_*(x)\,dx
+       \geq\frac{s_d^2\pi^2}{2d+1}
+                     \bigl(d!(3/2)_d\bigr)^2.
+\]
+Combine each estimate with \eqref{eq:lower-weight-comparison}, and
+use $d!(3/2)_d=(2d+1)!/4^d$ for the second one.
+\end{proof}
+
+\begin{proposition}\label{prop:primitive-ratio-obstruction}
+Let $S\in\mathbb Z[t]$ be any solution of
+Proposition~\ref{prop:integer-common-q-lattice} with $\ell\ne0$, and let
+$R_X,R_Y$ be \eqref{eq:RX}--\eqref{eq:RY}.  Clear denominators by any
+positive integer factor and reduce the resulting pair to primitive
+integers $\mathsf A,\mathsf B$ with
+\[
+ \frac{\mathsf A}{\mathsf B}=\frac{R_Y}{R_X}
+                        \quad\text{if }R_X\ne0.
+\]
+In particular, one may divide
+$(\delta_n qR_Y,\delta_n qR_X)$ by its greatest common divisor.
+Set $\varepsilon=I_a/q>0$.  If $R_X\ne0$, then
+\begin{equation}\label{eq:gcd-immune-ratio-bound}
+ |\mathsf B\rho-\mathsf A|\geq
+ \left|\rho-\frac{R_Y}{R_X}\right|
+ =\frac{J}{|qX-\sigma I_a|}
+ \geq(\rho-4)\frac{\varepsilon}{X+\varepsilon}.
+\end{equation}
+If $R_X=0$, the primitive form instead has absolute value $1$.
+Therefore any sequence of these primitive forms tending to zero
+necessarily satisfies $I_a/q\longrightarrow0$.
+
+For a degree-$d$ integer polynomial with leading coefficient $s_d$, a
+necessary condition for this convergence is
+\begin{equation}\label{eq:lattice-factorial-necessary}
+ \frac{s_d^2(2d)!(2d+1)!}
+      {4\cdot16^d a^4B^2C^2\ell^2}\longrightarrow0.
+\end{equation}
+In particular, along $d=n\longrightarrow\infty$ it is necessary that
+\begin{equation}\label{eq:ell-factorial-necessary}
+ \frac{|\ell_n|n^4}{(n!)^2}\longrightarrow\infty.
+\end{equation}
+These are necessary conditions, not sufficient irrationality criteria.
+\end{proposition}
+
+\begin{proof}
+By \eqref{eq:common-q-errors}, $qR_X=qX-\sigma I_a$.  By
+\eqref{eq:positive-coupled-J},
+$|q(R_Y-\rho R_X)|=J$.  Since $\mathsf B$ is a nonzero integer when
+$R_X\ne0$, one has $|\mathsf B|\geq1$.  Equations \eqref{eq:J-lower} and
+$|qX-\sigma I_a|\leq qX+I_a$ prove
+\eqref{eq:gcd-immune-ratio-bound}.  If $R_X=0$, positivity of $J$
+ensures $R_Y\ne0$, and the primitive pair is $(\pm1,0)$.
+The right side of \eqref{eq:gcd-immune-ratio-bound} can tend to zero
+only if $\varepsilon\to0$.
+
+Divide \eqref{eq:factorial-lower-bound} by the exact value of $q$ in
+\eqref{eq:lattice-q} to obtain
+\[
+ \varepsilon\geq
+ \frac{s_d^2(2d)!(2d+1)!}
+      {4\cdot16^d a^4B^2C^2\ell^2}.
+\]
+This proves \eqref{eq:lattice-factorial-necessary}.  For $d=n$,
+Stirling's formula gives
+\[
+ \frac{(2n)!(2n+1)!}{16^n}
+       \sim\frac2\pi(n!)^4,\qquad
+ a^4B^2C^2\sim64n^8.
+\]
+Since the leading coefficient of a nonzero integer polynomial has
+absolute value at least $1$, the displayed lower bound is asymptotically
+at least $(n!)^4/(128\pi n^8\ell_n^2)$, which proves
+\eqref{eq:ell-factorial-necessary}.
+\end{proof}
+
+\paragraph{Scope of the obstruction.}
+For $d$ comparable to $n$, fixing $\ell$ while increasing the degree,
+or allowing $\ell$ to grow too slowly for
+\eqref{eq:lattice-factorial-necessary}, cannot produce primitive forms
+tending to zero.  This conclusion survives arbitrary reduction by a
+common integer factor; it follows from the ratio estimate, rather than
+from an unreduced denominator bound.
+The endpoint estimate gives an additional, different constraint:
+\[
+ \frac{I_a}{q}\geq
+   \frac{S(0)^2}{4a^4B^2C^2\ell^2H_d^{\rm odd}}.
+\]
+When $S(0)\ne0$ is integral, $d=O(n)$, and
+$\log|\ell|=o(n)$, this excludes an exponential decay rate for the raw
+error $I_a/q$.  Making $S$ vanish to order $r$ at the endpoint instead
+requires the exact divisibility $(aB)^{2r}\mid\ell$.
+None of these facts rules out choices with sufficiently large $\ell$,
+or supplies a sharp bound on their remaining primitive content.
+In particular, positivity and nonvanishing have been proved, whereas
+the arithmetic-versus-decay inequality needed for irrationality remains
+unproved.

@@ -1,0 +1,330 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{corollary}[proposition]{Corollary}
+\newtheorem{lemma}[proposition]{Lemma}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\title{Two positive constructions for $\zeta(3)/\pi^3$:\\exact arithmetic and obstructions}
+\author{Research checkpoint}
+\date{9 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We make two proposed constructions explicit: positive Binet Gram determinants
+with square polynomial filters, and paired alternating Hurwitz--Lerch
+approximants from the Wilson class. The second construction has a genuinely
+shared coefficient before denominator clearing and a strictly positive
+eliminant. We determine its full integer polynomial lattice and prove a
+factorial lower bound that obstructs small-height choices independently of
+primitive content reduction. For the Binet construction we determine the
+optimal uniform fixed divisor on the odd-square nodes. All tested primitive
+forms are too large; selected failures are certified by exact rational
+intervals. This is a research checkpoint, not a proof of irrationality or
+an impossibility theorem for all constructions of these kinds.
+\end{abstract}
+
+\section{The precise arithmetic objective}
+Put
+\[
+ h_0=\frac{28\zeta(3)}{\pi^3},\qquad
+ \tau_0=\frac{3\zeta(3)}{\pi^3}=\frac{3h_0}{28}.
+\]
+For a polynomial $Q\in\Z[h]$ of degree at most $N$, rationality
+$h_0=a/b$ and nonvanishing imply $|Q(h_0)|\ge b^{-N}$.
+Thus nonzero primitive polynomials with
+$\log|Q_N(h_0)|\le-\epsilon N^2$ would suffice. For primitive linear
+forms in $\tau_0$, any nonzero values tending to zero would suffice.
+In every computation we clear rational coefficient denominators and then
+divide by the gcd of all integer coefficients. Analytic smallness before
+this operation is not the target estimate.
+
+\section{Positive Binet determinants}
+Let
+\[
+ \mu_B(F)=\int_0^\infty F(x^2)x^3
+       \left(\frac1{e^{2\pi x}-1}\right)''dx.
+\]
+Differentiating Binet's integral and integrating by parts gives
+\[
+ \mu_B\left(\frac1{t+a^2}\right)
+ =a^2\zeta(3,a)-\frac12-\frac1{2a},\qquad
+ \mu_B(t^k)=\frac{2k+3}{2}|B_{2k+2}|.
+\]
+Binet's underlying integral is recorded in \cite{dlmf-binet}; the displayed
+positive functional is the specialization used here.
+
+For a nonzero $S\in\Q[t]$ of degree $d$ and $N\ge1$, set
+\begin{gather*}
+ M=2(N+d+1),\qquad u_m=\frac{2m+5}{4},\qquad x_m=-u_m^2,\\
+ O(t)=\prod_{m=0}^{M-1}(t-x_m),\qquad s_m=\frac1{O'(x_m)},
+ \qquad W(t)=t^2S(t)^2.
+\end{gather*}
+The signs of $s_m$ are $(-1)^m$. Define
+\[
+ U_W(t)=\sum_{m\text{ even}}\frac{s_mW(x_m)}{u_m^2(t+u_m^2)},
+ \qquad
+ V_W(t)=-\sum_{m\text{ odd}}\frac{s_mW(x_m)}{u_m^2(t+u_m^2)}.
+\]
+Partial fractions give
+\[
+ R_{\rho,W}(t)=\rho V_W(t)-U_W(t)
+       =(\rho-1)V_W(t)+\frac{tS(t)^2}{O(t)}>0
+       \qquad(t\ge0,\ \rho>1).
+\]
+Here each parity has $N+d+1$ nodes and $S$ can vanish at at most $d$ of
+them, so $V_W$ is strictly positive.
+
+The two periods are
+\[
+ A_0=\zeta(3,\tfrac14)=28\zeta(3)+\pi^3,\qquad
+ B_0=\zeta(3,\tfrac34)=28\zeta(3)-\pi^3,
+ \qquad \rho_0=\frac{A_0}{B_0}=\frac{h_0+1}{h_0-1}>1.
+\]
+For completeness, an explicit rational matrix is as follows. Write
+$r_m=1/4$ for even $m$ and $r_m=3/4$ for odd $m$, and put
+$\eta_m=\sum_{k=0}^{u_m-r_m-1}(k+r_m)^{-3}\in\Q$.
+For $j\ge0$, define the polynomial
+$T_{j,m}(t)=(t^j-x_m^j)/(t+u_m^2)$ (zero when $j=0$), and set
+\[
+ c_{m,j}=s_mW(x_m)\left[
+    \frac{\mu_B(T_{j,m})}{u_m^2}
+    -x_m^j\left(\eta_m+\frac1{2u_m^2}+\frac1{2u_m^3}\right)
+                         \right].
+\]
+For $0\le i,j<N$ let
+\[
+ J_\rho(i,j)=-\sum_{m\text{ even}}c_{m,i+j}
+                -\rho\sum_{m\text{ odd}}c_{m,i+j},\qquad
+ C_W(i,j)=\sum_{m\text{ even}}s_mW(x_m)x_m^{i+j}.
+\]
+The barycentric identity $\sum_ms_mW(x_m)x_m^{i+j}=0$ gives
+\[
+ \mu_B(R_{\rho,W}t^{i+j})
+       =J_\rho(i,j)+(\rho B_0-A_0)C_W(i,j).
+\]
+Both the Gram matrix at $\rho_0$ and $C_W$ are positive definite. The
+latter is a sum of positive evaluation squares at at least $N+1$
+distinct nodes. Therefore
+\[
+ K_N(h)=(h-1)J_{(h+1)/(h-1)}\in\operatorname{Mat}_N(\Q[h])
+\]
+has affine entries and $\det K_N(h_0)>0$. Its primitive integral
+normalization $Q_N(h)$ has degree at most $N$ and $Q_N(h_0)\ne0$.
+The issue is its size after that normalization.
+
+\subsection{The optimal uniform fixed divisor}
+Scale to $z=16t$; the nodes are $z_m=-(2m+5)^2$.
+
+\begin{proposition}
+For primitive $S\in\Z[z]$ of degree $d$, on the above node window,
+\[
+ \gcd_m S(z_m)\mid D_d,\qquad D_d=4^d(2d)!.
+\]
+The bound is attained by
+\[
+ P_d(z)=\prod_{j=0}^{d-1}\bigl(z+(2j+1)^2\bigr),
+\]
+since
+\[
+ P_d(-(2m+5)^2)=(-1)^dD_d\binom{m+d+2}{2d}.
+\]
+\end{proposition}
+\begin{proof}
+The polynomial $F(m)=S(-(2m+5)^2)$ has degree $2d$. Its gcd on at
+least $2d+1$ consecutive integer arguments equals its fixed divisor on
+all of $\Z$, by the Newton expansion in binomial polynomials.
+Write $S(z)=\sum_{j=0}^db_j(z+25)^j$, where $\gcd_jb_j=1$. Then
+\[
+ F(m)=\sum_{j=0}^db_j(-4)^j[m(m+5)]^j.
+\]
+Composition with a monic nonconstant integer polynomial preserves
+coefficient content: modulo every prime it is an injective substitution
+on the polynomial ring, and the same argument applies successively
+to prime powers. Consequently the coefficient content of $F$ is
+$\gcd_j(4^jb_j)$, which divides $4^d$.
+The fixed divisor of an integer polynomial of degree $r$ divides $r!$
+times its coefficient content. Indeed, divide by its fixed divisor,
+use the integer-valued Newton expansion, and multiply by $r!$ to
+obtain an integer-coefficient polynomial. This proves the upper bound.
+The displayed product identity proves attainment: its binomial values
+have gcd one on all integers, hence also on the prescribed long window.
+\end{proof}
+
+\begin{proposition}
+The polynomials $C_j=P_j/D_j$, $0\le j\le d$, form a $\Z$-basis
+of rational polynomials of degree at most $d$ integer-valued on the
+odd-square node window. In particular, the monic degree-$d$ integer
+polynomials attaining the maximal fixed divisor are exactly
+\[
+ S=P_d+\sum_{j<d}c_j\frac{D_d}{D_j}P_j,\qquad c_j\in\Z.
+\]
+\end{proposition}
+\begin{proof}
+Newton expansion extends integer-valuedness from the long window to
+all integer arguments of $S(-(2m+5)^2)$. At the odd-square arguments
+$a_m=-(2m+1)^2$, $m\ge0$, one has
+\[
+ C_j(a_m)=(-1)^j\binom{m+j}{2j}.
+\]
+This is an integer triangular evaluation matrix with diagonal
+$(-1)^j$, so successive interpolation determines integral coefficients
+in the $C_j$ basis. The monic assertion follows on applying the basis
+description to $S/D_d$ and comparing leading coefficients.
+\end{proof}
+
+A uniform scalar divisor cannot be counted again after primitive
+normalization. Replacing $S$ by $cS$ multiplies the determinant by
+$c^{2N}$ and leaves its primitive polynomial unchanged up to sign.
+The theorem therefore closes the proposed uniform-divisor shortcut.
+It does not control nonuniform node valuations or gcds of matrix minors.
+Likewise, a degree-$d$ node factor erases at most $d$ of the
+$2N+2d+2$ nodes; at least $2N+d+2$ survive. If $O=SO_{\rm rest}$,
+the surviving barycentric weight is
+$S(x_m)/O_{\rm rest}'(x_m)$, so erasing nodes also leaves numerator
+factors and is not a free reduction of dimension.
+
+\input{wilson_theory_fragment.tex}
+
+\section{Exact computations and their scope}
+The supplied Python programs use only the standard library. Polynomial
+coefficients, rational approximants, common denominators and coefficient
+gcds are computed with exact integers and fractions. Logarithmic displays
+are diagnostics; the selected strict inequalities below are independently
+certified with rational intervals.
+
+\subsection{Binet filters}
+The following values are $\log|Q_N(h_0)|/N^2$ for the primitive
+polynomial. Here every filter is expressed in $z=16t$; scalar multiples
+represent the same primitive determinant polynomial.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Filter & $N$ & $\log|Q_N(h_0)|/N^2$\\
+\midrule
+$1$ & 4 & 8.071442\\
+$1$ & 8 & 7.250086\\
+$1$ & 12 & 6.968104\\
+$z+1$ & 8 & 8.498406\\
+$z+25$ & 8 & 8.551151\\
+$z+49$ & 8 & 8.419339\\
+$C_4$ & 8 & 12.717297\\
+$C_4-C_3$ & 8 & 13.702543\\
+$C_4+C_3$ & 8 & 13.512134\\
+$\prod_{j=0}^3(z+(2j+5)^2)$ & 8 & 12.662859\\
+\bottomrule
+\end{tabular}
+\end{center}
+Further integer-valued combinations are included in the JSON results.
+These finite tests show deterioration in the tested filters, not an
+asymptotic impossibility for arbitrary $S$.
+
+The alternating positive measure also admits the original Gram transfer
+using $u_{2j}=2j+1/2$, $u_{2j+1}=2j+1$, so all translations of each
+base shift are even and no alternating tail sign is introduced.
+For $S=1$, the rates $\log|Q_N(h_0)|/N^2$ at $N=2,4,8,12$ are
+$8.389524,8.133929,8.654075,8.570466$. This transfer preserves positivity
+but does not improve the tested arithmetic.
+
+\subsection{Paired and coupled Wilson-class families}
+For two rational approximants $R_X,R_Y$, clear their denominators
+jointly and then reduce the coefficient pair to a primitive form
+$L_n(\tau)=b_n\tau-a_n$. For the coupled family we also clear and
+reduce the full triple $(q,A,B)$ first. Let $Q_n$ denote that positive
+integer common coefficient. The displayed growth rates use natural
+logarithms divided by the tail shift $n$, not $n^2$.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Construction & $n$ & $\log|X-R_X|/n$ & $\log|L_n(\tau_0)|/n$\\
+\midrule
+Independent, $d=n,p=0,\alpha=2$ & 8 & $-4.0436$ & 8.2805\\
+Independent, $d=n,p=0,\alpha=2$ & 32 & $-2.9292$ & 9.7799\\
+Independent, $d=n,p=0,\alpha=2$ & 64 & $-2.7248$ & 10.3296\\
+True Stieltjes Pad\'e, $d=n$ & 8 & $-4.9727$ & 21.4513\\
+True Stieltjes Pad\'e, $d=n$ & 24 & $-4.8681$ & 50.7993\\
+Coupled square, $d=n,\alpha=2$ & 4 & $-3.099087$ & 11.615784\\
+Coupled square, $d=n,\alpha=2$ & 8 & $-3.625065$ & 12.154746\\
+Coupled square, $d=n,\alpha=2$ & 12 & $-3.884638$ & 12.942652\\
+\bottomrule
+\end{tabular}
+\end{center}
+The coupled $\alpha=0$ endpoint choice yields primitive rates
+$11.508073,13.039206,13.791610$ at $n=4,8,12$.
+For the $\alpha=2$ coupled cases the common-coefficient rates
+$\log Q_n/n$ are $14.753316,15.797254,16.838489$.
+
+In the integer lattice described above, the primitive $\alpha=2$
+polynomials have respectively $10,28,47$ decimal digits in $|\ell|$.
+The contents removed from the cleared triples are
+\[
+ G_4=8,\quad G_8=6145155072000,\quad
+ G_{12}=741462913276968960000.
+\]
+Each happens to divide $\ell^2$ in these cases; no universal divisibility
+assertion is made. The residual rates $\log(\ell^2/G_n)/n$ are
+$9.918333,12.076826,13.699231$. Clearing the actual rational correction
+terms adds about $1.5n$ to the logarithmic height. The observed dominant
+cost is the uncancelled part of the squared lattice parameter.
+
+\subsection{Exact rational certificates}
+The checker uses
+\[
+ \pi=16\arctan(1/5)-4\arctan(1/239),\qquad
+ \zeta(3)=\frac52\sum_{k=1}^{\infty}
+       \frac{(-1)^{k-1}}{k^3\binom{2k}{k}}.
+\]
+Consecutive alternating partial sums give exact brackets. It uses
+$230$, $68$, and $527$ terms respectively, bounds the first omitted
+terms before the prefactors by $10^{-324}$, rounds outward to $300$
+decimal places, and evaluates the saved primitive polynomials by exact
+rational interval Horner arithmetic. No numerical logarithm is used
+to certify a sign or inequality. The resulting relative interval widths
+are below $10^{-80}$.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Primitive value & Certified strict lower bound\\
+\midrule
+Binet $N=8,S=1$ & $10^{201}$\\
+Binet $N=12,S=1$ & $10^{435}$\\
+Binet $N=8,S=C_4$ & $10^{353}$\\
+Coupled $\alpha=2,n=4,8,12$ & $10^{20},10^{42},10^{67}$\\
+Coupled $\alpha=0,n=4,8,12$ & $10^{19},10^{45},10^{71}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All nine certified values are positive. Input and coefficient hashes,
+constant brackets, series lengths and rounding rules are recorded in
+\texttt{exact\_enclosure\_certificate.json}. This proves the finite
+normalization failures, while the lower-bound propositions state the
+separate rigorous restrictions on whole subclasses.
+
+\section{Remaining mathematical target}
+The common-coefficient construction supplies rationality of the correction
+terms and unconditional nonvanishing. The full lattice makes the remaining
+problem explicit: choose integer $\ell,T$ in $S=\ell S_0+P_0T$ so that
+the positive remainder is small relative to $q$, and the corresponding
+primitive integer eliminant tends to zero. The factorial lower bound
+forces substantial growth of $\ell$ when the degree grows proportionally
+to the shift. A successful construction would therefore need a proved
+large arithmetic cancellation compatible with that forced scale, or a
+different structure that avoids the squared-polynomial norm cost.
+Neither the tested adjacent-polynomial choices nor true moment-orthogonal
+Pad\'e denominators supply that cancellation.
+
+\begin{thebibliography}{9}
+\bibitem{prevost} M. Pr\'evost,
+\emph{Rational approximation to the Hurwitz--Lerch zeta function},
+arXiv:2606.15132 (2026), \url{https://arxiv.org/abs/2606.15132}.
+\bibitem{dlmf-wilson} NIST Digital Library of Mathematical Functions,
+Sections 18.25--18.26, Wilson class definitions, weights, norms and
+hypergeometric representations,
+\url{https://dlmf.nist.gov/18.25}, \url{https://dlmf.nist.gov/18.26}.
+\bibitem{dlmf-binet} NIST Digital Library of Mathematical Functions,
+Section 5.9, especially equation 5.9.15,
+\url{https://dlmf.nist.gov/5.9}.
+\end{thebibliography}
+\end{document}

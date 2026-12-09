@@ -1,0 +1,112 @@
+ARITHMETIC LEMMAS AND QUALIFICATIONS
+9 October 2026 - no irrationality proof claimed
+
+1. Polynomial-moment integrality
+
+For s=2r+1 and prime p>s, the moments
+
+  mu_s(t^e)=(-1)^e B_(2e+2) (2e+s)!/((s-1)!(2e+2)!)
+
+are p-integral for e<r(p-1)-1. The first excluded index has valuation -1.
+Indeed von Staudt-Clausen gives a Bernoulli denominator only if
+2e+2=j(p-1). In the indicated range 1<=j<=2r-1, so the remaining
+factorial numerator contains (2e+2)+j=jp and cancels it. At j=2r,
+all remaining numerator factors are units. Every moment has valuation
+at least -1. Thus increasing weight five to seven improves this
+polynomial-part threshold; the additional loss is in the harmonic poles.
+
+2. A strong outer-prime bound
+
+Let D_j(t)=product_(1<=a<=j)(t+a^2), h=K-N, and
+
+  Delta_s(X)=det[mu_(s,X)(D_N(t)^m t^(i+j)/D_K(t))]_(i,j<h).
+
+Assume s=2r+1, 2<=m<=s+1, p>s, 2K/3<p<=K, 2N<p,
+2K<p^2, and K+(m-2)N<=r(p-1). Then
+
+  v_p^Gauss(Delta_s)
+       >= -(s+2)(K-p)+m min(N,K-p)-1.                 (A)
+
+Here the Gauss valuation is the least valuation of any coefficient.
+The bound was independently audited within this research attempt.
+
+Proof outline with the essential details.
+Cancel the first N denominator factors. Square classes modulo p can
+contain a,p-a and p+a, with 1<=a<=K-p<p/2 for classes having a high pole.
+The low pole a is removed exactly when a<=N. Group the remaining
+linear factors in each class into Q_c and put P_c=D/Q_c. CRT bases
+P_c q_i with monic successive-degree q_i give a Z_p-unimodular change
+of basis. In a high class use q_0=1 and
+
+  q_i=(t+(p+a)^2)(t+a^2)^(i-1),  i>=1.
+
+Rows i>=1 cancel the high pole. The two low pole functionals are
+congruent mod p because, for odd s,
+
+  H_(p-a)^(s) == H_(a-1)^(s) mod p,
+  phi_s(p-a;X) == phi_s(a;X) mod p.
+
+The divided difference of the remaining low contributions is therefore
+integral. In the q_0q_0 entry, if delta is 1_(a<=N), the high residue
+has valuation m*delta-2 and the high pole functional has valuation -s.
+Scaling this one row by p^(s+2-m*delta) suffices. The zero square class
+contains only j=p and costs one further p, since
+
+  phi_s(p;X) == -1/(2p) mod Z_p[X].
+
+All cross-class terms are polynomials. Their quotient degrees are at
+most K+(m-2)N-2, below the integral threshold from part 1. Summing
+the row costs yields (A). Parity of m is unnecessary locally; even m
+was used in the positive families under discussion.
+
+For identical K,N,m the right sides for s=7 and s=5 differ by
+-2(K-p). Equality in (A) was seen in 32 checked instances, but is NOT
+proved in general.
+
+3. Rational-specialization caution
+
+For s=7,K=12,N=1,m=6,h=11,p=11, exact computation gives
+v_11^Gauss Delta=-4 and
+
+  11^4 Delta(X) == 2X^8+8X^6+10X^5+8X^4+10X^2+7X+3 mod 11.
+
+This polynomial has roots 2,4,5 mod 11. In particular,
+
+  v_11 Delta(2)=-3,
+  v_11 Delta(20167/20000)=-3,
+  v_11 Delta(126/125)=-2.
+
+Thus coefficient-content losses need not persist unchanged at every
+rational argument, even near zeta(7). A general impossibility argument
+would need to control such gains with one rational argument held fixed
+as the size grows. No such theorem is claimed here.
+
+4. Exact identity between extended budget formulas
+
+THIS IS AN IDENTITY OF DEFINED FORMULAS, NOT A FULLY AUDITED ALL-PRIME
+ZETA(7) NORMALIZATION THEOREM.
+
+Keep numerator power m=6 and 0<alpha<=1/8. Put lambda=1-alpha,
+H=1+2alpha and ell(x,z)=floor(x-z)+floor(x+z)+1. With
+b=3ell(alpha*x,z), T=floor(2H*x), e=H*x-T/2,
+q=floor(2x), n_plus=x-q/2, define
+
+  Gamma_s(x)=integral_0^(1/2) (T-b)(T+b-ell(x,z)-s) dz
+             +e(2T-q-s)+(e-n_plus)_+.
+
+Since integral_0^(1/2) ell(u,z) dz=u,
+Gamma_7-Gamma_5=-2lambda*x exactly. Thus the functions R_s after
+subtracting the common scalar normalization satisfy R_7-R_5=2lambda*x.
+The outer formulas implemented in outer_general.py give
+
+  I_7-I_5=5(1+alpha)(1-3alpha)/12.
+
+For A_s(M)=I_s+(s+1)lambda/M+integral_3^M R_s(x)/x^3 dx, this yields
+
+  A_7(M)-A_5(M)=13/12-3alpha/2-5alpha^2/4.
+
+At alpha=3/40 this equals 3701/3840, independently of M.
+The individual outer constants are 129101/96000 (weight five) and
+27071/16000 (weight seven). The generalized completion and small-prime
+arguments needed to turn the entire extended budget into a global
+denominator theorem have not been fully audited in this attempt.

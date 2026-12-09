@@ -1,0 +1,44 @@
+{
+  "digits": 3000,
+  "EM_N": 4000,
+  "EM_m": 1000,
+  "cases": [
+    {
+      "lower_power_of_10": 45,
+      "upper_power_of_10": 46,
+      "absolute_value_greater_than_1": true,
+      "sign": -1,
+      "family": "aligned_b6",
+      "parameters": [
+        40,
+        3,
+        6
+      ],
+      "degree": 37
+    },
+    {
+      "lower_power_of_10": 21,
+      "upper_power_of_10": 22,
+      "absolute_value_greater_than_1": true,
+      "sign": -1,
+      "family": "aligned_b4",
+      "parameters": [
+        40,
+        3,
+        4
+      ],
+      "degree": 37
+    },
+    {
+      "lower_power_of_10": 146,
+      "upper_power_of_10": 147,
+      "absolute_value_greater_than_1": true,
+      "sign": -1,
+      "family": "lai_tail",
+      "parameters": [
+        4
+      ],
+      "degree": 12
+    }
+  ]
+}
