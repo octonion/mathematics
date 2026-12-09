@@ -1,0 +1,100 @@
+[
+  {
+    "name": "Mercury",
+    "inclination_deg": 7.00497902,
+    "node_deg": 48.33076593,
+    "epoch_jd": 2451545.0,
+    "source": "JPL Table 1"
+  },
+  {
+    "name": "Venus",
+    "inclination_deg": 3.39467605,
+    "node_deg": 76.67984255,
+    "epoch_jd": 2451545.0,
+    "source": "JPL Table 1"
+  },
+  {
+    "name": "Earth",
+    "inclination_deg": -1.531e-05,
+    "node_deg": 0.0,
+    "epoch_jd": 2451545.0,
+    "source": "JPL Table 1"
+  },
+  {
+    "name": "Mars",
+    "inclination_deg": 1.84969142,
+    "node_deg": 49.55953891,
+    "epoch_jd": 2451545.0,
+    "source": "JPL Table 1"
+  },
+  {
+    "name": "Jupiter",
+    "inclination_deg": 1.30439695,
+    "node_deg": 100.47390909,
+    "epoch_jd": 2451545.0,
+    "source": "JPL Table 1"
+  },
+  {
+    "name": "Saturn",
+    "inclination_deg": 2.48599187,
+    "node_deg": 113.66242448,
+    "epoch_jd": 2451545.0,
+    "source": "JPL Table 1"
+  },
+  {
+    "name": "Uranus",
+    "inclination_deg": 0.77263783,
+    "node_deg": 74.01692503,
+    "epoch_jd": 2451545.0,
+    "source": "JPL Table 1"
+  },
+  {
+    "name": "Neptune",
+    "inclination_deg": 1.77004347,
+    "node_deg": 131.78422574,
+    "epoch_jd": 2451545.0,
+    "source": "JPL Table 1"
+  },
+  {
+    "name": "Pluto",
+    "inclination_deg": 17.15136439626299,
+    "node_deg": 110.286929741788,
+    "epoch_jd": 2451545.0,
+    "source": "JPL Horizons 9, heliocentric Pluto system barycenter"
+  },
+  {
+    "name": "Ceres",
+    "inclination_deg": 10.58802780183462,
+    "node_deg": 80.24862682043221,
+    "epoch_jd": 2461200.5,
+    "source": "JPL SBDB 1"
+  },
+  {
+    "name": "Haumea",
+    "inclination_deg": 28.20847393040364,
+    "node_deg": 121.7860561329425,
+    "epoch_jd": 2461200.5,
+    "source": "JPL SBDB 136108"
+  },
+  {
+    "name": "Eris",
+    "inclination_deg": 43.9258279471791,
+    "node_deg": 36.00477044417249,
+    "epoch_jd": 2461200.5,
+    "source": "JPL SBDB 136199"
+  },
+  {
+    "name": "Makemake",
+    "inclination_deg": 29.02785603743067,
+    "node_deg": 79.2948338209406,
+    "epoch_jd": 2461200.5,
+    "source": "JPL SBDB 136472"
+  },
+  {
+    "name": "Pluto (center, J2000 sensitivity check)",
+    "inclination_deg": 17.23565301572196,
+    "node_deg": 110.03993995362,
+    "epoch_jd": 2451545.0,
+    "source": "JPL Horizons 999, heliocentric"
+  }
+]

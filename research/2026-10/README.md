@@ -44,3 +44,5 @@ Recovered research sources and associated verification programs. Each entry link
 - [Laguerre, Dirichlet and odd-zeta determinants](zeta-and-euler-determinants/), including the corrected fifth-derivative tail.
 
 - [FC(3) trace submotives and collapsed monodromy packets](three-variable-factorial/trace-and-packets/).
+
+- [Orbital great circles and constellation counts](orbital-plane-constellations/) gives the geometric construction, frozen orbital elements and a reproducible check for 13 worlds.
