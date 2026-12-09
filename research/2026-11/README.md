@@ -8,6 +8,7 @@ These files preserve November manuscripts, proof drafts, computational experimen
 | [Decimal repetends](repetend-fluctuations/) | Arithmetic identities, conditional components under GRH, prime and integer computations, and a conjectural limiting mixture for digit counts. |
 | [Six-dimensional supergravity](six-dimensional-supergravity/) | Lattice, exceptional-cone and linear certificates for spectrum exclusions under the stated geometric assumptions. |
 | [Sparse integral quantum codes](sparse-quantum-codes/) | Proof of a distance drop at a prescribed large prime for fixed integral CSS presentations. The independent exact checker reconstructs the seed and tests selected minors and commutation relations. |
+| [Lineability of Keller maps](keller-lineability/) | Conditional on a given noninjective Keller map, evaluation of its Jacobian and postcomposition identify the maximal dimension with a nonsingular matrix-space dimension. |
 | [Quantum-state texture](quantum-state-texture/) | A finite counterexample to differentiability at the equal-population junction. The checker verifies positivity and both one-sided derivatives. |
 | [Omnific factorial](omnific-factorial/) | Working derivation of integrality and asymptotic corrections. The finite replay checks the formal shift identity through 64 coefficients. |
 | [Permutation intervals](permutation-poset/) | Exact reconstruction of a rank-43 interval with a dip in three consecutive rank sizes. |
