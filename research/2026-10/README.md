@@ -38,3 +38,5 @@ Recovered research sources and associated verification programs. Each entry link
 - [Johnson-slice curvature](johnson-slice-curvature/) records equal-block saddles, the tangent trace and the supporting reservoir and swap identities.
 
 - [Disjointness matrices and parity boundaries of downsets](downset-inertia/).
+
+- [Factorial moments on a three-monomial support and an elliptic differential](factorial-support-and-elliptic-form/).
