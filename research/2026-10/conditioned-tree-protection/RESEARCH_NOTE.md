@@ -23,7 +23,7 @@ For a vertex $v$, write $H(v)$ for its distance to the nearest **descendant leaf
 $$
 H(v)=
 \begin{cases}
-0,&v\text{ is a leaf},\$$2mm]
+0,&v\text{ is a leaf},\\[2mm]
 1+\min\limits_{u\text{ child of }v}H(u),&\text{otherwise}.
 \end{cases}
 $$

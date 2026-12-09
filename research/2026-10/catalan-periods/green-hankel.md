@@ -37,27 +37,21 @@ All entries are rational, and $B_n$ is positive definite.
 1. $r_n\in\mathbb Q$ and $0<r_n<G$\.
 2. $r_n$ increases strictly to $G$\.
 3. The exact determinant identity is
-   \\$$
-   \\boxed{
-   \\det
-   \\begin{pmatrix}
-   X&amp;v\_n\^T\\
-   v\_n&amp;B\_n
-   \\end{pmatrix}
-   \=\\det(B\_n)(X-r\_n).
+   $$
+   \boxed{
+   \det\begin{pmatrix}X&v_n^T\\v_n&B_n\end{pmatrix}
+   =\det(B_n)(X-r_n).
    }
-   \\tag{1}
-   \\$$
+   \tag{1}
+   $$
 4. Its error admits the positive variational representation
-   \\$$
-   \\boxed{
-   G-r\_n=
-   \\min\_{\\substack{Q(-1)=1\\\\deg Q\\le n}}
-   \\int\_0\^1 Q(u)\^2
-   \\frac{-\\log u}{4\\sqrt u(1+u)},du.
+   $$
+   \boxed{
+   G-r_n=\min_{\substack{Q(-1)=1\\ \deg Q\le n}}
+   \int_0^1 Q(u)^2\frac{-\log u}{4\sqrt u(1+u)}\,du.
    }
-   \\tag{2}
-   \\$$
+   \tag{2}
+   $$
 
 ### Proof
 

@@ -221,7 +221,7 @@ $$
 \boxed{
 \operatorname{fpt}_0(g)=
 \begin{cases}
-1,&a^2-4bc\ne0,\$$2mm]
+1,&a^2-4bc\ne0,\\[2mm]
 \frac12,&a^2-4bc=0,
 \end{cases}
 }

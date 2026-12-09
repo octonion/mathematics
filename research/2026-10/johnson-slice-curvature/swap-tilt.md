@@ -547,7 +547,7 @@ $$
 \begin{array}{ll}
 \textbf{A.}&
 \text{Pivotal-tilt rigidity: arbitrary weights }\to
-\text{ uniform positive support};\$$2mm]
+\text{ uniform positive support};\\[2mm]
 \textbf{B.}&
 \text{Sharp hypergeometric mean-tail inequality for }n\ge4k.
 \end{array}
