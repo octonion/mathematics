@@ -28,3 +28,4 @@ Recovered research sources and associated verification programs. Each entry link
 - [zeta3 pi3 constructions 20261009](zeta3_pi3_constructions_20261009/).
 - [Audits for the quarter-lattice zeta(3), pi^3 attempt](zeta3_pi3_refinement_audit/) — replayed `pearson_audit.py`, `quarter_certificate.py`, `finite_audit.py`, `run_audits.py`.
 - [zeta7 computations](zeta7_computations/).
+- [Randomized Fibonacci moments and coupling](randomized-fibonacci/). Includes an exact enumeration of the sampling histories through n = 10.
