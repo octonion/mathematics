@@ -1,0 +1,580 @@
+\documentclass[11pt]{article}
+\pdfmapfile{+lm.map}
+\pdfmapfile{+cm.map}
+\pdfmapfile{+symbols.map}
+\usepackage[margin=0.86in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,enumitem,microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor,hyperref,fancyhdr}
+\definecolor{ink}{HTML}{17324D}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Octal 4.045: dyadic renormalization}
+\fancyhead[R]{\small 3 December 2026}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\mex}{mex}
+\DeclareMathOperator{\popcount}{popcount}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\CC}{\mathcal C}
+\title{\color{ink}Octal 4.045: dyadic renormalization\\and the rare-coverage obstruction}
+\author{Research working note}
+\date{3 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+The eventual periodicity of octal 4.045 is not proved. We investigate the
+rare-extinction approach using the initialized finite-memory common-value
+candidate already obtained in the November 26 notes. The new reduction
+expresses the remaining condition as a comparison of two normalized mex
+values and resolves the candidate into four dyadic blocks. A first escape
+of its normalized value to 64 requires a signed tap-occupancy count of at
+least 26; the exact initialized prefix through $2^{20}$ has maximum 16.
+An actual 570-term run of raw values below 64 nevertheless regenerates
+64, disproving an absorbing-low-block shortcut. A stronger artificial
+history satisfies 64 consecutive full game recurrences before a new rare
+mex appears, showing that the tested local conditions do not encode
+reachability. We also give a finite witness-transport certificate once
+the candidate's cycle is known. All finite positive claims have
+independent, solver-free checks. No claim of bibliographic novelty is made.
+\end{abstract}
+
+\section{Choice of problem and established starting point}
+
+A move in octal 4.045 splits a heap into two positive heaps after removing
+$d\in D=\{0,2,3\}$. A heap of size three may also be deleted. Thus its
+normal-play Sprague--Grundy sequence satisfies
+\begin{equation}
+g(n)=\mex\left(
+ \bigcup_{d\in D}\{g(a)\oplus g(b):a,b\ge1,\ a+b=n-d\}
+ \ \cup Z_n\right),
+\label{eq:game}
+\end{equation}
+where $Z_3=\{0\}$ and $Z_n=\varnothing$ otherwise. Equal splits are legal.
+We use $g(0)=g(1)=0$.
+
+The character is
+\[
+ \chi(v)=\sum_{j\ne5}v_j\pmod2
+        =\popcount(v\mathbin{\&}\neg32)\pmod2.
+\]
+Its kernel $\HH$ is called the rare class and the other coset $\CC$ the
+common class. These are algebraic names. The terminology does not assume
+any frequency statement. Since $\chi$ is XOR-linear,
+\[
+ \HH\oplus\HH\subseteq\HH,\qquad
+ \CC\oplus\CC\subseteq\HH,\qquad
+ \HH\oplus\CC\subseteq\CC.
+\]
+
+Flammenkamp's table reports 34 rare occurrences including $n=0$, with
+last positive rare index 497, for a computation over $0\le n<2^{43}$.
+The table gives no period for this game \cite{flam,sparse}. This makes
+4.045 a much smaller exceptional-set test case than Grundy's game, but
+the reported finite range is not an extinction proof.
+
+The November 26 research note already established the frozen candidate,
+its exact first-disagreement condition, a real endpoint-500 failure, and
+safe synthetic period-six tails \cite{prior}. Those are starting results,
+not new conclusions of this investigation.
+
+\subsection{The exact finite dictionary}
+
+Direct computation reproduces these 33 positive rare anchors:
+\[
+\begin{array}{rrrrrr}
+r&g(r)&r&g(r)&r&g(r)\\\hline
+1&0&36&12&106&30\\
+6&3&41&9&115&15\\
+8&5&45&6&116&35\\
+11&6&50&18&153&6\\
+17&10&51&10&163&42\\
+20&6&56&5&191&38\\
+24&15&69&20&193&52\\
+25&3&71&23&196&35\\
+31&15&81&23&238&47\\
+34&6&84&12&425&65\\
+&&86&32&497&66\\
+&&92&32&&
+\end{array}
+\]
+Let $R$ be this finite set. Define
+\[
+ T=\{(r+d,\lfloor g(r)/2\rfloor):r\in R,\ d\in D\}.
+\]
+It has 99 distinct delay/gain pairs, 86 distinct delays, maximum delay
+500, and maximum gain 33.
+
+Copy the exact game through index 997 into a new sequence $z$. For
+$n\ge998$, put
+\begin{equation}
+ z_n=\mex_{\CC}\{g(r)\oplus z_{n-r-d}:r\in R,\ d\in D\}.
+\label{eq:shadow}
+\end{equation}
+This defines a candidate, not an assumed formula for $g$.
+
+Deleting bit zero maps each character class increasingly and bijectively
+to $\NN$. Put
+\[
+ q_H(u)=2u+\chi(2u),\qquad
+ q_C(u)=2u+1-\chi(2u)=q_H(u)\oplus1.
+\]
+Then $x_n=\lfloor z_n/2\rfloor$ satisfies, for $n\ge998$,
+\begin{equation}
+ x_n=\mex\{x_{n-t}\oplus w:(t,w)\in T\}.
+\label{eq:weighted}
+\end{equation}
+All generated $x_n$ are at most 99, and $z_n\le199$. The necessary
+initial 500-term window also lies in that alphabet. Hence $z$ is
+eventually periodic as an abstract finite-state recurrence.
+
+The missing question is whether the actual sequence ever leaves $z$.
+If $n\ge998$ is the first disagreement, all common options are those in
+\eqref{eq:shadow}, and any smaller missing rare option produces the
+disagreement. Two rare anchors cannot sum to such a parent, since
+$497+497+3=997$. The classical sparse-space method makes this same
+separation between common prediction and rare verification \cite{grossman}.
+
+\section{A scalar form of the remaining inequality}
+
+For each positive common index $a$ of the candidate, write
+$x_a=\lfloor z_a/2\rfloor$. This includes the finite common boundary.
+For $n\ge998$, define
+\[
+ S_n=\{x_a\oplus x_b:
+ a,b\ge1,\ a+b=n-d,\ d\in D,\ z_a,z_b\in\CC\},
+ \qquad y_n=\mex S_n.
+\]
+
+\begin{proposition}[Two normalized mex values]
+For the candidate history at $n\ge998$, the mex of the full game option
+set is
+\[
+ \min\{q_C(x_n),q_H(y_n)\}.
+\]
+Consequently the candidate satisfies the full game equation at $n$
+if and only if
+\begin{equation}
+ \boxed{y_n\ge x_n+1-\chi(2x_n).}
+\label{eq:domination}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Common option values arise from exactly one rare endpoint. Their first
+missing common value is $q_C(x_n)$ by definition. Rare options have two
+common endpoints, because two rare endpoints cannot reach $n\ge998$.
+For common labels,
+$q_C(u)\oplus q_C(v)=q_H(u\oplus v)$. Thus their first missing rare value
+is $q_H(y_n)$. The first missing integer overall is the smaller of these
+two values. Since $q_H$ and $q_C$ are increasing, the required strict
+inequality $q_H(y_n)>q_C(x_n)$ is equivalent to
+$y_n>x_n$, or to $y_n=x_n$ with $\chi(2x_n)=1$. This is
+\eqref{eq:domination}.
+\end{proof}
+
+The extra same-level term matters. Covering every normalized target
+strictly below $x_n$ is insufficient when $\chi(2x_n)=0$: the raw rare
+label $q_H(x_n)=2x_n$ still lies below the raw common candidate
+$q_C(x_n)=2x_n+1$.
+
+The intended positivity theorem is now explicit: prove
+\eqref{eq:domination} on the initialized candidate trajectory. This
+reformulation reduces many target statements to one inequality, but it
+does not by itself prove that inequality.
+
+\section{An exact second floor decomposition}
+
+Take $Q=32$. Write
+\[
+ x_n=32b_n+\ell_n,\quad 0\le\ell_n<32,\qquad
+ w=32\epsilon+\omega,\quad 0\le\omega<32.
+\]
+Here $b_n\in\{0,1,2,3\}$ and $\epsilon\in\{0,1\}$. Define
+\[
+ L_j(n)=\{\ell_{n-t}\oplus\omega:
+ (t,w)\in T,\ b_{n-t}\oplus\epsilon=j\}.
+\]
+
+\begin{theorem}[Exact block transfer]
+The weighted mex recurrence is equivalent to
+\begin{equation}
+ b_n=\min\{j:L_j(n)\ne\{0,\ldots,31\}\},
+ \qquad
+ \ell_n=\mex L_{b_n}(n).
+\label{eq:block}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Bitwise XOR separates:
+\[
+ x_{n-t}\oplus w
+ =32(b_{n-t}\oplus\epsilon)+(\ell_{n-t}\oplus\omega).
+\]
+The first missing integer belongs to the first incomplete block and is
+its first missing low residue.
+\end{proof}
+
+There are 93 taps with $w<32$, all of delay at most 241. The six other
+taps are
+\[
+ (425,32),(427,32),(428,32),
+ (497,33),(499,33),(500,33).
+\]
+Thus two late rare anchors account for every gain crossing the second
+floor scale.
+
+\subsection{Regeneration after a low window}
+
+\begin{proposition}
+If all 500 predecessor labels satisfy $x<32$, then the next label
+satisfies $x_n\le38$, or equivalently $z_n\le76$. It need not remain
+below 32.
+\end{proposition}
+
+\begin{proof}
+The 93 low-gain options lie in block zero. The six high-gain options lie
+in block one. If block zero is incomplete, $x_n<32$. Otherwise block
+one contains at most six distinct residues, so
+$x_n=32+\mex L_1(n)\le38$. The increasing map $q_C$ gives
+$q_C(38)=76$.
+\end{proof}
+
+A real initialized example shows that regeneration occurs:
+\begin{equation}
+ g(n)<64\quad(922081\le n\le922650),
+ \qquad g(922651)=64.
+\label{eq:regen}
+\end{equation}
+There are 570 low terms, longer than the entire 500-step candidate
+memory. At the return,
+\[
+ L_0(922651)=\{0,\ldots,31\},\qquad
+ L_1(922651)=\{2,7,13,21\}.
+\]
+The second identity therefore gives $x_{922651}=32$ exactly.
+The certificate contains one tap witnessing each residue in $L_0$.
+
+This rules out the specific implication that a full low memory window
+is absorbing. It does not rule out eventual extinction after another
+threshold or under stronger hypotheses.
+
+\subsection{A necessary occupancy threshold for the next block}
+
+Suppose all predecessor values are below 64. Count taps, including
+multiple gains at the same delay, by
+\[
+ A(n)=\#\{(t,w)\in T:w<32,\ x_{n-t}\ge32\},
+\]
+\[
+ B(n)=\#\{(t,w)\in T:w\ge32,\ x_{n-t}\ge32\}.
+\]
+
+\begin{proposition}[Necessary first-escape condition]
+A first output $x_n\ge64$ is equal to 64 and requires
+\begin{equation}
+ \boxed{A(n)-B(n)\ge26.}
+\label{eq:escape}
+\end{equation}
+In particular, since the copied seed has $x<64$, a proved invariant
+$A(n)-B(n)\le25$ on the initialized candidate would imply $x_n<64$
+and $z_n<128$ for all $n$.
+\end{proposition}
+
+\begin{proof}
+Every gain is below 64. Before the first escape, all option values are
+therefore below 64, so the first escape is exactly 64. To reach it,
+all 32 labels in the upper block $[32,63]$ must be present.
+Low-gain taps contribute at most $A(n)$ such options; high-gain taps
+contribute at most $6-B(n)$. Hence
+$32\le A(n)+6-B(n)$.
+\end{proof}
+
+The invariant would bound the candidate more sharply. It would not
+prove that the candidate is the actual game; rare coverage
+\eqref{eq:domination} is still required.
+
+\section{Coverage by dyadic block correlations}
+
+For a normalized rare target $v=32j+s$, the common endpoints must satisfy
+\[
+ b_a\oplus b_b=j,\qquad \ell_a\oplus\ell_b=s.
+\]
+Let
+\[
+ C_{b,u}(z)=\sum_{\substack{a\ge1,\ z_a\in\CC\\
+                  \lfloor z_a/2\rfloor=32b+u}}z^a.
+\]
+The finite common boundary is included. For $n\ge998$, the number of
+ordered split witnesses for the raw target $q_H(32j+s)$ is the
+coefficient of $z^n$ in
+\begin{equation}
+ (1+z^2+z^3)
+ \sum_{b=0}^3\sum_{u=0}^{31}
+ C_{b,u}(z)C_{b\oplus j,u\oplus s}(z).
+\label{eq:correlations}
+\end{equation}
+All equal splits are legal in 4.045, so there is no diagonal subtraction.
+
+If $x<64$ is established, this reduces to two quotient blocks:
+low targets need same-block pairs, and high targets need one low and
+one high endpoint. Strict positivity of the required coefficients,
+rather than mere nonnegativity, is the remaining obligation.
+
+Literal pairing of rare taps with common anchors at the same delay and
+normalized gain supplies only 21 of the 99 taps. The other 78 include
+all six late high-gain taps. Recursively adding tap delays is not a
+valid shortcut: it replaces legal one-move options by two-move
+descendants. For example, $x_n=\mex\{x_{n-1}\}$ alternates 0 and 1;
+adding the composed tap $(2,0)$ would forbid its actual output.
+
+Nor can a temporal XOR gauge remove the gains. The zero-gain tap
+$(1,0)$ forces such a gauge to be constant, whereas the tap gains span
+all six active binary coordinates. An XOR relabeling also does not
+generally preserve mex order.
+
+\section{Exact finite investigation}
+
+A fresh exact scan calculated $g(0),\ldots,g(2^{20})$. It did not assume
+rare extinction: it first enumerated common options from the currently
+known rare indices, and then verified every smaller rare value by legal
+splits. Any newly missing rare value would have been added to the rare
+set.
+
+An independent verifier reads the saved prefix, checks all initial
+equations directly, and then proves full mex validity term by term.
+For each late term, all smaller values have an explicitly searched
+endpoint witness; absence of the proposed common output from the full
+option set follows by checking every rare-anchor option and the
+character identities. Thus the verifier covers central options without
+performing a quadratic scan of them.
+
+\begin{center}
+\begin{tabular}{p{0.67\linewidth}r}
+\toprule
+Quantity in the checked finite prefix & Value\\
+\midrule
+Largest index & $1,048,576$\\
+Largest raw nim-value & $84$\\
+Positive rare occurrences & $33$\\
+Last rare index & $497$\\
+Maximum smaller-endpoint witness radius & $2115$\\
+Maximum required low-rare-target radius, $t<64$ & $294$\\
+Maximum $A(n)-B(n)$ for $n\ge998$ & $16$\\
+Longest run of raw labels below 64 after index 497 & $570$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The occupancy maximum occurs at $n=631006$, where $A=16$, $B=0$ and
+$g(n)=1$. The threshold 26 in \eqref{eq:escape} is a theorem; the observed
+maximum 16 is a finite fact. Their gap is a reason to investigate an
+invariant, not a proof of one.
+
+The new overall witness-radius record is
+\[
+ g(109471)=67,\qquad
+ 109471=2115+107356,\qquad
+ g(2115)\oplus g(107356)=64\oplus2=66.
+\]
+No legal split with smaller endpoint below 2115 supplies target 66.
+
+\subsection{Separate low and high anchor dictionaries}
+
+In the checked range $998\le n\le2^{20}$, every required rare target
+below 64 has a witness with a low common endpoint of size at most 294.
+Every one of the 17,165 required high-rare pairs $(n,v)$,
+$64\le v<g(n)$, has a witness with a \emph{high} common endpoint of size
+at most 3316.
+
+The latter differs from the unrestricted smaller-endpoint radius.
+A cutoff of 2115 for the high endpoint misses 32 required pairs.
+The cutoff 3316 is necessary for the one-sided high-anchor criterion
+within this prefix:
+\begin{center}
+\begin{tabular}{rrrrrl}
+\toprule
+$n$ & $g(n)$ & Target & High anchor & Removal & XOR\\
+\midrule
+269775&67&65&3316&3&$64\oplus1$\\
+733605&69&66&3316&2&$64\oplus2$\\
+816828&74&66&3316&0&$64\oplus2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The other endpoints are respectively 266456, 730287 and 813512.
+All smaller high common anchors fail for these three demands.
+
+These constants suggest a two-part coverage invariant, but neither 294
+nor 3316 is claimed to work for the infinite sequence. The prefix is
+also far shorter than the published computational range; this
+investigation concerns new diagnostics and certificates, not a range
+record.
+
+\section{A stronger local-induction obstruction}
+
+An exact finite countermodel was found by SAT and independently checked
+without the solver. It consists of the genuine prefix through 1024
+followed by 1091 artificially selected common labels, occupying indices
+1025 through 2115. It has all the following properties:
+\begin{enumerate}[itemsep=2pt]
+ \item All labels lie in the proved candidate alphabet, raw at most 199.
+ \item Every temporal exclusion from the 99 taps whose two history
+       entries lie inside the artificial block holds:
+       97,848 checked inequalities.
+ \item Its last 64 labels equal the genuine block $g(2672),\ldots,g(2735)$.
+ \item The full 4.045 game equations, including all legal central splits,
+       hold at every index from 2052 through 2115.
+ \item At 2116 the common candidate is 16, but the full mex is 3:
+       target 3 has no legal split witness anywhere.
+\end{enumerate}
+
+This proves that these local constraints, even including 64 full
+predecessor equations, do not imply another common value.
+
+The limitation is essential: 994 earlier equations in the artificial
+middle fail, the first at 1025 and the last at 2051. Across the boundary
+from the exact prefix into that block, 82 of 10,161 tap exclusions fail.
+This is not the
+initialized game trajectory and is not a counterexample to rare
+extinction or periodicity. It identifies a missing reachability
+invariant.
+
+A companion countermodel has full mex 16 at 2116, but an endpoint cutoff
+of 1024 gives mex 3. Exactly one central witness rescues it:
+\[
+ 2116=1025+1088+3,\qquad64\oplus67=3.
+\]
+Both certificates are included.
+
+Separate searches asking whether longer local histories force the
+normalized alphabet below 64 timed out for 4, 16 and 64 exact predecessor
+updates. They produced neither a witness nor an impossibility proof.
+No mathematical conclusion is drawn from those timeouts.
+
+\section{A finite completion certificate once a cycle is known}
+
+Finding a repeated candidate state is insufficient by itself: it proves
+periodicity of the common candidate, while a smaller rare mex could
+still invalidate the game interpretation. The following one-sided
+transport supplies the missing verification step.
+
+\begin{theorem}[Rare-witness transport for 4.045]
+Suppose the frozen candidate is $p$-periodic from index $a\ge998$.
+If it satisfies the full game equation through
+\[
+ U=2a+p+1,
+\]
+then it satisfies the equation at every index and equals the actual
+Sprague--Grundy sequence.
+\end{theorem}
+
+\begin{proof}
+At any later prospective first disagreement $n>U$, the common candidate
+already excludes its own value and covers every smaller common value.
+Let $v$ be a smaller rare target. Choose the representative
+\[
+ n_0\in[2a+2,2a+p+1],\qquad n_0\equiv n\pmod p.
+\]
+The candidate values at $n$ and $n_0$ agree. Verified full validity at
+$n_0$ supplies a split $r+s=n_0-d$, $d\le3$, with XOR value $v$.
+Since $r+s\ge2a-1$, at least one component, say $s$, is at least $a$.
+Replace it by $s+(n-n_0)$. This preserves its candidate value, keeps
+both endpoints positive and below the parent, and supplies the target
+at $n$. Thus no smaller rare target is missing. Induction completes
+the proof.
+\end{proof}
+
+The same argument gives cutoff $2a+p-2$ for the unequal-split Grundy
+candidate, provided $a$ lies beyond its frozen-common start:
+choose $n_0\in[2a-1,2a+p-2]$ and enlarge the larger child,
+preserving inequality. The theorem is a specialized certificate,
+not a proof that a usable cycle has been found.
+
+\section{What remains to be proved}
+
+The research has produced an exact two-mex inequality, an exact
+four-block transfer, a quantitative escape threshold, and concrete
+obstructions to two simpler induction schemes. The following statements
+remain open for the initialized 4.045 candidate:
+\begin{enumerate}[itemsep=2pt]
+ \item A closed invariant implying $A(n)-B(n)\le25$.
+ \item Uniform positivity of the same-block correlations needed for
+       low rare targets.
+ \item Uniform positivity of the cross-block correlations needed for
+       high rare targets.
+\end{enumerate}
+Even the first item alone establishes only a candidate alphabet bound.
+The second and third, in a form implying \eqref{eq:domination}, are
+what would prove rare extinction and hence eventual periodicity.
+
+A focused next proof attempt should preserve the actual initial-state
+information while controlling these block correlations. An argument
+based solely on long low blocks, bounded nim-values, arbitrary local
+common-mex histories, or observed rarity would not supply the missing
+step.
+
+\section{Reproducibility}
+
+The bundle contains the complete finite prefix in little-endian unsigned
+16-bit format, the exact scan, independent verifiers, all positive
+certificates, the diagnostic JSON files, and this note's source.
+The core checks need a C++17 compiler and Python's standard library;
+SAT is not needed to verify any positive result.
+
+\begin{verbatim}
+g++ -O3 -std=c++17 scan_4045.cpp -o scan_4045
+./scan_4045 1048576 regenerated
+g++ -O3 -std=c++17 verify_scan.cpp -o verify_scan
+./verify_scan scan_1048576.u16
+python3 verify_diagnostics.py
+python3 theory_runs/verify_theory_certificates.py
+\end{verbatim}
+
+The independent verifier certifies every SG equation through $2^{20}$,
+the crowding maximum, both regeneration block masks, and the two
+endpoint-radius maxima. The diagnostic verifier reconstructs the
+high-anchor dictionary statistics and checks the sharp examples.
+The countermodel verifier recomputes its exact prefix and checks the
+full local game equations, including central options.
+
+\begin{thebibliography}{9}
+\bibitem{flam}
+Achim Flammenkamp, \emph{Sprague--Grundy Values of Octal Games},
+live computational table, consulted 3 December 2026.
+\url{https://wwwhomes.uni-bielefeld.de/achim/octal.html}
+
+\bibitem{sparse}
+Achim Flammenkamp, \emph{Sparse values for 4.045}.
+\url{https://wwwhomes.uni-bielefeld.de/achim/nim/sparse_4.045}
+
+\bibitem{grossman}
+J. P. Grossman, \emph{Searching for periodicity in Officers},
+Games of No Chance 5, MSRI Publications 70 (2017), especially
+Sections 2.2--2.3.
+\url{https://library.slmath.org/books/Book70/files/1016.pdf}
+
+\bibitem{prior}
+\emph{Octal 4.045: finite dynamics, a coverage obstruction, and certified
+periodic tails}, research working note, 26 November 2026; and
+\emph{Structural periodicity criteria for finite octal games},
+research working note, 26 November 2026. These user research notes
+supply the existing candidate and earlier counterexamples.
+
+\bibitem{schlebusch}
+E. T. G. Schlebusch, \emph{Grundy's Game}, Leiden University master's
+thesis (2015), Chapter 11.
+\url{https://math.leidenuniv.nl/scripties/MasterSchlebusch.pdf}
+\end{thebibliography}
+\end{document}
+

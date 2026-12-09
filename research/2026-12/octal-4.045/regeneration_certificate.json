@@ -1,0 +1,326 @@
+{
+  "n": 922651,
+  "g_n": 64,
+  "low_run_start": 922081,
+  "low_run_end": 922650,
+  "low_run_max": 63,
+  "low_tap_count": 93,
+  "high_tap_count": 6,
+  "max_low_delay": 241,
+  "high_taps": [
+    [
+      425,
+      32
+    ],
+    [
+      427,
+      32
+    ],
+    [
+      428,
+      32
+    ],
+    [
+      497,
+      33
+    ],
+    [
+      499,
+      33
+    ],
+    [
+      500,
+      33
+    ]
+  ],
+  "coverage_0_through_31": [
+    {
+      "target": 0,
+      "delay": 52,
+      "gain": 9,
+      "index": 922599,
+      "raw_value": 19,
+      "normalized_value": 9
+    },
+    {
+      "target": 1,
+      "delay": 44,
+      "gain": 4,
+      "index": 922607,
+      "raw_value": 11,
+      "normalized_value": 5
+    },
+    {
+      "target": 2,
+      "delay": 27,
+      "gain": 1,
+      "index": 922624,
+      "raw_value": 7,
+      "normalized_value": 3
+    },
+    {
+      "target": 3,
+      "delay": 41,
+      "gain": 4,
+      "index": 922610,
+      "raw_value": 14,
+      "normalized_value": 7
+    },
+    {
+      "target": 4,
+      "delay": 27,
+      "gain": 7,
+      "index": 922624,
+      "raw_value": 7,
+      "normalized_value": 3
+    },
+    {
+      "target": 5,
+      "delay": 8,
+      "gain": 1,
+      "index": 922643,
+      "raw_value": 8,
+      "normalized_value": 4
+    },
+    {
+      "target": 6,
+      "delay": 8,
+      "gain": 2,
+      "index": 922643,
+      "raw_value": 8,
+      "normalized_value": 4
+    },
+    {
+      "target": 7,
+      "delay": 6,
+      "gain": 1,
+      "index": 922645,
+      "raw_value": 13,
+      "normalized_value": 6
+    },
+    {
+      "target": 8,
+      "delay": 39,
+      "gain": 6,
+      "index": 922612,
+      "raw_value": 28,
+      "normalized_value": 14
+    },
+    {
+      "target": 9,
+      "delay": 109,
+      "gain": 15,
+      "index": 922542,
+      "raw_value": 13,
+      "normalized_value": 6
+    },
+    {
+      "target": 10,
+      "delay": 1,
+      "gain": 0,
+      "index": 922650,
+      "raw_value": 21,
+      "normalized_value": 10
+    },
+    {
+      "target": 11,
+      "delay": 4,
+      "gain": 0,
+      "index": 922647,
+      "raw_value": 22,
+      "normalized_value": 11
+    },
+    {
+      "target": 12,
+      "delay": 20,
+      "gain": 5,
+      "index": 922631,
+      "raw_value": 19,
+      "normalized_value": 9
+    },
+    {
+      "target": 13,
+      "delay": 83,
+      "gain": 11,
+      "index": 922568,
+      "raw_value": 13,
+      "normalized_value": 6
+    },
+    {
+      "target": 14,
+      "delay": 10,
+      "gain": 2,
+      "index": 922641,
+      "raw_value": 25,
+      "normalized_value": 12
+    },
+    {
+      "target": 15,
+      "delay": 3,
+      "gain": 0,
+      "index": 922648,
+      "raw_value": 31,
+      "normalized_value": 15
+    },
+    {
+      "target": 16,
+      "delay": 34,
+      "gain": 3,
+      "index": 922617,
+      "raw_value": 39,
+      "normalized_value": 19
+    },
+    {
+      "target": 17,
+      "delay": 13,
+      "gain": 3,
+      "index": 922638,
+      "raw_value": 36,
+      "normalized_value": 18
+    },
+    {
+      "target": 18,
+      "delay": 25,
+      "gain": 1,
+      "index": 922626,
+      "raw_value": 39,
+      "normalized_value": 19
+    },
+    {
+      "target": 19,
+      "delay": 195,
+      "gain": 26,
+      "index": 922456,
+      "raw_value": 19,
+      "normalized_value": 9
+    },
+    {
+      "target": 20,
+      "delay": 34,
+      "gain": 7,
+      "index": 922617,
+      "raw_value": 39,
+      "normalized_value": 19
+    },
+    {
+      "target": 21,
+      "delay": 47,
+      "gain": 3,
+      "index": 922604,
+      "raw_value": 45,
+      "normalized_value": 22
+    },
+    {
+      "target": 22,
+      "delay": 14,
+      "gain": 3,
+      "index": 922637,
+      "raw_value": 43,
+      "normalized_value": 21
+    },
+    {
+      "target": 23,
+      "delay": 9,
+      "gain": 1,
+      "index": 922642,
+      "raw_value": 45,
+      "normalized_value": 22
+    },
+    {
+      "target": 24,
+      "delay": 69,
+      "gain": 10,
+      "index": 922582,
+      "raw_value": 36,
+      "normalized_value": 18
+    },
+    {
+      "target": 25,
+      "delay": 24,
+      "gain": 7,
+      "index": 922627,
+      "raw_value": 60,
+      "normalized_value": 30
+    },
+    {
+      "target": 26,
+      "delay": 19,
+      "gain": 5,
+      "index": 922632,
+      "raw_value": 63,
+      "normalized_value": 31
+    },
+    {
+      "target": 27,
+      "delay": 54,
+      "gain": 5,
+      "index": 922597,
+      "raw_value": 60,
+      "normalized_value": 30
+    },
+    {
+      "target": 28,
+      "delay": 106,
+      "gain": 15,
+      "index": 922545,
+      "raw_value": 39,
+      "normalized_value": 19
+    },
+    {
+      "target": 29,
+      "delay": 33,
+      "gain": 7,
+      "index": 922618,
+      "raw_value": 53,
+      "normalized_value": 26
+    },
+    {
+      "target": 30,
+      "delay": 119,
+      "gain": 17,
+      "index": 922532,
+      "raw_value": 31,
+      "normalized_value": 15
+    },
+    {
+      "target": 31,
+      "delay": 36,
+      "gain": 6,
+      "index": 922615,
+      "raw_value": 51,
+      "normalized_value": 25
+    }
+  ],
+  "high_tap_options": [
+    {
+      "delay": 425,
+      "gain": 32,
+      "option": 34
+    },
+    {
+      "delay": 427,
+      "gain": 32,
+      "option": 34
+    },
+    {
+      "delay": 428,
+      "gain": 32,
+      "option": 45
+    },
+    {
+      "delay": 497,
+      "gain": 33,
+      "option": 39
+    },
+    {
+      "delay": 499,
+      "gain": 33,
+      "option": 34
+    },
+    {
+      "delay": 500,
+      "gain": 33,
+      "option": 53
+    }
+  ]
+}

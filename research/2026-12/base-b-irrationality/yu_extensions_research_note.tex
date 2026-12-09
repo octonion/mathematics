@@ -1,0 +1,1636 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black,citecolor=blue!45!black]{hyperref}
+\usepackage{bookmark}
+\usepackage{xurl}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\bits}{bits}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Extensions of Yu's approximation theorem}
+\fancyhead[R]{\small Research note}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\hypersetup{pdftitle={Extensions of Yu's restricted approximation theorem},pdfauthor={Research note prepared for Christopher D. Long}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\vspace*{14mm}
+{\color{blue!45!black}\large NUMBER THEORY\par}
+\vspace{8mm}
+{\LARGE\bfseries Extensions of Yu's restricted\par approximation theorem\par}
+\vspace{5mm}
+{\large Numerator divisibility, logarithmic constants,\par and effective separation\par}
+\vspace{12mm}
+{\large Research note prepared for Christopher D. Long\par}
+{3 December 2026\par}
+\vspace{14mm}
+\begin{abstract}
+Yu proves that the base-$b$ irrationality exponent of $\pi$ is one by
+extracting common-base divisibility from an interpolation determinant.
+We give a second integral row expansion and combine the two expansions
+prime by prime. This yields a Ridout-type bound
+\[
+\left|\pi-\frac pq\right|>
+\frac{|p|_S q_S}{q^{2+\varepsilon}}
+\]
+for every fixed finite prime set $S$ and sufficiently large denominators.
+Here $|p|_S$ and $q_S$ are the parts supported on $S$.
+Consequences include subpower $S$-parts of both coordinates of continued-fraction
+convergents and restricted exponent one for $1/\pi$.
+Using the moving-centre interpolation theorem of Liu--Jiang--Zhang, the
+denominator bound extends to real $x\ne0$ for which $e^{\lambda x}$ and
+$\lambda\ne0$ lie in the same rational or imaginary quadratic field.
+The two-sided bound also extends when $e^{\lambda x}$ is a root of unity.
+A norm argument adds normalized logarithms of norm-one real quadratic
+elements. We also explain why compatibility over all embeddings does not
+produce genuinely higher-degree logarithmic data.
+We derive a uniform bound for periodic digit runs with growing periods.
+Finally, we specify a computable separation theorem for exceptional
+base-$b$ approximations and finite exact determinant certificates.
+The optimal irrationality thresholds remain ineffective.
+\end{abstract}
+\vfill
+\begin{minipage}{\textwidth}
+\small
+\textbf{Status.} The new deductions are proved at the manuscript level,
+using the cited interpolation and analytic estimates as inputs.
+The added row expansions, primewise estimates, parameter comparisons,
+and changes of coefficient field were checked separately within this analysis.
+They have not been added to the Lean formalizations of the source papers.
+No claim of historical priority is made. This is a research note, not a
+submission-ready replacement for an external mathematical review.
+\end{minipage}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\tableofcontents
+\newpage
+\section{Scope and source inputs}
+
+The starting point is Yin-Kai Yu's theorem $\mu_b(\pi)=1$ and its
+fixed-prime-support consequence \cite{yu2026}. We use the author's
+repository source inspected on 3 December 2026. The interpolation input
+comes from the earlier proof of $\mu(\pi)=2$ \cite{openai2026}.
+All limits in the auxiliary degree hold after the dimension, weights,
+centres, and chosen approximations have been fixed.
+
+The first extension is stronger than restricting all denominator primes
+to a fixed set: it measures the actual smooth parts of both numerator
+and denominator. Its additional ingredient is the numerator expansion
+in Section~\ref{sec:numerator-placeholder}; for clarity, the full proof
+is given rather than only its limiting exponent calculation.
+
+The second extension uses the bounded-fibre interpolation theorem of
+Liu, Jiang, and Zhang \cite{ljz2026}. Their ordinary exponent-two result
+for rational logarithms is an existing input and is not claimed here
+as a new result. The restricted and weighted consequences are derived
+by adding the arithmetic divisibility argument.
+
+The final result concerns effectivity. A computable prohibition on a
+specified pattern of exceptional approximations is weaker than a
+computable bound on the largest exception. The note supplies the former
+with a complete parameter recipe and identifies why it does not give
+the latter.
+
+For a real irrational $x$ and integer base $b\ge2$, we use
+\[
+\mu_b(x)=\sup\left\{\nu:
+\left|x-\frac{a}{b^n}\right|\le b^{-\nu n}
+\text{ for some }a\in\mathbb Z\text{ and infinitely many }n\right\}.
+\]
+Nearest-integer rounding gives $\mu_b(x)\ge1$.
+$\mathbb{N}$ denotes the nonnegative integers, and all logarithms are natural.
+
+
+\section{A Ridout-type approximation theorem for \texorpdfstring{$\pi$}{pi}}
+
+For a finite set $S$ of rational primes and a nonzero integer $a$, put
+\[
+ |a|_S=\prod_{\ell\in S}\ell^{v_\ell(|a|)}.
+\]
+For a positive integer $q$ we also write $q_S=|q|_S$.
+
+\begin{theorem}\label{thm:full-ridout}
+For every finite set $S$ of rational primes and every $\varepsilon>0$, there
+exists $Q_0=Q_0(S,\varepsilon)\ge2$ such that
+\[
+ \boxed{\left|\pi-\frac pq\right|
+       >\frac{|p|_S q_S}{q^{2+\varepsilon}}}
+\]
+for every $p\in\mathbb Z$ and $q\ge Q_0$ with $\gcd(p,q)=1$.
+Equivalently,
+\[
+ \left|\pi-\frac pq\right|
+ \prod_{\ell\in S}|p|_\ell|q|_\ell>q^{-2-\varepsilon}.
+\]
+\end{theorem}
+
+The proof uses Yu's separated-weight interpolation theorem and analytic
+determinant estimate. The new arithmetic ingredient is a second integral row
+expansion, which extracts numerator divisibility in addition to denominator
+divisibility. The argument gives no effective value of $Q_0$.
+
+\subsection{The interpolation matrix for arbitrary denominators}
+
+Fix approximations $p_i/q_i$ with $p_i>0$, $q_i\ge2$, and
+\[
+ \left|\pi-\frac{p_i}{q_i}\right|\le q_i^{-\nu},\qquad \nu>0.
+\]
+Put $w_i=\lceil\log q_i\rceil$, $w_* =\min_iw_i$, and
+$r_i=2\mathrm i p_i/q_i$. We use Yu's parameters
+$m,K,w_0,v_0,\theta,F$, and his truncated logarithms
+\[
+ T_i=\left\lceil\frac{Fw_i}{v_0}\right\rceil,
+ \qquad G_i(t)=\sum_{1\le k<T_i}\frac{(-1)^{k-1}}{k}t^k,
+ \qquad
+ D_H=\prod_i\operatorname{lcm}(1,\ldots,T_i-1)^{\lfloor H/w_i\rfloor}.
+\]
+The empty least common multiple is $1$.
+For each sufficiently large permissible degree $H$, the interpolation theorem
+gives a full-row nonsingular $M\times M$ minor $\mathcal M_H$ with columns
+$\sigma=(h,\alpha)$ satisfying $w_0h+w\cdot\alpha\le H$, rows
+$\rho=(j,s,\beta)$ satisfying $0\le j<K$ and
+$v_0s+(w\cdot\beta)/\theta<H$, and entries
+\[
+ \mathcal M_H(\rho,\sigma)
+ =[t^su^\beta](1+t)^h
+     \prod_i(jr_i+G_i(t)+u_i)^{\alpha_i}.
+\]
+Write $\Delta_H=\det\mathcal M_H\ne0$ and
+\[
+ \overline w_H=\frac1{MH}\sum_\rho w\cdot\beta_\rho,
+ \qquad
+ N_A(H)=\#\{a\in\mathbb N^m:w\cdot a\le AH\}.
+\]
+Then $0\le\overline w_H\le\theta$, and, for fixed data as $H\to\infty$,
+\[
+ M\sim\frac{K\theta^mH^{m+1}}{(m+1)!v_0\prod_iw_i},
+ \qquad N_A(H)\sim\frac{A^mH^m}{m!\prod_iw_i}.
+\]
+Yu's analytic argument, which uses only $\nu>0$, gives
+\begin{equation}\label{eq:ridout-analytic}
+ \frac{\log|\Delta_H|}{MH}
+ \le E_{\rm an}+o(1)+
+ \max\left\{-c\frac{\eta^2M}{HN_A(H)},
+       -\nu\bigl(A(1-\eta)-\overline w_H\bigr)\right\},
+\end{equation}
+where $c=(\log2)/4$ and
+\[
+ E_{\rm an}=\frac\nu F+\frac{2\log2}{v_0}
+ +\frac{100K}{w_0}
+ +\frac{\log4+\log(2K)+\nu+\log(200K)}{w_*}.
+\]
+No common-base hypothesis is used in this estimate or the interpolation input.
+
+For a multi-index $a$ write $Q(a)=\prod_iq_i^{a_i}$ and
+$P(a)=\prod_ip_i^{a_i}$. Multiply column $(h,\alpha)$ by $Q(\alpha)$
+and row $(j,s,\beta)$ by $D_H/Q(\beta)$, obtaining $U_H$. If
+$\beta\le\alpha$, then
+\begin{equation}\label{eq:ridout-cleared}
+ U_H(\rho,\sigma)
+ =D_H\binom\alpha\beta[t^s](1+t)^h
+       \prod_i(2\mathrm i j p_i+q_iG_i(t))^{\alpha_i-\beta_i};
+\end{equation}
+otherwise the entry is zero. In particular $U_H$ has Gaussian-integer entries,
+and
+\begin{equation}\label{eq:ridout-rescale}
+ \log|\det U_H|=M\log D_H+
+    \sum_\sigma\log Q(\alpha_\sigma)
+   -\sum_\rho\log Q(\beta_\rho)+\log|\Delta_H|.
+\end{equation}
+We have $\sum_\sigma\log Q(\alpha_\sigma)\le MH$ and
+\begin{equation}\label{eq:ridout-logD}
+ \frac{\log D_H}{H}<\frac{\Lambda Fm}{v_0},\qquad \Lambda=4\log2.
+\end{equation}
+
+\subsection{Two integral row expansions}
+\label{sec:numerator-placeholder}
+
+Expanding \eqref{eq:ridout-cleared} by the powers $a_i-\beta_i$ of
+$q_iG_i(t)$ gives Yu's denominator expansion
+\begin{equation}\label{eq:ridout-den-row}
+ (U_H)_\rho=\sum_{(j',a,l)}Q(a-\beta)c_{\rho;j',a,l}\,v_{j',a,l},
+\end{equation}
+where the coefficient is zero unless $j'=j$, $a\ge\beta$, and $l\le s$,
+and on that support
+\[
+ c_{\rho;j,a,l}
+ =D_H\binom a\beta[t^{s-l}]\prod_iG_i(t)^{a_i-\beta_i},
+\]
+\[
+ v_{j',a,l}(h,\alpha)
+ =\binom hl\binom\alpha a
+       \prod_i(2\mathrm i j'p_i)^{\alpha_i-a_i}.
+\]
+Invalid exponent choices give zero coordinates. The vectors and coefficients
+are integral. The labels range over
+$0\le j'<K$, $w\cdot a\le H$, and $0\le l\le\lfloor H/w_0\rfloor$.
+Thus there are at most
+\begin{equation}\label{eq:ridout-den-labels}
+ L_{\rm den}(H)=K(1+\lfloor H/w_0\rfloor)N_A(H)
+\end{equation}
+labels with $w\cdot a\le AH$.
+
+For the second expansion, use instead the powers $a_i-\beta_i$ of
+$2\mathrm i j p_i$. The identity
+$\binom\alpha\beta\binom{\alpha-\beta}{a-\beta}
+=\binom a\beta\binom\alpha a$ gives
+\begin{equation}\label{eq:ridout-num-row}
+ (U_H)_\rho
+  =\sum_{\substack{a\ge\beta\\w\cdot a\le H}}
+     P(a-\beta)\binom a\beta(2\mathrm i j)^{|a-\beta|}V_{a,s},
+\end{equation}
+where
+\begin{equation}\label{eq:ridout-num-vector}
+ V_{a,s}(h,\alpha)
+ =D_H\binom\alpha a Q(\alpha-a)
+       [t^s](1+t)^h\prod_iG_i(t)^{\alpha_i-a_i}
+\end{equation}
+for $a\le\alpha$, and is zero otherwise. Crucially $V_{a,s}$ depends on
+$a,s$ and the column, but not on $j$ or $\beta$.
+These vectors are integral because
+$\alpha_i-a_i\le\lfloor H/w_i\rfloor$, so the same $D_H$ clears every
+Taylor denominator. The labels range over $w\cdot a\le H$ and
+$0\le s\le\lfloor H/v_0\rfloor$. Hence at most
+\begin{equation}\label{eq:ridout-num-labels}
+ L_{\rm num}(H)=(1+\lfloor H/v_0\rfloor)N_A(H)
+\end{equation}
+have $w\cdot a\le AH$.
+
+\subsection{Primewise divisibility with a common profile}
+
+Suppose each prime $\ell\in S$ has been assigned either to the numerators or
+to the denominators, consistently throughout the tuple. Let
+$b_{\ell i}=p_i$ or $q_i$ according to this assignment, and assume
+\[
+ v_\ell(p_iq_i)=v_\ell(b_{\ell i})
+ \quad\text{and}\quad
+ v_\ell(b_{\ell i})\log\ell\ge\lambda_\ell\log q_i
+\]
+for fixed $\lambda_\ell\ge0$. Put $\lambda=\sum_\ell\lambda_\ell$,
+and suppose also
+\begin{equation}\label{eq:ridout-profile-upper}
+ \log(|p_i|_S(q_i)_S)\le\kappa\log q_i,
+ \qquad \lambda\le\kappa<3.
+\end{equation}
+Assume both label counts in \eqref{eq:ridout-den-labels} and
+\eqref{eq:ridout-num-labels} are at most $\eta M$.
+
+For $e_\ell(a)=\sum_i a_i v_\ell(b_{\ell i})$, every label with
+$w\cdot a>AH$ satisfies
+\[
+ e_\ell(a)\log\ell
+ \ge\lambda_\ell\sum_i a_i\log q_i
+ \ge\lambda_\ell(w\cdot a-|a|)
+ \ge\lambda_\ell AH-\lambda_\ell H/w_*.
+\]
+Let
+\[
+ a_\ell(H)=\max\left\{0,
+  \left\lceil\frac{\lambda_\ell H(A-1/w_*)}{\log\ell}\right\rceil
+ \right\}.
+\]
+Apply Yu's divisibility lemma in $\mathbb Z[\mathrm i]$ with $b=\ell$,
+using \eqref{eq:ridout-den-row} or \eqref{eq:ridout-num-row} as assigned.
+The $\ell$-free factors of $b_{\ell i}$ are absorbed into the integral
+coefficients. Every nonzero term has exponent
+$e_\ell(a)-e_\ell(\beta)\ge0$. Thus
+\[
+ \ell^{\max\{0,(M-L_\ell(H))a_\ell(H)
+                      -\sum_\rho e_\ell(\beta_\rho)\}}
+ \mid\det U_H.
+\]
+Distinct rational primes are comaximal in $\mathbb Z[\mathrm i]$, so these
+divisors can be multiplied. Since $\det U_H\ne0$, its complex modulus is
+at least the resulting integer divisor. With $T=A(1-\eta)$, this gives
+\[
+ \log|\det U_H|
+ \ge MH\lambda T-\frac{MH\lambda(1-\eta)}{w_*}
+   -\sum_\rho\sum_i\beta_{\rho,i}\log(|p_i|_S(q_i)_S).
+\]
+Undoing \eqref{eq:ridout-rescale}, the remaining row term is bounded by
+\[
+ \log q_i-\log(|p_i|_S(q_i)_S)
+ \ge(1-\kappa)\log q_i
+ \ge(1-\kappa)w_i-(1-\kappa)_+.
+\]
+The last inequality treats both possible signs of $1-\kappa$.
+Since $\sum_\rho|\beta_\rho|\le MH\overline w_H/w_*$, we conclude
+\begin{equation}\label{eq:ridout-arithmetic}
+ \boxed{\frac{\log|\Delta_H|}{MH}
+ \ge -1+\lambda T+(1-\kappa)\overline w_H-E_{\rm ar}},
+ \qquad
+ E_{\rm ar}=\frac3{w_*}+\frac{\Lambda Fm}{v_0}.
+\end{equation}
+Indeed the rounding coefficient is
+$\lambda(1-\eta)+(1-\kappa)_+\overline w_H$, at most $1$ if
+$\kappa\le1$, and at most $\lambda<3$ if $\kappa>1$.
+
+\subsection{Proof of the theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:full-ridout}]
+It suffices to consider $0<\varepsilon\le1$. Suppose counterexamples occur
+for arbitrarily large denominators $q$. Since $|p|_S q_S\le |p|q$, they satisfy
+\[
+ \left|\pi-\frac pq\right|
+ \le\frac{|p|}{q}q^{-\varepsilon}.
+\]
+For large $q$ this forces $p>0$, and
+\[
+ \frac\pi{1+q^{-\varepsilon}}
+ \le\frac pq\le\frac\pi{1-q^{-\varepsilon}}.
+\]
+In particular $p<8q$ eventually.
+
+Use Yu's scalar parameter lemma with input $1+\varepsilon$ to choose
+positive rational $\theta,A,B,C,\eta$ such that
+\[
+ A^2<\theta<A<B<\min\{1/C,C\theta\},\qquad C>1,\quad C\theta<1,
+\]
+and, with $T=A(1-\eta)$,
+\begin{equation}\label{eq:ridout-gap}
+ g=(2+\varepsilon)T-(1+\varepsilon)\theta-1>0.
+\end{equation}
+In particular $T>\theta$.
+
+First suppose $d=|S|\ge1$. Choose a positive rational $\tau$ with
+\[
+ d\tau<\min\{\varepsilon/8,g/4,1/2\}.
+\]
+Discard counterexamples with $q$ too small to satisfy
+$\log8/\log q\le\varepsilon/8$. For each remaining fraction and each
+$\ell\in S$, assign $\ell$ to the numerator when $\ell\mid p$, and to
+the denominator otherwise. Reducedness gives
+$v_\ell(pq)=v_\ell(b_\ell)$ for the assigned side $b_\ell$.
+Also place
+\[
+ r_\ell(p,q)=\frac{v_\ell(pq)\log\ell}{\log q}
+\]
+in one of the intervals $[\lambda_\ell,\lambda_\ell+\tau)$ with
+$\lambda_\ell$ a nonnegative integer multiple of $\tau$.
+The profiles belong to a bounded box, since
+$\sum_\ell r_\ell(p,q)\le2+\varepsilon/8$. There are finitely many
+orientations and boxes, so one subfamily with unbounded denominators has both
+fixed. Put
+\[
+ \lambda=\sum_\ell\lambda_\ell,
+ \qquad\kappa=\lambda+d\tau,
+ \qquad\nu=2+\varepsilon-\kappa.
+\]
+Then $\kappa\le2+\varepsilon/4<3$, $3\varepsilon/4\le\nu\le2+\varepsilon$,
+and every fraction in this family satisfies the profile hypotheses above and
+\[
+ \left|\pi-\frac pq\right|\le q^{-\nu}.
+\]
+Moreover
+\begin{equation}\label{eq:ridout-profile-identities}
+ \nu+\kappa=2+\varepsilon,
+ \qquad\nu+\lambda=2+\varepsilon-d\tau.
+\end{equation}
+When $S=\varnothing$, simply set
+$\lambda=\kappa=0$, $\nu=2+\varepsilon$, and $d\tau=0$.
+
+Choose $F>2/\theta$ sufficiently large. For candidate dimensions $m$, set
+\[
+ K=\lfloor C^m\rfloor,\qquad w_0=B^{-m},\qquad
+ v_0=2K\theta^m w_0.
+\]
+These satisfy the geometric volume inequalities for all large $m$.
+At fixed $m$, the three relevant $H\to\infty$ limits are
+\[
+ \frac{\eta^2M}{HN_A(H)}\longrightarrow
+ L=\frac{\eta^2}{2(m+1)}\left(\frac BA\right)^m,
+\]
+\[
+ \frac{L_{\rm den}(H)}M\longrightarrow2(m+1)KA^m,
+ \qquad
+ \frac{L_{\rm num}(H)}M\longrightarrow
+       \frac{(m+1)A^m}{K\theta^m}.
+\]
+As $m\to\infty$, $L\to\infty$ since $B>A$, the denominator ratio tends
+to zero since $CA<1$, and the numerator ratio tends to zero since
+$A<C\theta$. This last inequality is already implied by $A<B<C\theta$.
+Also $K/w_0\to0$ and $m/v_0\to0$, as in Yu's argument.
+
+Thus we can fix $F$ and then $m$ so that $cL>2$, both limiting label
+ratios are below $\eta/2$, and all fixed terms in $E_{\rm an}+E_{\rm ar}$
+are small compared with $\min\{g,1\}$. Next choose the $m$ approximations
+successively from the selected subfamily to meet the separated-weight
+thresholds and make the remaining $1/w_*$ terms small. This is possible
+because the thresholds are independent of the centers and the subfamily has
+unbounded denominators. We may arrange
+\[
+ E_{\rm an}+E_{\rm ar}<\min\{g/4,1/4\}.
+\]
+
+Take $H\to\infty$ through the permissible degrees with a nonzero full-row
+minor. Both label capacities hold for large $H$. Set
+$x=\overline w_H\in[0,\theta]$. Since $T>\theta$ and $d\tau<1$,
+\[
+ \lambda T+(1-\kappa)x
+   =\lambda(T-x)+(1-d\tau)x\ge0.
+\]
+If the collision branch of \eqref{eq:ridout-analytic} dominates, comparison
+with \eqref{eq:ridout-arithmetic} gives
+\[
+ c\frac{\eta^2M}{HN_A(H)}
+ \le1+E_{\rm an}+E_{\rm ar}+o(1),
+\]
+contrary to $cL>2$.
+
+If the approximation branch dominates, the same comparison gives
+\[
+ (\nu+\lambda)T-(\nu+\kappa-1)x-1
+ \le E_{\rm an}+E_{\rm ar}+o(1).
+\]
+By \eqref{eq:ridout-profile-identities}, $x\le\theta$, and
+\eqref{eq:ridout-gap}, the left side is at least
+\[
+ (2+\varepsilon-d\tau)T-(1+\varepsilon)\theta-1
+ =g-d\tau T>3g/4.
+\]
+This again contradicts the error bound for large $H$.
+Both alternatives fail, proving the theorem.
+\end{proof}
+
+\paragraph{Arbitrary representations.}
+The same inequality holds for all representations $p/q$ with $p\ne0$ once $q$ is
+sufficiently large. Indeed, write $p=d\widetilde p$ and
+$q=d\widetilde q$ with $\gcd(\widetilde p,\widetilde q)=1$. Then
+\[
+ \frac{|p|_S q_S}{q^{2+\varepsilon}}
+ =\frac{d_S^2}{d^{2+\varepsilon}}
+   \frac{|\widetilde p|_S\widetilde q_S}
+        {\widetilde q^{2+\varepsilon}}
+ \le d^{-\varepsilon}
+   \frac{|\widetilde p|_S\widetilde q_S}
+        {\widetilde q^{2+\varepsilon}}.
+\]
+The reduced theorem handles sufficiently large $\widetilde q$. If a sequence
+of counterexamples with $q\to\infty$ has bounded $\widetilde q$, the
+estimate at the start of the proof implies $p/q\to\pi$, so only finitely
+many reduced fractions can occur. Their distances from $\pi$ are positive,
+whereas the displayed right side tends to zero as $d\to\infty$; this is
+impossible. For the denominator-only inequality one can use directly
+\[
+ \frac{q_S}{q^{2+\varepsilon}}
+ \le d^{-1-\varepsilon}
+       \frac{\widetilde q_S}{\widetilde q^{2+\varepsilon}}.
+\]
+
+\subsection{Immediate consequences}
+
+For every fixed finite prime set $S$, Theorem~\ref{thm:full-ridout} gives
+\[
+ \left|\pi-\frac pq\right|>\frac{q_S}{q^{2+\varepsilon}}
+\]
+for reduced fractions and sufficiently large $q$. In particular the exponent
+improves continuously with the smooth part of the denominator.
+
+If $p_k/q_k$ are the simple continued-fraction convergents to $\pi$, then
+$|\pi-p_k/q_k|<q_k^{-2}$ for large $k$. Applying the theorem for every
+$\varepsilon>0$ yields
+\[
+ \boxed{\frac{\log\bigl(|p_k|_S(q_k)_S\bigr)}{\log q_k}
+             \longrightarrow0.}
+\]
+Thus, for every fixed prime $\ell$, both
+$v_\ell(p_k)=o(\log q_k)$ and $v_\ell(q_k)=o(\log q_k)$.
+
+If both $p$ and $q$ are supported on $S$, the theorem instead reads
+\[
+ \left|\pi-\frac pq\right|>\frac{|p|}{q}\,q^{-\varepsilon}.
+\]
+For approximants near $\pi$, this excludes approximation at any fixed
+positive power rate in $q$.
+
+Finally, for every integer base $b\ge2$,
+\[
+ \boxed{\mu_b(1/\pi)=1.}
+\]
+To verify the reduction carefully, write an approximation $a/b^n$ to
+$1/\pi$ as $u/v$ in lowest terms. Then $v\mid b^n$, and the reciprocal
+$v/u$ approximates $\pi$ with an $S$-smooth numerator, where $S$ is the
+set of prime divisors of $b$. For approximants converging to $1/\pi$,
+$u\asymp v\to\infty$. The theorem gives
+$|\pi-v/u|>v/u^{2+\varepsilon/2}$, hence
+$|1/\pi-u/v|>C v^{-1-\varepsilon/2}$ for a fixed $C>0$. Since
+$v\le b^n$, this is greater than $b^{-n(1+\varepsilon)}$ for large $n$.
+The opposite exponent bound follows from rounding.
+
+\section{A logarithmic extension over rational and imaginary quadratic fields}
+\label{sec:logarithmic-extension}
+
+The denominator argument is not confined to a period of the exponential.
+The precise extension below uses moving multiplicative centres.  Its
+geometric input is Theorem~2 of Liu--Jiang--Zhang,
+\emph{Irrationality exponents of logarithms of positive rational numbers},
+\href{https://arxiv.org/html/2610.10192v3}{arXiv:2610.10192v3}.
+That paper establishes ordinary irrationality exponents of rational
+logarithms.  The restricted-denominator assertion and its proof below are
+derived here; the comparison of sources is not an exhaustive priority
+claim.
+
+\begin{theorem}[A denominator refinement for a logarithmic class]
+\label{thm:log-class-mixed}
+Let $E$ be $\mathbb Q$ or an imaginary quadratic number field, with a fixed
+embedding into $\mathbb C$.  Let $\xi\in\mathbb R\setminus\{0\}$, and assume
+that there is a $\lambda\in E^\times$ for which
+\[
+ \gamma=\exp(\lambda\xi)\in E^\times.
+\]
+For a finite set $S$ of rational primes put
+$q_S=\prod_{\ell\in S}\ell^{v_\ell(q)}$.  For every $\varepsilon>0$ there
+is $Q_0=Q_0(\xi,\lambda,S,\varepsilon)$ such that
+\begin{equation}\label{eq:log-class-mixed}
+ \left|\xi-\frac pq\right|>
+ \frac{q_S}{q^{2+\varepsilon}}
+ \qquad(p\in\mathbb Z,\ q\ge Q_0).
+\end{equation}
+Reducedness of $p/q$ is not required.  In particular, for every integer
+base $b\ge2$, one has $\mu_b(\xi)=1$; and for every fixed finite $S$,
+\[
+ \left|\xi-\frac pq\right|>q^{-1-\varepsilon}
+\]
+for all sufficiently large $S$-smooth denominators $q$.
+\end{theorem}
+
+\begin{proof}
+We give the exact changes to the determinant argument, including the
+additional height costs.  Throughout this proof $K$ denotes the number
+of centres, not a number field.  Choose positive integers $c,D$ such
+that
+\begin{equation}\label{eq:log-class-clearing-data}
+ \lambda=L/c,\qquad \gamma=U/D,\qquad L,U\in\mathcal O_E.
+\end{equation}
+These integers are fixed before any determinant parameter is chosen.
+
+\paragraph{The interpolation input.}
+The moving-centre theorem has local maps
+\[
+ P\longmapsto
+ P\bigl(y_j(1+t),c_{j1}+\log(1+t)+u_1,\ldots,
+                 c_{jm}+\log(1+t)+u_m\bigr).
+\]
+It allows arbitrary nonzero $y_j$, with at most $\kappa_0$ centres in
+each fibre $y_j=y$, provided the additive coordinates in that fibre
+are pairwise distinct in each coordinate.  Its volume conditions are
+\[
+ K(w_0/v_0)\theta^m<1,\qquad \kappa_0\theta^m<1.
+\]
+The successive thresholds for $w_1,\ldots,w_m$ are independent of the
+centres.  We use $\kappa_0=K$, so the sufficient conditions are exactly
+Yu's $K\theta^m<1$ and $K(w_0/v_0)\theta^m<1$.
+
+For an exponent $\nu>0$, take approximants satisfying
+$|\xi-p_i/q_i|\le q_i^{-\nu}$ and put
+\[
+ w_i=\lceil\log q_i\rceil,\quad
+ r_i=\lambda p_i/q_i,\quad \omega=\lambda\xi,\quad
+ y_j=\gamma^j,\quad c_{ji}=jr_i\quad(0\le j<K).
+\]
+For sufficiently large $q_i$, all $p_i$ are nonzero because $\xi\ne0$.
+Consequently $c_{0i},\ldots,c_{K-1,i}$ are pairwise distinct, and in
+particular the condition inside each equal-$y$ fibre holds.  Retain
+Yu's weighted column region $w_0h+w\cdot\alpha\le H$, row region
+$v_0s+(w\cdot\beta)/\theta<H$, truncations
+\[
+ T_i=\left\lceil Fw_i/v_0\right\rceil,\qquad
+ G_i(t)=\sum_{1\le k<T_i}\frac{(-1)^{k-1}}{k}t^k,
+\]
+and the integer
+\[
+ D_H=\prod_{i=1}^m
+ \operatorname{lcm}(1,\ldots,T_i-1)^{\lfloor H/w_i\rfloor}.
+\]
+The filtered change from $\log(1+t)$ to $G_i(t)$ is unchanged.  Thus
+there is a nonzero full-row minor $\Delta_H=\det\mathcal M_H$ for
+cofinally many sufficiently divisible $H$, where
+\begin{equation}\label{eq:log-class-entry}
+ \mathcal M_H((j,s,\beta),(h,\alpha))
+ =[t^su^\beta]\bigl(\gamma^j(1+t)\bigr)^h
+       \prod_i\bigl(j\lambda p_i/q_i+G_i(t)+u_i\bigr)^{\alpha_i}.
+\end{equation}
+The dimension and counting asymptotics remain
+\[
+ M\sim\frac{K\theta^mH^{m+1}}
+ {(m+1)!v_0\prod_iw_i},\qquad
+ N_A(H):=\#\{a\in\mathbb N^m:w\cdot a\le AH\}
+ \sim\frac{(AH)^m}{m!\prod_iw_i},
+\]
+and, writing
+$\overline w_H=(MH)^{-1}\sum_\rho w\cdot\beta_\rho$, one has
+$0\le\overline w_H\le\theta$.
+
+\paragraph{Exact denominator clearing.}
+Write $Q(a)=\prod_iq_i^{a_i}$.  Multiply column $(h,\alpha)$ by
+$D^{(K-1)h}c^{|\alpha|}Q(\alpha)$, and row $(j,s,\beta)$ by
+$D_Hc^{-|\beta|}/Q(\beta)$.  The resulting entry is zero if
+$\beta\nleq\alpha$; otherwise it is exactly
+\begin{equation}\label{eq:log-class-cleared-entry}
+ \widetilde{\mathcal M}_H(\rho,\sigma)
+ =D_H U^{jh}D^{(K-1-j)h}\binom\alpha\beta
+ [t^s](1+t)^h
+ \prod_i\bigl(jLp_i+cq_iG_i(t)\bigr)^{\alpha_i-\beta_i}.
+\end{equation}
+It belongs to $\mathcal O_E$.  Expanding the $q_iG_i$ terms gives
+\begin{equation}\label{eq:log-class-row-expansion}
+ (\widetilde{\mathcal M}_H)_\rho
+ =\sum_{j',a,\ell}Q(a-\beta)\,
+ C_{\rho;j',a,\ell}\,V_{j',a,\ell},
+\end{equation}
+where the coefficient is zero unless $j'=j$, $a\ge\beta$, and
+$\ell\le s$.  On that support,
+\[
+ C_{\rho;j,a,\ell}
+ =D_Hc^{|a|-|\beta|}\binom a\beta
+ [t^{s-\ell}]\prod_iG_i(t)^{a_i-\beta_i}\in\mathbb Z,
+\]
+and the vector, indexed by selected columns, is
+\[
+ V_{j',a,\ell}(h,\alpha)
+ =U^{j'h}D^{(K-1-j')h}\binom h\ell\binom\alpha a
+       \prod_i(j'Lp_i)^{\alpha_i-a_i}\in\mathcal O_E
+\]
+when $a\le\alpha$ and $\ell\le h$, and is zero otherwise.
+The sum is over
+$0\le j'<K$, $w\cdot a\le H$, and $0\le\ell\le\lfloor H/w_0\rfloor$;
+terms with unsupported coefficients are omitted, so $Q(a-\beta)$
+always has nonnegative exponents.  In particular the number of labels
+with $w\cdot a\le AH$ is still at most
+\[
+ K(1+\lfloor H/w_0\rfloor)N_A(H).
+\]
+For a common base $q_i=b^{n_i}$, the factor $Q(a-\beta)$ in
+\eqref{eq:log-class-row-expansion} is exactly
+$b^{\sum_i n_i(a_i-\beta_i)}$.  For the mixed statement we use its
+primewise valuations instead.
+
+\paragraph{Prime profiles and the arithmetic bound.}
+Suppose \eqref{eq:log-class-mixed} fails for unbounded $q$.
+Choose a small $\tau>0$.  A finite partition of the vectors
+\[
+ \left(\frac{v_\ell(q)\log\ell}{\log q}\right)_{\ell\in S}
+\]
+gives an infinite subfamily and lower endpoints $\sigma_\ell\ge0$
+such that
+\[
+ \sigma_\ell\log q\le v_\ell(q)\log\ell
+       <(\sigma_\ell+\tau)\log q.
+\]
+Put $d=|S|$, $\sigma=\sum_{\ell\in S}\sigma_\ell$, and
+$\kappa=\min(1,\sigma+d\tau)$.  Then
+\[
+ 0\le\sigma\le\kappa\le1,\qquad
+ \kappa-\sigma\le d\tau,\qquad
+ \log q_S\le\kappa\log q.
+\]
+Every counterexample in this subfamily satisfies
+$|\xi-p/q|\le q^{-\nu}$ with
+\[
+ \nu=2+\varepsilon-\kappa\ge1+\varepsilon,\qquad
+ \nu+\kappa=2+\varepsilon,\qquad
+ \nu+\sigma\ge2+\varepsilon-d\tau.
+\]
+When $S$ is empty, take $\sigma=\kappa=0$ without a partition.
+
+Assume the low-label capacity is at most $\eta M$ and put
+$t_0=A(1-\eta)$.  For a fixed prime $\ell\in S$, the valuation of the
+denominator factor attached to $a$ obeys
+\[
+ \sum_i a_i v_\ell(q_i)\log\ell
+ \ge\sigma_\ell\sum_i a_i\log q_i
+ \ge\sigma_\ell(w\cdot a-|a|).
+\]
+For a high label this is at least
+$\sigma_\ell AH-\sigma_\ell H/w_*$.  Applying the integral
+multilinear divisibility lemma to
+\eqref{eq:log-class-row-expansion}, one extracts the corresponding
+power of $\ell$ from the determinant.  The factors of $q_i$ prime to
+$\ell$ can be included in the integral coefficients.  Distinct rational
+prime powers are comaximal in $\mathcal O_E$, so their divisors multiply.
+For $0\ne z\in\mathcal O_E$ one has $|z|\ge1$: this is immediate in
+$\mathbb Q$, and in an imaginary quadratic field
+$|z|^2=N_{E/\mathbb Q}(z)\in\mathbb Z_{>0}$.  Hence the determinant
+has complex modulus at least its extracted positive integer divisor.
+Undoing the scaling gives
+\begin{equation}\label{eq:log-class-arithmetic}
+ \frac{\log|\Delta_H|}{MH}
+ \ge-1+\sigma t_0+(1-\kappa)\overline w_H-E_{\mathrm{ar}}',
+\end{equation}
+where a valid error is
+\begin{equation}\label{eq:log-class-ar-error}
+ E_{\mathrm{ar}}'
+ =\frac{\Lambda Fm}{v_0}+\frac{1+\log c}{w_*}
+       +\frac{(K-1)\log D}{w_0},\qquad \Lambda=4\log2.
+\end{equation}
+For completeness, the remaining row term before rounding is
+$\sum_{\rho,i}\beta_{\rho i}(\log q_i-\log(q_i)_S)$ and is at least
+$(1-\kappa)\sum_{\rho,i}\beta_{\rho i}\log q_i$.
+The combined rounding loss is at most
+$[\sigma(1-\eta)+(1-\kappa)\overline w_H]/w_*\le1/w_*$.
+The two new clearing losses in \eqref{eq:log-class-ar-error} use
+$h\le H/w_0$ and $|\alpha|\le H/w_*$ for each selected column;
+the favourable row powers of $c$ can be discarded.  Finally,
+$\log D_H/H<\Lambda Fm/v_0$ exactly as in Yu.
+
+\paragraph{The analytic bound, with explicit new constants.}
+Retain the entire functions
+\[
+ f_{a,P}(z)=[u^a]P(e^z,z+u_1,\ldots,z+u_m)
+           =\binom\alpha a e^{hz}z^{|\alpha|-|a|}.
+\]
+At $z=j\omega+\log(1+t)$ one now has
+$e^z=\gamma^j(1+t)$, so the row-translation identity is still exact.
+The translation errors satisfy
+\[
+ |j(r_i-\omega)|\le K|\lambda|q_i^{-\nu}.
+\]
+Set
+\[
+ L_\lambda=\max(1,|\lambda|),\qquad
+ L_\xi=\max(1,|\lambda\xi|),\qquad R=100K L_\xi.
+\]
+On $|t|=1/2$,
+$|j\omega+\log(1+t)|\le(K-1)|\omega|+\log2<R/2$.
+Consequently the Taylor-degree collision estimate is unchanged, with
+the holomorphic growth error replaced by
+$R/w_0+\log(2R)/w_*$.  In the translation-coefficient estimate, replace
+$\log(2K)$ by the safe upper bound $\log(2K L_\lambda)$.
+Thus, writing $c_0=(\log2)/4$, the complete bound is
+\begin{equation}\label{eq:log-class-analytic}
+ \frac{\log|\Delta_H|}{MH}
+ \le E_{\mathrm{an}}'+o(1)
+ +\max\left\{-c_0\frac{\eta^2M}{HN_A(H)},
+       -\nu(t_0-\overline w_H)\right\},
+\end{equation}
+with
+\begin{equation}\label{eq:log-class-an-error}
+ \begin{split}
+ E_{\mathrm{an}}'={}&\frac{\nu}{F}+\frac{2\log2}{v_0}
+       +\frac{100K L_\xi}{w_0}\\
+ &+\frac{\log4+\log(2K L_\lambda)+\nu
+                    +\log(200K L_\xi)}{w_*}.
+ \end{split}
+\end{equation}
+The $o(1)$ is uniform over the selected columns at fixed parameters.
+No algebraic conjugate estimate is hidden in this analytic step.
+
+\paragraph{Closure of the parameter inequalities.}
+Use Yu's scalar parameter lemma with input $1+\varepsilon$.  It gives
+rational $\theta,A,B_0,C_0,\eta$ such that
+\[
+ A^2<\theta<A<B_0<\min(C_0^{-1},C_0\theta),
+ \quad C_0>1,\quad C_0\theta<1,
+\]
+and
+\[
+ g=(2+\varepsilon)t_0-(1+\varepsilon)\theta-1>0.
+\]
+Choose $d\tau<g/4$ when $d>0$.  Choose $F$ large and then set
+\[
+ K=\lfloor C_0^m\rfloor,\qquad
+ w_0=B_0^{-m},\qquad v_0=2K\theta^mw_0.
+\]
+As $m\to\infty$ the collision limit
+\[
+ \lim_{H\to\infty}\frac{\eta^2M}{HN_A(H)}
+ =\frac{\eta^2}{2(m+1)}(B_0/A)^m
+\]
+tends to infinity, whereas the limiting low-label proportion
+$2(m+1)KA^m$ tends to zero.  Furthermore $K/w_0\to0$ and
+$m/v_0\to0$, so all the new fixed-constant errors are absorbed by
+increasing the chosen finite $m$.  Choose the approximants successively
+from the infinite profiled family to meet the interpolation thresholds
+and to make the $w_*^{-1}$ errors small.  This keeps the order of
+choices noncircular.
+
+Take the total error below $\min(g/4,1/2)$ and the collision limit
+larger than $2/c_0$, and finally let $H$ tend to infinity through the
+admissible heights.  The arithmetic main term in
+\eqref{eq:log-class-arithmetic} is at least $-1$, so the collision
+branch contradicts the chosen limit.  In the other branch, with
+$x=\overline w_H\le\theta$, comparison would require
+\[
+ (\nu+\sigma)t_0-(\nu+\kappa-1)x-1
+ \le E_{\mathrm{ar}}'+E_{\mathrm{an}}'+o(1).
+\]
+The left side is at least
+\[
+ (2+\varepsilon-d\tau)t_0-(1+\varepsilon)\theta-1
+ =g-d\tau t_0>3g/4,
+\]
+a contradiction.  This proves \eqref{eq:log-class-mixed}, including
+unreduced representations, since no step used coprimality.  The
+smooth-denominator specialization has $q_S=q$.  For $q=b^n$ choose
+$S$ to contain the primes of $b$; rounding supplies the reverse
+inequality $\mu_b(\xi)\ge1$.
+\end{proof}
+
+\subsection{A full numerator refinement for torsion centres}
+
+\begin{corollary}[The torsion subclass]
+\label{cor:log-class-torsion}
+Under the hypotheses of Theorem~\ref{thm:log-class-mixed}, assume in
+addition that $\gamma$ is a root of unity.  For every finite $S$ and
+$\varepsilon>0$, all reduced fractions $p/q$ with sufficiently large
+$q$ satisfy
+\begin{equation}\label{eq:log-class-full}
+ \left|\xi-\frac pq\right|>
+ \frac{|p|_S q_S}{q^{2+\varepsilon}},
+ \qquad |p|_S=\prod_{\ell\in S}\ell^{v_\ell(|p|)}.
+\end{equation}
+Here $p=0$ can be excluded, since a reduced fraction with $p=0$ has
+$q=1$.  In particular the full refinement holds for every nonzero
+rational multiple of $\pi/\sqrt d$, where $d$ is a positive squarefree
+integer.  Their reciprocals also have base-$b$ irrationality exponent
+one in every integer base.
+\end{corollary}
+
+\begin{proof}
+Let $h_0$ be the order of $\gamma$.  Now $\gamma\in\mathcal O_E^{\times}$,
+so take $D=1$ and $U=\gamma$.  Besides the denominator expansion, the
+same cleared matrix has the numerator expansion
+\[
+ (\widetilde{\mathcal M}_H)_\rho
+ =\sum_{a\ge\beta}\left(\prod_i p_i^{a_i-\beta_i}\right)
+       \binom a\beta(jL)^{|a-\beta|}W_{j\bmod h_0,a,s},
+\]
+where
+\[
+ \begin{split}
+ W_{r,a,s}(h,\alpha)
+ ={}&D_H\gamma^{rh}\binom\alpha a
+       c^{|\alpha-a|}\prod_iq_i^{\alpha_i-a_i}\\
+ &\mathrel{}\cdot[t^s](1+t)^h\prod_iG_i(t)^{\alpha_i-a_i}
+ \end{split}
+\]
+when $a\le\alpha$, and is zero otherwise.  These are integral vectors,
+and they depend only on $(r,a,s)$, not on $j$ or $\beta$ separately.
+Their low-label capacity is
+\[
+ h_0(1+\lfloor H/v_0\rfloor)N_A(H),
+\]
+whose ratio to $M$ tends to
+\[
+ \frac{h_0(m+1)A^m}{K\theta^m}\longrightarrow0
+ \quad(m\to\infty),
+\]
+since $A<C_0\theta$.
+The full numerator-and-denominator proof therefore applies to this
+same matrix: for each prime, fix an infinite subfamily on which it
+occurs on the numerator or denominator side and use the corresponding
+integral expansion.  Reducedness makes these choices disjoint.  If
+the exceptional inequality holds, then
+$|\xi-p/q|\le (|p|/q)q^{-\varepsilon}$; hence
+$|p|\asymp_\xi q$ and the total prime profile is at most $2+o(1)$.
+The signed row-weight estimate and the parameter gap of the full
+proof are unchanged.  The only extra fixed cost is
+$\log c/w_*$, already absorbed above.  This proves
+\eqref{eq:log-class-full}.
+
+For $\xi=\pi/\sqrt d$ take
+$E=\mathbb Q(\sqrt{-d})$, $\lambda=2\sqrt{-d}$, and $\gamma=1$;
+nonzero rational multiples are obtained by changing $\lambda$.
+For the reciprocal assertion, an approximation $u/v$ to $1/\xi$ with
+$v$ supported on fixed primes gives the reduced reciprocal $v/u$
+to $\xi$, whose numerator is smooth and whose denominator is comparable
+with $v$.  Equation~\eqref{eq:log-class-full}, with a smaller
+$\varepsilon$ to absorb fixed constants, gives
+$|1/\xi-u/v|>v^{-1-\varepsilon}$ eventually.  Reduction of a fraction
+with denominator $b^n$ leaves a denominator dividing $b^n$, yielding
+$\mu_b(1/\xi)=1$.
+\end{proof}
+
+\subsection{Examples and consequences}
+
+Theorem~\ref{thm:log-class-mixed} applies to the following explicit
+families (the stated number must be nonzero):
+\begin{itemize}
+\item $\xi=\log r$ for $r\in\mathbb Q_{>0}\setminus\{1\}$, with
+      $E=\mathbb Q$, $\lambda=1$, $\gamma=r$.
+\item $\xi=\arctan r$ for $r\in\mathbb Q\setminus\{0\}$, with
+      $E=\mathbb Q(i)$, $\lambda=2i$, and
+      $\gamma=(1+ir)/(1-ir)$.
+\item $\xi=\arctan(r\sqrt d)/\sqrt d$, with
+      $E=\mathbb Q(\sqrt{-d})$, $\lambda=2\sqrt{-d}$, and
+      $\gamma=(1+r\sqrt{-d})/(1-r\sqrt{-d})$.
+\item Every nonzero rational linear combination of logarithms of
+      positive rational numbers.  Clear the rational coefficients by
+      multiplying $\lambda$ by a common positive integer.
+      This also covers $\log\alpha$ when $\alpha>0$, $\alpha\ne1$,
+      and a positive integer power of $\alpha$ is rational.
+\item For a fixed $d$, every nonzero rational linear combination of
+      $\pi/\sqrt d$ and numbers $\arctan(r\sqrt d)/\sqrt d$ with rational
+      $r$.  The same clearing of rational coefficients makes the
+      exponential a product of elements of one imaginary quadratic
+      field.
+\end{itemize}
+The denominator conclusion is also stable under every rational affine
+change $x\mapsto ax+b$ with $a\ne0$.  Indeed an approximant to $ax+b$
+produces one to $x$ with an unreduced denominator $Cq$ for a fixed
+integer $C>0$; since $(Cq)_S\ge q_S$, apply the theorem with a smaller
+exponent increment to absorb the fixed constants.
+
+\paragraph{Smooth parts of continued-fraction denominators.}
+If $p_k/q_k$ are the continued-fraction convergents of one of these
+numbers, then $|\xi-p_k/q_k|<q_k^{-2}$.  Thus for every finite $S$,
+\[
+ (q_k)_S=q_k^{o(1)},\qquad
+ \frac{\log(q_k)_S}{\log q_k}\longrightarrow0.
+\]
+More generally, along approximants with error at most $q^{-\nu}$,
+the denominator refinement gives
+\[
+ \limsup\frac{\log q_S}{\log q}\le2-\nu.
+\]
+In the torsion subclass the same statements hold with
+$|p_k|_S(q_k)_S$ and $|p|_Sq_S$, respectively.
+
+\paragraph{Scope.}
+For moving centres of infinite multiplicative order, the factor
+$\gamma^{jh}$ depends both on the row centre and the column.  The cheap
+numerator label set in Corollary~\ref{cor:log-class-torsion} is then
+unavailable, so a full numerator refinement for general rational
+logarithms or rational arctangents is not asserted here.  Extension to
+general number fields also requires new estimates: a nonzero algebraic
+integer can have modulus smaller than one at the chosen embedding, so
+the single-embedding determinant lower bound used above no longer
+suffices.  The norm-compatible extension below supplies these estimates
+under an explicit additional hypothesis at every embedding.  None of
+the arguments here provides an effective threshold $Q_0$.
+
+\subsection{A norm-compatible extension to real quadratic logarithms}
+\label{sec:norm-compatible-extension}
+
+The restriction to an imaginary quadratic field can be relaxed when the
+analytic relation is compatible with every embedding.  The additional
+hypothesis below makes the missing conjugate estimates available.
+
+\begin{theorem}[Norm-compatible logarithmic data]
+\label{thm:norm-compatible-extension}
+Let $E$ be a number field, $\xi\in\mathbb R\setminus\{0\}$, and
+$\lambda,\gamma\in E^\times$.  Suppose that
+\begin{equation}\label{eq:norm-compatible-hypothesis}
+ \exp\bigl(\sigma(\lambda)\xi\bigr)=\sigma(\gamma)
+ \qquad\text{for every embedding }\sigma:E\hookrightarrow\mathbb C.
+\end{equation}
+Then for every finite set $S$ of rational primes and every
+$\varepsilon>0$,
+\[
+ \left|\xi-\frac pq\right|>\frac{q_S}{q^{2+\varepsilon}}
+\]
+for all integers $p$ and all sufficiently large positive integers $q$.
+If $\gamma$ is a root of unity, the full refinement
+\[
+ \left|\xi-\frac pq\right|>
+ \frac{|p|_Sq_S}{q^{2+\varepsilon}}
+\]
+also holds eventually for reduced fractions.  The thresholds obtained
+by these arguments remain ineffective.
+\end{theorem}
+
+\begin{proof}
+Use the matrix, rational row and column scalings, and integral label
+expansion of Theorem~\ref{thm:log-class-mixed}, now over $\mathcal O_E$.
+Moving-centre interpolation at one embedding supplies a minor
+$\Delta_H\in E^\times$.  Its conjugates are all nonzero, and the same
+selected rows and columns can be used at each embedding.  Put
+$d_E=[E:\mathbb Q]$ and replace the single logarithmic determinant
+size by
+\[
+ \mathcal A_H=\frac1{d_E}\sum_{\sigma:E\hookrightarrow\mathbb C}
+                  \log|\sigma(\Delta_H)|.
+\]
+If the prime-profile expansion extracts a positive integer divisor
+$B_H$ of the cleared determinant in $\mathcal O_E$, then
+\[
+ 0\ne N_{E/\mathbb Q}(\det\widetilde{\mathcal M}_H)
+       \in B_H^{d_E}\mathbb Z.
+\]
+Consequently its average logarithmic modulus is at least $\log B_H$.
+All row and column scaling factors are positive rational numbers, so
+undoing them gives exactly the arithmetic lower bound
+\eqref{eq:log-class-arithmetic}, with
+$\log|\Delta_H|$ replaced by $\mathcal A_H$ and no degree multiplier.
+
+For the analytic upper bound, at the embedding $\sigma$ take
+\[
+ r_{i,\sigma}=\sigma(\lambda)p_i/q_i,\qquad
+ \omega_\sigma=\sigma(\lambda)\xi.
+\]
+Hypothesis~\eqref{eq:norm-compatible-hypothesis} is precisely the
+identity needed for the exact translation:
+\[
+ e^{j\omega_\sigma+\log(1+t)}
+       =\sigma(\gamma)^j(1+t).
+\]
+Use uniform constants
+\[
+ L_\lambda=\max_\sigma\max(1,|\sigma(\lambda)|),\qquad
+ L_\xi=\max_\sigma\max(1,|\sigma(\lambda)\xi|).
+\]
+Every conjugate satisfies \eqref{eq:log-class-analytic} with the same
+right side and the same error \eqref{eq:log-class-an-error}.  Averaging
+the finitely many bounds therefore proves that analytic inequality
+for $\mathcal A_H$.  The prime-profile contradiction is now identical.
+If $\gamma$ is torsion, its order is preserved under all embeddings;
+the additional numerator labels from
+Corollary~\ref{cor:log-class-torsion} give the full assertion by the
+same norm argument.
+\end{proof}
+
+\begin{lemma}[Reduction of norm-compatible data]
+\label{lem:norm-compatible-reduction}
+Under the hypotheses of Theorem~\ref{thm:norm-compatible-extension},
+\[
+ \lambda^2\in\mathbb Q,\qquad \gamma\in\mathbb Q(\lambda).
+\]
+Thus the formulation over an arbitrary number field introduces no
+genuinely higher-degree minimal data.
+\end{lemma}
+
+\begin{proof}
+Fix the given embedding of $E$ in $\mathbb C$ and let $N$ be a finite
+Galois extension of $\mathbb Q$ containing $E$.  For every
+$g\in\operatorname{Gal}(N/\mathbb Q)$, compatibility gives
+$\exp(g(\lambda)\xi)=g(\gamma)$.
+
+If $\gamma\ne1$, the nonzero number $L=\lambda\xi$ is a complex
+logarithm of the algebraic number $\gamma\notin\{0,1\}$.  Hence
+\[
+ \exp\left(\frac{g(\lambda)}{\lambda}L\right)=g(\gamma)
+\]
+is an algebraic value of $\gamma^{g(\lambda)/\lambda}$, using this
+particular logarithm branch.  The Gelfond--Schneider theorem implies
+that the algebraic exponent $g(\lambda)/\lambda$ is rational.
+If $\gamma=1$, instead write
+$\lambda\xi=2\pi\mathrm i k$ and
+$g(\lambda)\xi=2\pi\mathrm i k_g$, where $k,k_g$ are nonzero
+integers.  Their ratio again gives $g(\lambda)/\lambda\in\mathbb Q$.
+
+Put $r_g=g(\lambda)/\lambda\in\mathbb Q^\times$.
+Since Galois automorphisms fix rational numbers,
+$r_{gh}=r_gr_h$.  Its image is a finite subgroup of
+$\mathbb Q^\times$, so $r_g\in\{1,-1\}$.  It follows that every
+Galois automorphism fixes $\lambda^2$, proving $\lambda^2\in\mathbb Q$.
+Moreover, if $g$ fixes $\lambda$, compatibility gives
+$g(\gamma)=\exp(\lambda\xi)=\gamma$.  The fixed-field theorem
+therefore gives $\gamma\in\mathbb Q(\lambda)$.
+\end{proof}
+
+If $\lambda$ is rational, then $\gamma$ is rational.  Otherwise
+$\mathbb Q(\lambda)$ is quadratic and its nontrivial automorphism
+sends $\lambda$ to $-\lambda$ and $\gamma$ to $\gamma^{-1}$.
+When this field is real quadratic, the following family is therefore
+the substantive addition to the rational and imaginary quadratic cases.
+
+\begin{corollary}[A real quadratic family]
+\label{cor:real-quadratic-family}
+Let $d>1$ be a positive squarefree integer and let
+$\gamma\in\mathbb Q(\sqrt d)$ be positive at the chosen real embedding,
+with $\gamma\ne1$ and $N_{\mathbb Q(\sqrt d)/\mathbb Q}(\gamma)=1$.
+Then
+\[
+ \xi=\frac{\log\gamma}{\sqrt d}
+\]
+satisfies the denominator refinement of
+Theorem~\ref{thm:norm-compatible-extension}.  In particular
+$\mu_b(\xi)=1$ for every integer base $b\ge2$.
+The same conclusion holds for positive $\gamma$ of norm $-1$.
+\end{corollary}
+
+\begin{proof}
+For norm $1$, put $E=\mathbb Q(\sqrt d)$ and $\lambda=\sqrt d$.
+The other embedding sends $\lambda$ to $-\lambda$ and $\gamma$ to
+$\gamma^{-1}$, so \eqref{eq:norm-compatible-hypothesis} holds at both
+embeddings.  For norm $-1$, apply the norm-$1$ case to $\gamma^2$ and
+use rational scaling by $1/2$.
+\end{proof}
+
+Examples include
+\[
+ \frac{\log(3+2\sqrt2)}{\sqrt2},\quad
+ \frac{\log(1+\sqrt2)}{\sqrt2},\qquad
+ \frac{\operatorname{arctanh}(r\sqrt d)}{\sqrt d}
+ \quad\bigl(r\in\mathbb Q\setminus\{0\},\ |r|\sqrt d<1\bigr).
+\]
+For the last example take $\lambda=2\sqrt d$ and
+$\gamma=(1+r\sqrt d)/(1-r\sqrt d)$, which is positive and has norm one.
+For a fixed real quadratic field, nonzero rational linear combinations
+of the normalized logarithms in Corollary~\ref{cor:real-quadratic-family}
+are covered by clearing rational coefficients and multiplying the
+corresponding norm-one elements.  Rational affine transformations and
+the continued-fraction and digit consequences above then apply as well.
+This does not prove the same restricted theorem for unnormalized
+$\log\gamma$ with arbitrary real quadratic $\gamma$: the compatibility
+condition is essential to the conjugate analytic bounds used here.
+
+\section{Periodic digit runs with growing periods}
+
+The following consequence applies to every irrational real number satisfying
+the denominator theorem, including the constants covered above.
+
+\begin{proposition}\label{prop:periodic-runs}
+Suppose that for every finite prime set $S$ and every $\varepsilon>0$,
+\[
+\left|x-\frac pq\right|>\frac{q_S}{q^{2+\varepsilon}}
+\]
+for all sufficiently large denominators $q$, allowing unreduced fractions.
+Fix an integer base $b\ge2$. If a run of $L$ digits beginning after $n$
+fractional digits has period $r\ge1$, then for every $\varepsilon>0$,
+\[
+\boxed{L<2r+\varepsilon(n+r)}
+\]
+whenever $n+r$ is sufficiently large. In particular,
+\[
+L\le2r+o(n+r)
+\]
+uniformly over such runs, and $r=o(n)$ implies $L=o(n)$.
+\end{proposition}
+
+\begin{proof}
+If $L<r$, the assertion is immediate, so suppose $L\ge r$.
+Continue the length-$r$ word periodically after the first $n$ digits.
+The resulting rational number has a representation $P/Q$ with
+\[
+Q=b^n(b^r-1),\qquad
+\left|x-\frac PQ\right|\le b^{-(n+L)}.
+\]
+Let $S$ be the set of prime divisors of $b$. Since $b$ and $b^r-1$
+are coprime, $Q_S=b^n$. Also $Q<b^{n+r}$. The denominator estimate gives
+\[
+b^{-(n+L)}\ge\left|x-\frac PQ\right|
+>\frac{b^n}{Q^{2+\varepsilon}}
+>b^{n-(2+\varepsilon)(n+r)}.
+\]
+Taking logarithms and rearranging proves the stated inequality.
+The unreduced version is useful here: a large periodic representation
+need not have a large reduced denominator. The reduction argument in
+the preceding theorem ensures the bound uniformly for large $Q$.
+\end{proof}
+
+For each fixed period, Yu's fixed-prime-support theorem already gives
+$L=o(n)$. The point of Proposition~\ref{prop:periodic-runs} is that
+$r$ may now grow with $n$: the prime divisors of $b^r-1$ need not remain
+in a fixed set.
+
+\begin{corollary}
+If two identical length-$k$ blocks begin after positions $n$ and $n+r$,
+then $k\le r+o(n+r)$ as $n+r\to\infty$.
+\end{corollary}
+\begin{proof}
+When $k\le r$ there is nothing to prove. Otherwise the overlapping
+blocks form a word of length $r+k$ and period $r$. Apply the proposition.
+\end{proof}
+
+These estimates constrain long repetitions. They do not give digit
+frequencies, exponential-sum cancellation, or normality.
+
+
+\section{Effective separation and finite determinant certificates}
+\label{sec:effective-separation}
+
+The argument below extracts a computable restriction on the arrangement of
+exceptional approximations from the interpolation theorem of
+\cite{openai2026} and the determinant estimates of \cite{yu2026}.
+It does not bound the largest exceptional denominator.
+We give a complete parameter recipe, so computability here has a
+specified terminating algorithm.
+
+\subsection{A rational parameter recipe}
+
+Fix an integer \(b\ge2\) and a rational number \(\nu>1\).
+Define
+\[
+ \lambda_0=\frac{3\nu+1}{4(\nu+1)},\qquad
+ d=\frac{2\lambda_0-1}{2\lambda_0^2},\qquad
+ \theta=1-d,\qquad A=1-\lambda_0d.
+\]
+Then \(1/2<\lambda_0<\nu/(\nu+1)\), \(0<d<1\), and
+\[
+ \theta-A^2=\frac12(2\lambda_0-1)d>0,\qquad
+ g_0:=\nu(A-\theta)-(1-A)=\frac{(\nu-1)d}{4}>0.
+\]
+Put
+\[
+ C=\frac12\left(\frac A\theta+\frac1A\right),\qquad
+ B=\frac12\left(A+\min\{1/C,C\theta\}\right),
+\]
+\[
+ \eta=\frac{g_0}{2(\nu+1)A},\qquad
+ g=\frac{g_0}{2},\qquad
+ \varepsilon_0=\min\{g/2,1/2\}.
+\]
+All these numbers are rational. In particular,
+\[
+ A^2<\theta<A<B<\min\{1/C,C\theta\},\qquad C>1,\qquad C\theta<1,
+\]
+and, on writing \(t=A(1-\eta)\),
+\begin{equation}
+ \nu(t-\theta)-(1-t)=g>0.
+ \label{eq:eff-gap}
+\end{equation}
+Choose an integer
+\[
+ F>\max\{2/\theta,3\nu/\varepsilon_0\}.
+\]
+For each positive integer \(m\), set
+\[
+ K=\lfloor C^m\rfloor,\qquad w_0=B^{-m},\qquad
+ v_0=2K\theta^m w_0,\qquad
+ L=\frac{\eta^2}{2(m+1)}(B/A)^m.
+\]
+Choose the first \(m\) for which
+\begin{equation}
+ L>16,\qquad
+ 2(m+1)KA^m<\eta/2,\qquad
+ \frac{4Fm+2}{v_0}+\frac{100K}{w_0}<\varepsilon_0/3.
+ \label{eq:eff-dimension}
+\end{equation}
+This is a terminating search using rational arithmetic:
+\(B/A>1\), \(CA<1\), \(CB<1\), and \(C\theta/B>1\)
+give the required limits, exactly as in the parameter argument of
+\cite{yu2026}.
+The replacements of logarithmic constants are justified by
+\[
+ \frac12<\log2<1,\qquad
+ c:=\frac{\log2}{4}>\frac18,\qquad
+ \Lambda:=4\log2<4.
+\]
+In particular, \(L>16\) implies \(cL>2\).
+
+Choose an integer
+\begin{equation}
+ W_{\min}>\frac{3(3+\nu+202K)}{\varepsilon_0}.
+ \label{eq:eff-minweight}
+\end{equation}
+For any tuple of weights with \(w_*:=\min_{i>0}w_i\ge W_{\min}\),
+the sum of Yu's arithmetic and analytic error terms is less than
+the rational bound
+\begin{equation}
+ \widetilde E=
+ \frac{\nu}{F}+\frac{4Fm+2}{v_0}
+ +\frac{100K}{w_0}
+ +\frac{3+\nu+202K}{w_*}
+ <\varepsilon_0.
+ \label{eq:eff-error}
+\end{equation}
+Here we used
+\(\log4<2\), \(\log(2K)<2K\), and \(\log(200K)<200K\).
+These bounds are intentionally coarse.
+
+\subsection{Explicit weight separation}
+
+Choose the first \(\sigma\) in the sequence \(1/2,1/4,1/8,\ldots\)
+for which
+\begin{equation}
+ \begin{split}
+ (1+3\sigma)^{m+1}K(w_0/v_0)\theta^m&<1,\\
+ (1+3\sigma)^mK\theta^m&<1,\\
+ (1+\sigma)\theta&<1.
+ \end{split}
+ \label{eq:eff-sigma}
+\end{equation}
+The strict volume hypotheses guarantee termination.
+Set
+\[
+ C_*=\max_{1\le k\le m}2k!\left(\frac{m+2}{\sigma}\right)^k,
+ \qquad
+ D_{\mathrm{sep}}=
+ C_*\theta^{-m}\max\{1,v_0\}\max\{1,w_0^{-1}\}.
+\]
+
+\begin{proposition}
+\label{prop:eff-separation}
+Suppose all positive-coordinate weights are at least \(1\), and
+\[
+ w_i>D_{\mathrm{sep}}
+       \bigl(1+\max_{j<i}w_j\bigr)^m\qquad(1\le i\le m),
+\]
+where the empty maximum is \(0\).
+Then all the finite weight-separation inequalities in the proof of
+the interpolation theorem of \cite{openai2026} hold.
+\end{proposition}
+
+\begin{proof}
+That proof imposes
+\[
+ \prod_{a\in I}w_a>C_*\prod_{j\in J}v_j,
+ \qquad v_j=w_j/\theta\quad(j>0),
+\]
+for equal-cardinality subsets \(I,J\subseteq\{0,\ldots,m\}\),
+of cardinality between \(1\) and \(m\), whenever the largest positive
+index in \(I\triangle J\) belongs to \(I\).
+Call that index \(i\).
+Common positive indices cancel; their remaining contributions are
+powers of \(\theta^{-1}\). Every unmatched index other than \(i\)
+is smaller than \(i\). Solving the required inequality for \(w_i\),
+the numerator contains at most \(m\) earlier positive weights,
+whereas the positive-weight denominator is at least \(1\).
+The zeroth-coordinate factor is at most
+\(\max\{1,v_0\}\max\{1,w_0^{-1}\}\), and the total \(\theta\)-factor
+is at most \(\theta^{-m}\).
+The asserted sufficient condition follows.
+\end{proof}
+
+\subsection{A computable forbidden pattern}
+
+Define
+\[
+ \mathcal E_{b,\nu}=
+ \left\{n\ge1:
+ \left|\pi-\frac{a}{b^n}\right|\le b^{-\nu n}
+ \text{ for some }a\in\mathbb Z\right\}.
+\]
+Choose an integer
+\[
+ N_*>2(D_{\mathrm{sep}}+W_{\min}+1),
+\]
+and define
+\begin{equation}
+ G(n)=
+ \left\lceil
+ 2(D_{\mathrm{sep}}+1)b^m(1+n)^m
+ \right\rceil.
+ \label{eq:eff-G}
+\end{equation}
+
+\begin{theorem}[Effective separation]
+\label{thm:effective-separation}
+With the preceding computable choices, there do not exist
+\(n_1,\ldots,n_m\in\mathcal E_{b,\nu}\) such that
+\[
+ n_1\ge N_*,
+ \qquad n_{i+1}\ge G(n_i)\quad(1\le i<m).
+\]
+\end{theorem}
+
+\begin{proof}
+Suppose such a tuple exists and write
+\(q_i=b^{n_i}\), \(w_i=\lceil\log q_i\rceil\).
+For every integer \(n\ge1\),
+\[
+ \frac n2<n\log b\le\lceil n\log b\rceil\le bn.
+\]
+The last bound follows from \(\log b<b-1\).
+Consequently \(w_1>D_{\mathrm{sep}}+W_{\min}\), and
+\[
+ w_{i+1}\ge \frac{n_{i+1}}2
+ \ge(D_{\mathrm{sep}}+1)b^m(1+n_i)^m
+ >D_{\mathrm{sep}}(1+w_i)^m.
+\]
+The weights increase, so Proposition~\ref{prop:eff-separation}
+applies, and \eqref{eq:eff-error} holds.
+
+Choose a numerator \(a_i\) for each exceptional approximation.
+Since \(\pi>3\) and \(q_i^{-\nu}<1\), it is nonzero.
+Thus the interpolation centers
+\(c_{ji}=2\mathrm i\,j a_i/q_i\), \(0\le j<K\), are
+coordinatewise distinct.
+The interpolation theorem gives a nonzero full-row minor
+\(\Delta_H\) for arbitrarily large sufficiently divisible degrees \(H\).
+
+All the dimension, weight, and center data are now fixed.
+The limiting ratio of low arithmetic labels to rows is
+\(2(m+1)KA^m<\eta/2\), so the arithmetic divisibility bound of
+\cite{yu2026} applies for sufficiently large \(H\).
+The normalized analytic collision quantity tends to \(L\),
+with \(cL>2\).
+Writing \(x=\bar w_H\), so \(0\le x\le\theta\), the arithmetic bound is
+\[
+ \frac{\log|\Delta_H|}{MH}
+ \ge -(1-t)-E_{\mathrm{ar}}.
+\]
+If the collision branch of the analytic upper bound dominates,
+comparison forces its saving to be at most
+\(1-t+\widetilde E+o(1)<1+\varepsilon_0+o(1)\), contrary to
+its limit being greater than \(2\).
+If the approximation branch dominates, comparison forces
+\[
+ \nu(t-x)-(1-t)\le\widetilde E+o(1).
+\]
+Its left side is at least \(g\) by \eqref{eq:eff-gap},
+whereas \(\widetilde E<\varepsilon_0\le g/2\).
+This is again impossible for sufficiently large \(H\).
+\end{proof}
+
+\begin{remark}
+An arbitrary specified computable exponent greater than \(1\) can be
+handled by first choosing a smaller rational exponent greater than
+\(1\). Exceptional approximations for the original exponent are also
+exceptional for the smaller exponent.
+\end{remark}
+
+\subsection{Finite determinant certificates}
+
+For a fixed candidate tuple satisfying the geometric and weight
+conditions, the asymptotic determinant comparison can itself be
+turned into a finite certificate.
+For each positive integer \(H\), compute exactly
+\[
+ M=K\,\#\{(s,\beta)\in\mathbb Z_{\ge0}^{m+1}:
+             v_0s+(w\cdot\beta)/\theta<H\},
+\]
+\[
+ N_A(H)=\#\{a\in\mathbb Z_{\ge0}^m:w\cdot a\le AH\},
+ \qquad
+ Q_H=(H+1)^{2m}(\lfloor H/v_0\rfloor+1).
+\]
+For a positive integer \(n\), let
+\(\operatorname{bits}(n)=\lfloor\log_2n\rfloor+1\).
+The explicit remainder in Yu's analytic proof is at most
+\[
+ \frac{\log M+\log Q_H+\frac14\log2
+                    -\log(1-2^{-1/2})}{H}.
+\]
+Since
+\(\frac14\log2-\log(1-2^{-1/2})<2\) and
+\(\log n\le\operatorname{bits}(n)\), the rational bound
+\begin{equation}
+ R_H=
+ \frac{\operatorname{bits}(M)+\operatorname{bits}(Q_H)+2}{H}
+ \label{eq:eff-remainder}
+\end{equation}
+suffices. For fixed weights, \(R_H\to0\).
+
+\begin{proposition}[Finite certificate algorithm]
+\label{prop:eff-certificate}
+For a fixed tuple of rational approximants with nonzero numerators and
+weights satisfying the preceding requirements, enumerate positive
+integers \(H\). Stop when the interpolation matrix has full row rank
+and
+\begin{equation}
+ \begin{split}
+ K(1+\lfloor H/w_0\rfloor)N_A(H)&\le\eta M,\\
+ \widetilde E+R_H&<g,\\
+ \frac18\,\frac{\eta^2M}{HN_A(H)}
+   &>1-t+\widetilde E+R_H.
+ \end{split}
+ \label{eq:eff-finite-certificate}
+\end{equation}
+This algorithm terminates. Its output certifies that at least one
+approximation in the tuple fails the exceptional inequality.
+\end{proposition}
+
+\begin{proof}
+The scalar inequalities in \eqref{eq:eff-finite-certificate} are
+rational and exactly decidable. They hold for all sufficiently
+large \(H\), by the strict margins already proved.
+The interpolation theorem supplies full row rank at all sufficiently
+large degrees in an arithmetic progression.
+Enumerating all positive integers therefore eventually finds a
+successful degree.
+
+After replacing the logarithm by Yu's rational Taylor truncations,
+the interpolation matrix has entries in \(\mathbb Q(\mathrm i)\).
+Full row rank is decidable by exact linear algebra, and a nonzero
+full-row minor is a finite witness.
+The first condition permits the arithmetic bound.
+The second condition contradicts the approximation branch of the
+analytic estimate, using \(x\le\theta\).
+The third contradicts the collision branch, using
+\(c=(\log2)/4>1/8\).
+Thus the hypothetical conjunction of all exceptional inequalities
+is impossible.
+\end{proof}
+
+\begin{remark}
+An explicit Serre-vanishing threshold is unnecessary for this
+algorithm. The interpolation theorem proves eventual success of the
+rank search for fixed data, and a single successful degree suffices.
+A rank calculation at one degree is not being used as a claim about
+all larger degrees.
+\end{remark}
+
+\subsection{A verified example and the remaining limitation}
+
+For \(\nu=2\), the scalar recipe gives
+\[
+ \lambda_0=\frac7{12},\quad d=\frac{12}{49},\quad
+ \theta=\frac{37}{49},\quad A=\frac67,\quad
+ C=\frac{511}{444},\quad B=\frac{63}{73},
+\]
+\[
+ \eta=\frac1{84},\qquad
+ g=\frac3{98},\qquad
+ \varepsilon_0=\frac3{196}.
+\]
+One valid choice is
+\[
+ F=393,\qquad m=3072,\qquad \sigma=\frac1{16384},
+\]
+with
+\[
+ K=\left\lfloor(511/444)^{3072}\right\rfloor,\qquad
+ w_0=(73/63)^{3072},\qquad
+ v_0=2K(37/49)^{3072}w_0.
+\]
+The dimension inequalities \eqref{eq:eff-dimension} and all three
+inequalities \eqref{eq:eff-sigma} have been checked by exact
+rational arithmetic in the accompanying verification script.
+The sizes are enormous; these choices establish computability,
+not a practical numerical irrationality measure.
+
+Theorem~\ref{thm:effective-separation} also covers
+\(\mathcal E_{b,\nu}\cap[N_*,\infty)\) by at most \(m-1\)
+intervals of the form
+\[
+ [a_j,G(a_j)).
+\]
+Indeed, choose the first exceptional exponent \(a_1\), then the
+first exception at least \(G(a_1)\), and continue.
+Reaching \(m\) centers would contradict the theorem.
+The locations \(a_j\) are not provided effectively.
+
+\begin{remark}
+These results do not compute \(n_0(b,\nu)\) beyond which no
+exception occurs. A single exception at an arbitrarily large
+exponent is compatible with the forbidden-pattern conclusion.
+Exact rank search concerns a fixed candidate tuple and gives no
+stopping criterion for a search through the entire exceptional set.
+A fully effective optimal irrationality measure requires an
+additional argument controlling an individual sufficiently large
+exception, or otherwise bounding the final exceptional scale.
+\end{remark}
+
+
+\section{Verification, limitations, and next steps}
+
+The new numerator expansion was checked independently by direct binomial
+expansion. The accompanying script \texttt{verify\_yu\_row\_identity.py}
+also checks 2,916 exact Gaussian-rational coefficient identities in a
+two-coordinate example, including zero centres and nonconstant truncated
+logarithms. The script \texttt{verify\_yu\_effective\_parameters.py}
+checks the displayed $\nu=2$ parameters with exact rational arithmetic.
+These checks supplement the proofs; they do not instantiate the enormous
+interpolation matrices in the numerical example or verify the upstream
+geometric theorems.
+
+The asymptotic estimates in the approximation theorems remain ineffective
+as bounds on the final exceptional denominator. The finite profile
+partition and the selection of separated approximants retain the same
+logical obstruction as Yu's original argument. Optimizing the parameters
+in the effective separation theorem does not, by itself, overcome it.
+
+The full numerator-and-denominator bound is proved for $\pi$ and the
+torsion cases of the logarithmic extensions. For a moving multiplicative
+coordinate of infinite order, the factor $\gamma^{jh}$ depends on both
+the centre and the column. The numerator label count used here does not
+automatically transfer to that setting. No full two-sided theorem for
+general rational logarithms is asserted.
+
+Likewise, the two-sided theorem does not automatically pass through an
+arbitrary rational fractional-linear transformation: its numerator and
+denominator become two new linear forms, whose smooth parts require
+separate control. Inversion and rational scaling can be handled directly;
+general translation of the two-sided statement has not been established
+by the argument here.
+
+The most concrete next tasks are to formalize the second row expansion
+and the prime-profile argument in the existing Lean framework, obtain
+external review of the resulting approximation theorem, and investigate
+an auxiliary construction that can exclude one sufficiently large
+exception without requiring a separated tuple. The latter is the
+substantive step toward an effective optimal measure.
+
+\begin{thebibliography}{9}
+\bibitem{yu2026}
+Yin-Kai Yu, \emph{The base-$b$ irrationality exponent of $\pi$ is one},
+Hexagon 2612.00356v3, December 2026.
+\url{https://hexagonmath.org/2612.00356v3}.
+Manuscript source:
+\url{https://github.com/YinkaiYu/pi-base-b-irrationality-exponent/blob/main/paper/main.tex}.
+Inspected source blob:
+\texttt{1ed3df723c251fbe3fe00460ee6e9849a620c43f}.
+
+\bibitem{openai2026}
+OpenAI, \emph{The irrationality exponent of $\pi$ is 2},
+24 September 2026. Interpolation source:
+\url{https://github.com/openai/math/blob/main/preprints/The-irrationality-exponent-of-pi-is-2-September-24-2026/build/sections/interpolation.tex}.
+Inspected source blob:
+\texttt{69dd30eac65dd0817226970299e4100e15e9ec0b}.
+
+\bibitem{ljz2026}
+Jingwen Liu, Kai Jiang, and Pingwen Zhang,
+\emph{Irrationality exponents of logarithms of positive rational numbers},
+arXiv:2610.10192v3, 5 November 2026.
+\url{https://arxiv.org/html/2610.10192v3}.
+The moving-centre input is Theorem 2.
+\end{thebibliography}
+\end{document}

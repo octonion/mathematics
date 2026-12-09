@@ -1,0 +1,252 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor}
+\usepackage[margin=.83in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue!45!black,linkcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Uniform separators for the symmetric edge polytopes of K(7,n)}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Uniform separators for the symmetric\\[2pt] edge polytopes of \(K_{7,n}\)}\\[7pt]
+{\small Research note \quad December 5, 2026}
+\end{center}
+
+\textbf{Theorem.} For every integer \(n\ge7\), the Ehrhart polynomial \(E_{7,n}(s)\) of
+\(\operatorname{conv}\{\pm(e_v-e_w):vw\in E(K_{7,n})\}\), in its induced integer lattice,
+has \(n+6\) simple zeros, all on \(\Re s=-\tfrac12\).
+
+\textbf{Proof.}
+Put \(d=n+6\) and \(s=(-1+\ii y)/2\). Use the monic polynomials
+\[
+ P_0=1,\qquad P_1=y,\qquad P_{k+1}=yP_k-k^2P_{k-1}.
+\]
+Let \(Q_n(y)=d!E_{7,n}(s)/(c_0\ii^d)\), with \(c_0>0\) as on page 2.
+The seven-term expansion reduces to (1). Page 2 gives its coefficients
+and a finite verification.
+\[
+ \boxed{\quad a(n) Q_n(y)=A_n(y^2)P_n(y)-2n\,y B_n(y^2)P_{n-1}(y).\quad} \tag{1}
+\]
+Here \(A_n\) is cubic and \(B_n\) is quadratic, both with positive leading coefficients;
+\(a(n)\) is the leading coefficient of \(A_n\).
+
+Let \(u=y^2\). For each test point, the sign shown holds coefficient by coefficient
+in \(1,n,\ldots,n^6\). The positive integer alongside each sign is the smallest
+coefficient after multiplication by that sign.
+\begin{center}
+\begin{tabular}{r|rr|rr}\toprule
+\(u\) & \(\operatorname{sgn} A_n\) & minimum & \(\operatorname{sgn} B_n\) & minimum\\\midrule
+0  &$-$&94\,815&$+$&36\,334\\
+4  &$+$&69\,965&$+$&15\,230\\
+9  &$+$&83\,160&$-$&5\,480\\
+25 &$-$&667\,240&$-$&29\,416\\
+49 &$-$&731\,080&$+$&55\,640\\\bottomrule
+\end{tabular}
+\end{center}
+The intermediate value theorem and the two degrees give exactly one root in
+each indicated interval. In increasing order they are
+\[
+ 0<\alpha_1<4<\beta_1<9<\alpha_2<25<\beta_2<49<\alpha_3 ,
+\]
+where \(\alpha\) denotes a root of \(A_n\) and \(\beta\) a root of \(B_n\).
+Taking both square roots and inserting the zero of \(yB_n(y^2)\) shows that
+\(L=2nyB_n(y^2)\) strictly interlaces \(H=A_n(y^2)\).
+
+For any such \(H,L\) of consecutive degrees and positive leading coefficients,
+\(H\) strictly interlaces \(yH-L\). At the zeros of \(H\), the values of \(yH-L\)
+equal \(-L\) and alternate. The leading signs give one more zero on each outer
+interval. These zeros exhaust the degree. For \(k\ge2\), apply this observation to
+\[
+ H P_k-LP_{k-1}=(yH-L)P_{k-1}-(k-1)^2H P_{k-2}.
+\]
+The replacement \((H,L)\mapsto(yH-L,(k-1)^2H)\) preserves strict interlacing
+and positive leading coefficients. Iterating from \(k=n\) to \(k=1\) leaves a
+polynomial \(yH-L\) with only real simple zeros. Equation (1) and the change
+of variable prove the theorem. \hfill\(\square\)
+
+\newpage
+{\Large\bfseries The seven coefficients and their verification}
+
+For general width \(m\), put \(r=m-1\) and \(d=n+r\), with \(n\ge m\).
+The Ehrhart series is \(h^*(t)/(1-t)^{d+1}\). The numerator formula of
+Higashitani, Jochemko and Michałek [1, Thm.~4.1] gives
+\[
+ h^*(t)=\sum_{j=0}^r\gamma_j t^j(1+t)^{d-2j},\quad
+ \gamma_j=\binom{2j}{j}\binom rj\binom{n-1}{j},\quad
+ c_i=\sum_{j=i}^r\binom ji\frac{\gamma_j}{4^j}.
+\]
+The cross-polytope Ehrhart polynomial \(C_k\) has series
+\((1+t)^k/(1-t)^{k+1}\). Substituting
+\(4t/(1+t)^2=1-((1-t)/(1+t))^2\) yields
+\(E_{m,n}=\sum_i(-1)^i c_i C_{d-2i}\). The cross-polytope recurrence
+\((k+1)C_{k+1}=(2s+1)C_k+kC_{k-1}\) gives the page 1 recurrence for
+\(P_k(y)=k!\ii^{-k}C_k((-1+\ii y)/2)\); see also [2]. In particular,
+\[
+ Q_n(y)=\frac{d!}{c_0\ii^d}E_{m,n}\!\left(\frac{-1+\ii y}{2}\right)
+     =\sum_{i=0}^r\frac{c_i}{c_0}\fall{d}{2i} P_{n+r-2i}(y), \tag{2}
+\]
+where \(\fall{d}{k}\) denotes the falling factorial, including \(\fall{d}{0}=1\).
+
+For \(m=7\), write \(A_n(u)=a u^3-bu^2+cu-f\) and
+\(B_n(u)=e u^2-gu+h\). The row \(j\) gives the coefficients of \(n^j\).
+\begin{center}
+\small
+\begin{tabular}{r|rrrr|rrr}\toprule
+\(j\)&\(a\)&\(b\)&\(c\)&\(f\)&\(e\)&\(g\)&\(h\)\\\midrule
+0&55440&3956400&46110960&46990800&166320&6804000&32946480\\
+1&72428&6666980&98416052&122491260&407484&16972200&85557276\\
+2&69848&5855840&86924792&121018320&343444&14530680&77748596\\
+3&36445&2843135&39443835&58561065&142185&5999590&33732785\\
+4&10115&750275&9657425&14834025&30350&1291060&7556670\\
+5&1407&100085&1211593&1885635&3171&138530&839419\\
+6&77&5285&61103&94815&126&5780&36334\\\bottomrule
+\end{tabular}
+\end{center}
+One obtains these entries by reducing (2) in the pair \(P_n,P_{n-1}\)
+with the recurrence, in both directions. The following forward calculation
+independently verifies all seven rational identities.
+
+Let \(e_j\) stand for \(P_{n+j}\) and \(T e_j=e_{j+1}+(n+j)^2e_{j-1}\).
+After multiplying (1) by \(c_0\), the required identity becomes
+\[
+ c_0\{A_n(T^2)e_0-2n T B_n(T^2)e_{-1}\}
+ =a\sum_{i=0}^6 c_i \fall{n+6}{2i}e_{6-2i}. \tag{3}
+\]
+Both sides are supported on \(j=-6,-4,\ldots,6\).
+Each coordinate has degree at most 24 in \(n\). On the left,
+\(\deg c_0\le6\), the table entries have degree six, and each of at most
+six steps \(T\) adds at most two. The second term has an additional \(n\)
+and at most five steps. The bound on the right is \(6+6+12\).
+Consequently 25 exact evaluations determine (3). The companion
+\texttt{verify\_k7n.py} evaluates both sides at \(n=7,\ldots,31\), verifies the
+coefficient minima on page 1, and reconstructs the Ehrhart polynomial
+from \(h^*\) at \(n=7,8,13,20\) as a separate check of the normalization.
+
+\newpage
+{\Large\bfseries Where the separators come from}
+
+Write \(x=n-7\). Expand either \(F=A\) or \(F=B\) as
+\[
+ F_{7+x}(u)=\sum_{j=0}^6 x^j F_j^*(u),\qquad
+ F_j^*(u)=\sum_{k=j}^6\binom kj7^{k-j}[n^k]F_n(u).
+\]
+Every \(F_j^*\) inherits the strict signs on page 1 because this is a
+positive combination of coefficient rows. It has precisely one root in
+each interval assigned to \(F\). For each of the five roots, the following
+rational cuts separate successive coefficient-row roots. Column \(j\)
+lies between the roots of \(F_j^*\) and \(F_{j+1}^*\). Each assertion can
+be checked by evaluating those two polynomials at the displayed decimal.
+The arrow gives the order as \(j\) increases.
+\begin{center}
+\small
+\begin{tabular}{c|crrrrrr}\toprule
+Root & order & \(j=0\) & 1 & 2 & 3 & 4 & 5\\\midrule
+\(\alpha_1\)&\(\nearrow\)&1.768&1.789&1.805&1.818&1.828&1.833\\
+\(\beta_1\)&\(\nearrow\)&7.013&7.109&7.203&7.295&7.384&7.474\\
+\(\alpha_2\)&\(\searrow\)&13.931&13.593&13.265&12.959&12.679&12.431\\
+\(\beta_2\)&\(\nearrow\)&36.060&36.235&36.492&36.853&37.344&37.990\\
+\(\alpha_3\)&\(\searrow\)&57.555&56.933&56.358&55.812&55.279&54.751\\\bottomrule
+\end{tabular}
+\end{center}
+
+Fix a \(u\) in a root's assigned interval. All \(F_j^*\) cross zero in the
+same direction there. The row-root ordering implies that the sequence
+\((F_j^*(u))_{j=0}^6\) has at most one sign change after dropping zeros.
+Descartes' rule gives at most one positive \(x\) with \(F_{7+x}(u)=0\).
+Each root varies continuously, by simplicity. It is therefore injective
+on \(x>0\), hence strictly monotone. Its endpoint values come from
+\(F_0^*\) at \(x=0\) and \(F_6^*\) as \(x\to\infty\).
+Dividing by \(x^6\) gives coefficientwise convergence to a polynomial with simple roots.
+In particular, the directions of motion for \(n\) are the arrows in the table.
+
+Up to positive scales, the endpoint polynomials are
+\[
+\begin{array}{ll}
+ A_7: 102053u^3-7525098u^2+96198613u-146366700,
+ & A_\infty: 11u^3-755u^2+8729u-13545,\\
+ B_7: 83177u^2-3572854u+20848497,
+ & B_\infty: 63u^2-2890u+18167 .
+\end{array}
+\]
+Their roots determine the sharp lower and upper boundaries of each
+separator gap. The interiors are shown below, with endpoints rounded.
+\begin{center}
+\begin{tabular}{c|cc|r}\toprule
+Between & lower boundary & upper boundary & chosen \(u\)\\\midrule
+\(\alpha_1,\beta_1\)&\(\alpha_1(\infty)\approx1.83526\)&\(\beta_1(7)\approx6.96441\)&4\\
+\(\beta_1,\alpha_2\)&\(\beta_1(\infty)\approx7.51839\)&\(\alpha_2(\infty)\approx12.31386\)&9\\
+\(\alpha_2,\beta_2\)&\(\alpha_2(7)\approx14.10084\)&\(\beta_2(7)\approx35.99042\)&25\\
+\(\beta_2,\alpha_3\)&\(\beta_2(\infty)\approx38.35462\)&\(\alpha_3(\infty)\approx54.48725\)&49\\\bottomrule
+\end{tabular}
+\end{center}
+Any point inside each gap works. An endpoint determined only at infinity
+also gives strict separation for every finite \(n\). An endpoint attained at
+\(n=7\) gives equality there. For example, \(16\) can replace \(25\).
+
+\newpage
+{\Large\bfseries How the test changes with width}
+
+\textbf{Corollary.} For each \(m\in\{8,9,10\}\) and integer \(n\ge m\), the
+Ehrhart polynomial \(E_{m,n}\) has only simple zeros on the canonical line.
+The table gives uniform separators in \(u=y^2\) with exact finite certificates.
+\begin{center}
+\begin{tabular}{c|l}\toprule
+\(m\) & separators in increasing order\\\midrule
+7 & \(4,9,25,49\)\\
+8 & \(4,9,16,36,64\)\\
+9 & \(4,9,16,36,49,100\)\\
+10 & \(4,9,16,25,49,64,144\)\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Certificate.} Write \(r=m-1\), and set \(M=\prod_{j=1}^{r-1}(n-j)^2>0\).
+Reduce (2) by the recurrence to
+\[
+ M c_0 Q_n = H(y)P_n(y)-L(y)P_{n-1}(y).
+\]
+The degrees in \(y\) are \(r,r-1\) in the certified cases; both leading
+coefficients are positive. Remove the factor \(y\) from the odd member
+and use \(u=y^2\) in both. There are \(r-1=m-2\) positive squared roots
+counting both polynomials, hence \(m-3\) separators between them.
+The even member takes the first interval. The assignments alternate,
+ending with a root of \(H\) beyond the final separator.
+These placements prescribe signs at 0 and each separator by counting
+roots to their right. Opposite signs across each assigned interval
+and the leading signs prove the placements by the degree count.
+
+Each prescribed signed value \(f(n)\), including each leading coefficient,
+is a polynomial in \(n\) of degree at most \(7r\). Indeed, in reducing
+\(P_{n-k}\), \(1\le k\le r\), the denominator divides
+\(\prod_{j=1}^{k-1}(n-j)^2\), by backward recurrence. Starting with the
+factor \(M\) thus clears all divisions. The initial degree is at most \(2r\).
+Backward steps do not increase it. Each of at most \(r\) forward steps adds
+at most two. The multiplier \(c_i\fall{n+r}{2i}\) adds at most \(3r\).
+Parity in \(y\) follows directly from the recurrence.
+
+With \(\Delta f(n)=f(n+1)-f(n)\), the verifier checks \(f(m)>0\) and
+\(\Delta^k f(m)\ge0\) for \(1\le k\le7r\) at every prescribed sign.
+It constructs the two polynomials directly from (2) at the integers
+\(m,\ldots,m+7r\). Newton's identity now gives
+\[
+ f(n)=\sum_{k=0}^{7r}\Delta^k f(m)\binom{n-m}{k}>0
+ \qquad(n\ge m,\ n\in\mathbb Z).
+\]
+The strict interlacing argument on page 1 proves the corollary. \hfill\(\square\)
+
+\textbf{An interior extremum at width ten.}
+The second positive \(u\)-root of the reduced \(L\) is approximately
+\(11.145,11.143,11.157\) at \(n=10,11,30\), and tends to \(11.275\).
+The verifier certifies the respective signs \(-,+,-,-\) at the rational
+point \(u=1393/125=11.144\), including the limiting quartic. Thus the
+root at \(n=11\) falls below both endpoint values. At larger widths,
+coefficient signs or root bounds across the parameter range matter even
+when the two endpoint spectra appear separated.
+
+{\footnotesize
+\textbf{Sources.}
+[1] A. Higashitani, K. Jochemko and M. Michałek,
+\href{https://arxiv.org/abs/1807.07678}{\emph{Arithmetic aspects of symmetric edge polytopes}}, Thm.~4.1.
+[2] M. Kölbl, \href{https://arxiv.org/abs/2404.02136}{\emph{On a conjecture concerning the roots of Ehrhart polynomials of symmetric edge polytopes from complete multipartite graphs}}.
+[3] Carptopus, \href{https://doi.org/10.5281/zenodo.22486582}{\emph{Positive Jacobi realizations for complete-bipartite symmetric edge polytopes}}, adjacent reductions for widths four and five.}
+\end{document}

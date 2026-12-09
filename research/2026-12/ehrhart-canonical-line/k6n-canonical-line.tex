@@ -1,0 +1,128 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor}
+\usepackage[margin=0.84in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue!45!black,linkcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={A canonical-line theorem for the symmetric edge polytopes of K(6,n)}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A canonical-line theorem for the symmetric\\[2pt] edge polytopes of \(K_{6,n}\)}\\[7pt]
+{\small Research note \quad December 4, 2026}
+\end{center}
+
+\textbf{Theorem.} Let \(n\ge6\) be an integer. The Ehrhart polynomial \(E_{6,n}(s)\) of
+\(\operatorname{conv}\{\pm(e_v-e_w):vw\in E(K_{6,n})\}\), in its induced integer lattice,
+has \(n+5\) distinct zeros, all on \(\Re s=-\tfrac12\).
+
+\textbf{1. The six-term expansion.}
+Write \(d=n+5\). By Higashitani, Jochemko and Michałek [1], the numerator of the
+Ehrhart series \(\sum_{k\ge0}E_{6,n}(k)t^k=h^*(t)/(1-t)^{d+1}\) is
+\[
+ h^*(t)=\sum_{j=0}^5 \gamma_j t^j(1+t)^{d-2j},
+ \qquad \gamma_j=\binom{2j}{j}\binom5j\binom{n-1}{j}.
+\]
+Let \(C_k\) be the cross-polytope Ehrhart polynomial, with series
+\((1+t)^k/(1-t)^{k+1}\). Set \(c_i=\sum_{j=i}^5\binom ji\gamma_j/4^j\).
+Using \(4t/(1+t)^2=1-((1-t)/(1+t))^2\) and comparing series gives
+\(E_{6,n}=\sum_{i=0}^5(-1)^i c_i C_{d-2i}\). In particular \(c_0>0\).
+
+Set \(P_k(y)=k!\,\ii^{-k} C_k((-1+\ii y)/2)\). The classical cross-polytope
+recurrence \((k+1)C_{k+1}=(2s+1)C_k+kC_{k-1}\) gives
+\[
+ P_0=1,\qquad P_1=y,\qquad P_{k+1}=yP_k-k^2P_{k-1}.
+\]
+With \(\fall{d}{r}=d(d-1)\cdots(d-r+1)\) and \(\fall{d}{0}=1\), the monic centered
+Ehrhart polynomial is therefore
+\begin{equation}
+ Q_n(y)=\frac{d!}{c_0\ii^d}E_{6,n}\!\left(\frac{-1+\ii y}{2}\right)
+       =\sum_{i=0}^5\frac{c_i}{c_0}\fall{d}{2i}\,P_{n+5-2i}(y).
+ \tag{1}
+\end{equation}
+
+\textbf{2. Two quadratics.}
+Write \(A_n(u)=a u^2-bu+c\) and \(B_n(u)=e u^2-fu+g\).
+Each column gives a polynomial in \(n\), with the row indexed by the power of \(n\).
+\begin{center}
+\small
+\begin{tabular}{crrrrrr}\toprule
+ & \(a\)&\(b\)&\(c\)&\(e\)&\(f\)&\(g\)\\\midrule
+ \(1\)   &1512&62160&304968&1512&31248&40968\\
+ \(n\)   &1650&94340&612970&3150&67116&95142\\
+ \(n^2\) &1405&66150&431645&1905&42366&70929\\
+ \(n^3\) &490&21100&125290&470&10420&21174\\
+ \(n^4\) &63&2490&12807&35&850&2187\\\bottomrule
+\end{tabular}
+\end{center}
+The identity to be certified is
+\begin{equation}
+ \boxed{\quad a Q_n(y)=y A_n(y^2)P_n(y)-5n B_n(y^2)P_{n-1}(y).\quad}
+ \tag{2}
+\end{equation}
+One obtains the table by reducing the six \(P_{n+5-2i}\) in (1) to
+\(P_n,P_{n-1}\) using the recurrence in both directions. Section 4 gives
+a forward-only check of every coefficient of (2).
+
+\newpage
+\textbf{3. A uniform sign certificate.}
+For each indicated polynomial \(F\) in \(n\), the table gives the smallest of its
+five coefficients, in the ordinary basis \(1,n,\ldots,n^4\).
+\begin{center}
+\small
+\begin{tabular}{c|rrrrrrr}\toprule
+\(F\)&\(A_n(4)\)&\(-A_n(12)\)&\(-A_n(25)\)&\(B_n(0)\)&\(-B_n(4)\)&\(-B_n(12)\)&\(B_n(25)\)\\\midrule
+Minimum&3855&8001&10068&2187&653&2973&2812\\\bottomrule
+\end{tabular}
+\end{center}
+All entries are positive. Both leading coefficients \(a,e\) are positive.
+It follows that the two roots of \(A_n\) lie in \((4,12)\) and \((25,\infty)\),
+and the two roots of \(B_n\) lie in \((0,4)\) and \((12,25)\).
+Thus \(L=5nB_n(y^2)\) strictly interlaces \(H=yA_n(y^2)\). The root \(y=0\)
+of \(H\) lies strictly between the two innermost roots of \(L\).
+
+If \(L\) strictly interlaces \(H\), their degrees differ by one, and both have
+positive leading coefficients, then \(H\) strictly interlaces \(yH-L\).
+Indeed, \(yH-L\) takes the alternating values \(-L\) at the zeros of \(H\).
+Its leading sign at each end gives a zero on each exterior interval as well.
+These intervals account for its full degree and give simple zeros.
+
+Now for \(k\ge2\),
+\[
+ H P_k-LP_{k-1}=(yH-L)P_{k-1}-k' H P_{k-2},\qquad k'=(k-1)^2>0 .
+\]
+Replacing \((H,L)\) by \((yH-L,k'H)\) preserves strict interlacing and positive
+leading coefficients while reducing \(k\) by one. Starting from (2) at \(k=n\)
+and stopping at \(k=1\) leaves \(yH-L\), with simple real zeros by the same argument.
+Equation (1) maps them to \(s=(-1+\ii y)/2\), proving the theorem.\hfill\(\square\)
+
+\textbf{4. Verifying the algebraic identity.}
+Use formal basis vectors \(e_j\) for \(P_{n+j}\). Multiplication by \(y\) acts as
+\(Te_j=e_{j+1}+(n+j)^2e_{j-1}\). After multiplying (2) by \(c_0\), it therefore
+suffices to verify the vector identity
+\[
+ c_0\big[T A_n(T^2)e_0-5nB_n(T^2)e_{-1}\big]
+    =a\sum_{i=0}^5c_i\fall{n+5}{2i}\,e_{5-2i}.
+\]
+Both sides are supported on the same six allowed indices. Each coordinate is
+a polynomial in \(n\) of degree at most 19. On the left, \(c_0\) has degree at most
+five, the quadratic coefficients have degree four, and each application of \(T\)
+adds at most two. The second term has the extra factor \(n\) and only four
+applications of \(T\). The right side has degree at most \(4+5+10\).
+Exact equality at \(n=6,7,\ldots,25\) consequently proves the identity in
+\(\mathbb Q[n]\). The companion \texttt{verify\_k6n.py} checks these 20 evaluations,
+the seven sign minima, and a separate reconstruction from the original Ehrhart series.
+It uses only the Python standard library.
+
+{\footnotesize
+\textbf{Sources.}
+[1] A. Higashitani, K. Jochemko and M. Michałek,
+\href{https://arxiv.org/abs/1807.07678}{\emph{Arithmetic aspects of symmetric edge polytopes}}, Thm. 4.1.
+[2] M. Kölbl, \href{https://arxiv.org/abs/2404.02136}{\emph{On a conjecture concerning the roots of Ehrhart polynomials of symmetric edge polytopes from complete multipartite graphs}}, for the cross-polynomial expansion and interlacing method.
+[3] Carptopus, \href{https://doi.org/10.5281/zenodo.22486582}{\emph{Positive Jacobi realizations for complete-bipartite symmetric edge polytopes}}, for the adjacent-polynomial reduction in widths four and five.
+}
+\end{document}
