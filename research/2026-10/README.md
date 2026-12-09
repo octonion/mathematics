@@ -40,3 +40,5 @@ Recovered research sources and associated verification programs. Each entry link
 - [Disjointness matrices and parity boundaries of downsets](downset-inertia/).
 
 - [Factorial moments on a three-monomial support and an elliptic differential](factorial-support-and-elliptic-form/).
+
+- [Laguerre, Dirichlet and odd-zeta determinants](zeta-and-euler-determinants/), including the corrected fifth-derivative tail.
