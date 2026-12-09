@@ -23,7 +23,7 @@ Recovered research sources and associated verification programs. Each entry link
 - [Random square coverage](random-square-coverage/) — replayed `rain_covering_checks.py`.
 - [Superstar Moran fixation times: exact finite-fitness reduction and a strong-selection limit theorem](superstar_fixation_research_package/) — replayed `verify_full.py`.
 - [Gonshor's multiplicative birthday conjecture: bounds, partial cases, and the remaining gap](surreal-birthdays/).
-- [FC(3): Known and Potential Connections, Relationships, and Consequences](three-variable-factorial/) — replayed `cubic_extension_checks.py`, `fc3_finite_window_checks.py`.
+- [FC(3): Known and Potential Connections, Relationships, and Consequences](three-variable-factorial/) — replayed `cubic_extension_checks.py`, `fc3_finite_window_checks.py`. The [unique-minimizer support certificate](three-variable-factorial/minimax-support.md) includes an exact modular checker.
 - [Determinant calculations for 1, zeta(3), zeta(5)](zeta35_determinant_audit/) — replayed `audit_local_bounds.py`, `tail_certificate.py`.
 - [zeta3 pi3 constructions 20261009](zeta3_pi3_constructions_20261009/).
 - [Audits for the quarter-lattice zeta(3), pi^3 attempt](zeta3_pi3_refinement_audit/) — replayed `pearson_audit.py`, `quarter_certificate.py`, `finite_audit.py`, `run_audits.py`.
