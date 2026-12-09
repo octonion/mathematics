@@ -30,3 +30,4 @@ Recovered research sources and associated verification programs. Each entry link
 - [zeta7 computations](zeta7_computations/).
 - [Randomized Fibonacci moments and coupling](randomized-fibonacci/). Includes an exact enumeration of the sampling histories through n = 10.
 - [Equidistribution and cyclic rank matching](equidistribution/) gives bounded and sublinear displacement characterizations, optimal one-dimensional matching and finite checks.
+- [Unequal interpolation dimensions for vector sunflowers](vector-sunflowers/) gives the entropy allocation, graphical interpolation proof, and checks of the graph detector and numerical table.
