@@ -1,0 +1,16 @@
+weight 1 vars 1 rank 1 augmented 1
+{}
+weight 2 vars 2 rank 2 augmented 2
+{}
+weight 3 vars 4 rank 4 augmented 4
+{(1, 2): '1', (2, 1): '-1'}
+weight 4 vars 8 rank 8 augmented 8
+{}
+weight 5 vars 16 rank 16 augmented 16
+{(1, 1, 1, 2): '1', (1, 1, 2, 1): '-2', (1, 1, 3): '1/2', (1, 2, 1, 1): '2', (1, 2, 2): '-3/2', (1, 4): '1', (2, 1, 1, 1): '-1', (2, 2, 1): '3/2', (2, 3): '-2', (3, 1, 1): '-1/2', (3, 2): '2', (4, 1): '-1'}
+weight 6 vars 32 rank 32 augmented 32
+{(1, 1, 1, 3): '-1/6', (1, 1, 2, 2): '1/3', (1, 1, 3, 1): '1/6', (1, 1, 4): '-1/6', (1, 2, 1, 2): '1/2', (1, 2, 2, 1): '-1', (1, 2, 3): '1/3', (1, 3, 1, 1): '1/6', (1, 3, 2): '-1/2', (1, 4, 1): '1/3', (2, 1, 1, 2): '-2/3', (2, 1, 2, 1): '1/2', (2, 1, 3): '1/6', (2, 2, 1, 1): '1/3', (2, 3, 1): '-1/2', (3, 1, 1, 1): '-1/6', (3, 1, 2): '1/6', (3, 2, 1): '1/3', (4, 1, 1): '-1/6'}
+All63 lowweight coefficients verified at p= 11
+All63 lowweight coefficients verified at p= 17
+All63 lowweight coefficients verified at p= 23
+All63 lowweight coefficients verified at p= 29

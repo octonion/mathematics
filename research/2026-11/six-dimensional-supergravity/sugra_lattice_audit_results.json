@@ -1,0 +1,377 @@
+{
+  "F12_even_lattice": {
+    "H_charged": 0,
+    "H_neutral": 492,
+    "J": [
+      3,
+      -2
+    ],
+    "J_dot_b": 2,
+    "J_dot_b0": 11,
+    "J_squared": 5,
+    "T": 1,
+    "U_basis": [
+      [
+        "1/2",
+        "-1/2"
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "V": 248,
+    "b": [
+      -2,
+      4
+    ],
+    "b0": [
+      3,
+      1
+    ],
+    "b0_U_coordinates": [
+      2,
+      2
+    ],
+    "b0_characteristic": true,
+    "b0_dot_b": -10,
+    "b0_half_U_coordinates": [
+      1,
+      1
+    ],
+    "b0_half_primitive": true,
+    "b0_squared": 8,
+    "b_U_coordinates": [
+      -6,
+      1
+    ],
+    "b_squared": -12,
+    "lattice": "II_(1,1) = U"
+  },
+  "F3_odd_lattice": {
+    "H_charged": 0,
+    "H_neutral": 252,
+    "J": [
+      3,
+      2
+    ],
+    "J_dot_b": 1,
+    "J_dot_b0": 7,
+    "J_squared": 5,
+    "T": 1,
+    "V": 8,
+    "b": [
+      -1,
+      -2
+    ],
+    "b0": [
+      3,
+      1
+    ],
+    "b0_characteristic": true,
+    "b0_dot_b": -1,
+    "b0_primitive": true,
+    "b0_squared": 8,
+    "b_squared": -3,
+    "lattice": "I_(1,1)"
+  },
+  "all_checks_passed": true,
+  "arithmetic": "exact integers and fractions; no floating point",
+  "check_count": 592,
+  "coordinate_reflection": {
+    "b0": [
+      3,
+      1,
+      1,
+      1
+    ],
+    "b0_dot_b_before_and_after": -1,
+    "b_after": [
+      -1,
+      -2,
+      0,
+      0
+    ],
+    "b_before": [
+      0,
+      -1,
+      1,
+      1
+    ],
+    "b_squared_before_and_after": -3,
+    "changes_time_component_from_zero": true,
+    "integral_isometry_fixing_b0": true,
+    "root": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "root_squared": -2
+  },
+  "extremal_repeated_block": {
+    "B_B_transpose": [
+      [
+        12,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        3,
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        -1,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        3,
+        -1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        -1,
+        2
+      ]
+    ],
+    "ell_273": {
+      "Delta": -86814,
+      "H_charged": 4368,
+      "H_neutral": 0,
+      "H_total": 4368,
+      "J_dot_b0": 3195,
+      "J_squared": 1,
+      "J_time": 64,
+      "T": 3003,
+      "V": 91182,
+      "b0_squared": -2994,
+      "ell": 273,
+      "gauge_rank": 4914,
+      "gauge_tensions_each_copy": [
+        8,
+        5,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "family_formulas": {
+      "H_charged": "16*ell",
+      "H_neutral": "273-ell",
+      "J_dot_b0": "3*J_time+11*ell > 0",
+      "J_spatial": "ell disjoint copies of the single-block spatial J",
+      "J_squared": "J_time^2-15*ell > 0",
+      "J_time": "isqrt(15*ell)+1",
+      "T": "11*ell",
+      "V": "334*ell",
+      "gauge_rank": "18*ell"
+    },
+    "lorentzian_gauge_Gram": [
+      [
+        -12,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        -5,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        -3,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        -2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        -3,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        -2
+      ]
+    ],
+    "positive_integer_ell_checked": [
+      1,
+      273
+    ],
+    "row_labels": [
+      "E8",
+      "F4",
+      "G2_1",
+      "SU2_1",
+      "G2_2",
+      "SU2_2"
+    ],
+    "row_sums": [
+      10,
+      3,
+      1,
+      0,
+      1,
+      0
+    ],
+    "single_block_J": [
+      4,
+      -1,
+      -1,
+      -1,
+      0,
+      0,
+      -1,
+      -1,
+      -1,
+      -1,
+      -2,
+      -2
+    ],
+    "single_block_J_dot_b0": 23,
+    "single_block_J_squared": 1,
+    "single_block_gauge_tensions": [
+      8,
+      5,
+      1,
+      1,
+      1,
+      1
+    ],
+    "spatial_rows_B": [
+      [
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        -1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        -1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        -1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        -1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        -1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "scope": "Lattice, local anomaly-data, gravitational-anomaly, and positive-tension checks only. Not a certificate of all global anomalies, BPS completeness, or a UV completion.",
+  "sources": [
+    "https://arxiv.org/abs/2507.20949",
+    "https://arxiv.org/abs/1201.1943",
+    "https://arxiv.org/abs/2511.09613"
+  ]
+}

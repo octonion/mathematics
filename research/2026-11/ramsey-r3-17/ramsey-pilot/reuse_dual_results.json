@@ -1,0 +1,25 @@
+{
+  "experiment": "Reuse fixed exact dual multipliers and PSD matrices; regenerate coefficients",
+  "upstream_commit": "fe0bf16760a377128a11cc3dca80ce2e9abc2d4c",
+  "elapsed_seconds": 4.622851891999744,
+  "results": [
+    {
+      "n": 108,
+      "assumed_R3_16_upper": 98,
+      "exact_gap": "5929137885587677274071/14456519179502400000000000000",
+      "display_gap": 4.101359263573267e-07,
+      "contradiction": true,
+      "variables": 902,
+      "used_psd_blocks": 117
+    },
+    {
+      "n": 107,
+      "assumed_R3_16_upper": 97,
+      "exact_gap": "-50490555418302995413055009/144345786200000000000000000",
+      "display_gap": -0.3497889113877229,
+      "contradiction": false,
+      "variables": 902,
+      "used_psd_blocks": 117
+    }
+  ]
+}

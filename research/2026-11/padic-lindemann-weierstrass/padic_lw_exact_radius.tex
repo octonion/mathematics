@@ -1,0 +1,554 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,mathrsfs,microtype,booktabs,enumitem}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black,citecolor=blue!55!black]{hyperref}
+\usepackage{xcolor}
+\hypersetup{pdftitle={An Exact-Radius Approach to p-adic Lindemann-Weierstrass},pdfauthor={Research note prepared for Christopher D. Long}}
+\setlength{\emergencystretch}{3em}
+\setlist{itemsep=3pt,topsep=5pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{target}[theorem]{Unproved target}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Qb}{\overline{\mathbb Q}}
+\newcommand{\Rp}{\mathcal R_p}
+\newcommand{\Lop}{\mathscr L}
+\newcommand{\ct}{\operatorname{cont}}
+\newcommand{\hden}{h_{\mathrm{den}}}
+\newcommand{\ord}{\operatorname{ord}}
+\title{An Exact-Radius Approach to\texorpdfstring{\\}{ }$p$-adic Lindemann--Weierstrass\\[3pt]
+\large Local dichotomy, Laguerre determinants, and the arithmetic obstruction}
+\author{Research note prepared for Christopher D. Long}
+\date{29 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We investigate the exact-radius formulation of numerical $p$-adic
+Lindemann--Weierstrass through one universal Euler differential operator.
+The local radius has exactly two possible values, and the entire obstruction
+is the coefficient of one Euler-series component. A Laguerre change of basis
+gives normalized Hankel determinants with subquadratic logarithmic growth at
+every complex embedding and quadratic decay at the chosen finite place
+under a putative exponential relation. We determine the exact polynomial
+content of the unnormalized determinants. This identifies a factorial
+denominator cost which universal normalization cannot remove. A precise
+remaining denominator-height condition would complete the determinant
+argument. We also reduce the full problem to rational forcing with integral
+Taylor coefficients. These are reductions and auxiliary results, not a proof
+of $p$-adic Lindemann--Weierstrass. No historical-priority claim is made.
+\end{abstract}
+
+\section{Setup and the universal equation}
+Fix a prime $p$ and an embedding $\Qb\hookrightarrow\mathbb C_p$. All
+uses of ``algebraic'' below mean algebraic over $\mathbb Q$. Normalize
+$|p|_p=p^{-1}$ and put
+\[
+ \rho=p^{-1/(p-1)},\qquad R_E=\rho^{-1},\qquad
+ \Lop=z^2\frac{d}{dz}+z-1.
+\]
+Let $\alpha_i,c_i\in\Qb$, let the $\alpha_i$ be distinct, let $c_i\ne0$, and assume
+$|\alpha_i|_p<\rho$. Define the common formal exponential sum
+\[
+ F(t)=\sum_{i=1}^s c_i e^{\alpha_i t}
+      =\sum_{n\ge0}a_n\frac{t^n}{n!},\qquad
+ a_n=\sum_i c_i\alpha_i^n.
+\]
+Its $p$-adic realization converges on a disk of radius greater than $1$.
+Write
+\begin{equation}\label{eq:transform}
+ G(t)=\frac{F(t)}{t-1}=\sum_{n\ge0}g_nt^n,\qquad
+ U(z)=\sum_{n\ge0}u_nz^n,\qquad u_n=n!g_n.
+\end{equation}
+Coefficient comparison gives
+\begin{equation}\label{eq:recurrence}
+ u_n=-n!\sum_{k=0}^n\frac{a_k}{k!},\qquad
+ u_0=-a_0,\qquad u_n=nu_{n-1}-a_n\quad(n\ge1),
+\end{equation}
+and hence
+\begin{equation}\label{eq:Euler}
+ \boxed{\Lop U=R(z),\qquad
+ R(z)=\sum_i\frac{c_i}{1-\alpha_i z}.}
+\end{equation}
+The formal solution of $\Lop U=R$ is unique. An exponent $\alpha_i=0$
+contributes a constant to $R$. Every other pole is simple and lies outside
+the disk of radius $R_E$. This modified Laplace transform and operator occur
+in B\'ezivin--Robba's classical Lindemann--Weierstrass argument
+\cite[\S\S1.2,2]{BR}; the fixed-place arithmetic assertion here is different.
+
+\section{The exact local dichotomy}
+Assume that at least one nonzero exponent occurs, and set
+\[
+ A=\max_i|\alpha_i|_p>0,\qquad t_0=-\log_p A>\frac1{p-1}.
+\]
+Zero exponents do not affect this maximum.
+
+\begin{theorem}[Two possible radii]\label{thm:radius}
+The radii are exactly
+\[
+ \Rp(F)=\frac{\rho}{A},\qquad
+ \Rp(U)=
+ \begin{cases}
+ R_E,&F_p(1)\ne0,\\[2pt]
+ A^{-1},&F_p(1)=0.
+ \end{cases}
+\]
+In particular, there is no intermediate radius between $R_E$ and the
+distance $A^{-1}$ to the nearest pole of $R$.
+\end{theorem}
+\begin{proof}
+The ordinary generating function $\sum a_nz^n=R(z)$ has radius $A^{-1}$:
+distinct nonzero exponents give distinct genuine simple poles. Thus
+$\limsup|a_n|_p^{1/n}=A$. Legendre's formula gives
+$|n!|_p^{1/n}\to\rho$, so $\Rp(F)=\rho/A>1$ and
+$\Rp(U)=R_E\Rp(G)$.
+
+If $F_p(1)\ne0$, $G$ has a genuine pole at $1$, and $\Rp(G)=1$.
+If $F_p(1)=0$, division by $t-1$ preserves analyticity throughout the
+convergence disk of $F$. Therefore $\Rp(G)\ge\Rp(F)$; multiplication by
+$t-1$ gives the reverse inequality. Hence $\Rp(G)=\rho/A$.
+\end{proof}
+
+If the forcing is a nonzero constant, $U$ is a nonzero scalar multiple of
+$\sum n!z^n$ and its radius is $R_E$. The zero forcing is excluded.
+
+\begin{proposition}[Canonical Euler component]\label{prop:split}
+Let $E(z)=\sum_{n\ge0}n!z^n$. Then over the local coefficient field,
+\[
+ U(z)=-F_p(1)E(z)+V(z),\qquad
+ V(z)=\sum_{n\ge0}\left(n!\sum_{k>n}\frac{a_k}{k!}\right)z^n,
+\]
+and $\Rp(V)=A^{-1}$. The series $V$ is the transform of
+$(F(t)-F_p(1))/(t-1)$.
+\end{proposition}
+\begin{proof}
+Split the convergent sum defining $F_p(1)$ at $n$. The nonzero exponential
+terms of $F-F_p(1)$ are unchanged, and that function vanishes at $1$.
+The proof of Theorem~\ref{thm:radius} applies with local coefficients.
+\end{proof}
+
+Thus the local analytic obstruction is one scalar, $F_p(1)$. Over the
+completed coefficient field its kernel is an ordinary hyperplane. The
+arithmetic problem is excluding nonzero vectors of globally algebraic
+coefficients in that hyperplane.
+
+\begin{lemma}[Coefficient bound under cancellation]\label{lem:tail}
+Suppose $F_p(1)=0$, put $q=AR_E<1$, and let $C=\max_i|c_i|_p$.
+Then
+\[
+ |u_n|_p\le C\frac{q}{(1-q)^2}(n+1)A^n\qquad(n\ge0).
+\]
+Equivalently, $v_p(u_n)\ge nt_0-O(\log(n+1))$.
+\end{lemma}
+\begin{proof}
+We have $|a_j|_p\le CA^j$. Kummer's carry bound and Legendre's formula give
+\[
+ \left|\frac{n!}{(n+k)!}\right|_p
+ \le (n+k)R_E^k\qquad(k\ge1).
+\]
+Apply the ultrametric inequality to the tail in Proposition~\ref{prop:split}
+and bound its maximum by
+$\sum_{k\ge1}(n+k)q^k\le(n+1)q/(1-q)^2$.
+\end{proof}
+
+\begin{target}[Exact-radius rigidity]\label{target:radius}
+For every nonzero rational forcing $R$ of the form \eqref{eq:Euler}, with
+globally algebraic parameters and $|\alpha_i|_p<\rho$, the unique formal
+solution has $\Rp(U)=R_E$.
+\end{target}
+By Theorem~\ref{thm:radius}, this is equivalent to the full assertion that
+the values $\exp_p(\alpha_i)$ at distinct algebraic points in the exponential
+disk are linearly independent over $\Qb$. The dichotomy proves the
+equivalence; it does not decide which alternative occurs for algebraic data.
+
+\section{Reduction to integral rational forcing}
+\begin{proposition}\label{prop:rational}
+For fixed $p$, it suffices to prove exact-radius rigidity for
+\[
+ R\in\mathbb Q(z)\cap\mathbb Z[[z]],
+\]
+with constant polynomial part and simple finite poles outside $R_E$.
+Moreover, for any prescribed integer $b\ge0$, the reciprocal poles may be
+required to be algebraic integers divisible by $p^b$ in a number field containing them,
+with $[z^n]R\in p^{bn}\mathbb Z$ and $U\in\mathbb Z[[z]]$.
+\end{proposition}
+\begin{proof}
+A failed exponential linear relation gives algebraic dependence among
+$y_j=\exp_p(\beta_j)$, where the $\beta_j$ form a $\mathbb Z$-basis of the
+group generated by the original exponents. They are $\mathbb Q$-linearly
+independent and lie in the exponential disk. Choose an integer $B\ge b$
+with $B>1/(p-1)$, and then an integer $M>0$ such that every $M\beta_j$
+is in $p^B\mathcal O_K$, in a Galois number field $K$.
+Passing from $y_j$ to $y_j^M$ preserves transcendence degree because this
+is a finite algebraic extension of the generated fields. Consequently
+there is a nonzero $P\in\mathbb Z[Y_1,\ldots,Y_r]$ with
+$P(y_1^M,\ldots,y_r^M)=0$. Algebraic dependence over $\Qb$ is equivalent
+to algebraic dependence over $\mathbb Q$.
+
+Put $H(t)=P(e^{M\beta_1t},\ldots,e^{M\beta_rt})$. Distinct monomials give
+distinct exponents, so $H\not\equiv0$ by functional exponential
+independence. Every conjugate $H^\sigma$ converges at $1$. The product
+\[
+ B(t)=\prod_{\sigma\in\operatorname{Gal}(K/\mathbb Q)}H^\sigma(t)
+\]
+is a nonzero formal exponential sum with $B_p(1)=0$. Its coefficients in
+the exponential normalization $B(t)=\sum b_nt^n/n!$ are Galois-invariant
+algebraic integers, hence integers. The modified Laplace transform of
+$B$ is therefore a rational function in $\mathbb Q(z)\cap\mathbb Z[[z]]$.
+After equal phases are grouped, all nonzero reciprocal poles remain in
+$p^b\mathcal O_K$. Hence $b_n\in p^{bn}\mathbb Z$, and the recurrence
+\eqref{eq:recurrence} also gives $U\in\mathbb Z[[z]]$.
+This gives a counterexample in the asserted class.
+\end{proof}
+
+\begin{remark}
+Scaling must precede the Galois product. Conjugates of an originally
+$p$-small exponent need not be $p$-small. The original conjugate
+functions may therefore fail to converge at $1$.
+The reduction is qualitative: the number of phases and their coefficient
+heights are not bounded uniformly as $M$ varies. Letting $M$ depend on a
+subsequent determinant size would require additional uniform estimates.
+\end{remark}
+
+\section{Translated factorial moments and Hankel determinants}
+Change signs by setting
+\[
+ m_n=-u_n=\sum_i c_i A_n(\alpha_i),\qquad
+ A_n(a)=n!\sum_{k=0}^n\frac{a^k}{k!}.
+\]
+For the factorial functional $\mathcal L(x^j)=j!$,
+\[
+ A_n(a)=\mathcal L((x+a)^n).
+\]
+Define
+\begin{equation}\label{eq:Hankel}
+ H_N=\det(m_{a+b})_{0\le a,b<N},\qquad
+ D_N=\prod_{j=0}^{N-1}(j!)^2,\qquad
+ \Delta_N=\frac{H_N}{D_N}.
+\end{equation}
+These are algebraic numbers for algebraic input data.
+
+\begin{lemma}\label{lem:nonzero}
+For nonzero $R$ in \eqref{eq:Euler}, $U$ is not rational.
+Consequently $H_N\ne0$ for infinitely many $N$.
+\end{lemma}
+\begin{proof}
+A rational $U$, analytic at $0$, cannot have a pole of order $m\ge1$ at
+a finite $\beta\ne0$: $z^2U'$ produces a pole of order $m+1$, which the
+other terms cannot cancel, whereas $R$ has only simple poles. Thus $U$
+would be polynomial and $R$ constant. If $\deg U=d$, the leading term
+of $\Lop U$ has degree $d+1$, so a constant right-hand side forces
+$U=R=0$. This is a contradiction. The last assertion is Kronecker's
+Hankel rationality criterion; see also the discussion in \cite{Zudilin}.
+\end{proof}
+
+Let $L_n(x)=\sum_{k=0}^n\binom nk(-x)^k/k!$ be the standard Laguerre
+polynomial, normalized by
+$\int_0^\infty L_a(x)L_b(x)e^{-x}\,dx=\delta_{ab}$. Put
+\begin{equation}\label{eq:Gram}
+ M_{ab}=\sum_i c_i\int_0^\infty
+ L_a(x+\alpha_i)L_b(x+\alpha_i)e^{-x}\,dx.
+\end{equation}
+The integral in \eqref{eq:Gram} is simply a polynomial factorial
+functional, so $M_{ab}$ is algebraic. The triangular change of basis has
+diagonal $(-1)^a/a!$, and therefore
+\begin{equation}\label{eq:normal-Gram}
+ \det(M_{ab})_{0\le a,b<N}=\Delta_N.
+\end{equation}
+
+\section{Subquadratic growth at every infinite place}
+\begin{theorem}\label{thm:arch}
+For fixed algebraic input data and every complex embedding $\sigma$,
+\[
+ \log^+|\sigma(\Delta_N)|
+ =O(N^{3/2}+N\log(N+1))=o(N^2).
+\]
+The constants may depend on the input data, but are uniform over their
+finitely many complex embeddings.
+\end{theorem}
+\begin{proof}
+It suffices to work at one embedding. A polynomial amplitude times
+$e^{-x}$ has an entire primitive. Translating the integration ray in
+\eqref{eq:Gram}, with the connecting segment at infinity tending to zero,
+gives the exact identity
+\begin{equation}\label{eq:compact}
+ M_{ab}=F(1)\delta_{ab}
+ -\sum_i c_i e^{\alpha_i}
+   \int_0^{\alpha_i}L_a(x)L_b(x)e^{-x}\,dx.
+\end{equation}
+On the finitely many straight segments, $|x|\le B$ for a fixed $B$. Since
+\[
+ |L_n(x)|\le\sum_{k\ge0}\frac{(nB)^k}{(k!)^2}
+ \le e^{2\sqrt{nB}},
+\]
+we obtain
+$|M_{ab}|\le C e^{2\sqrt B(\sqrt a+\sqrt b)}$.
+Factor these row and column weights and apply Hadamard's inequality:
+\[
+ |\Delta_N|\le C^N N^{N/2}
+ \exp\!\left(4\sqrt B\sum_{a=0}^{N-1}\sqrt a\right).
+\]
+This proves the claim. No numerical transcendence assertion is used.
+\end{proof}
+
+The same structure has the formal bivariate generating function
+\begin{equation}\label{eq:kernel}
+ \sum_{a,b\ge0}M_{ab}x^ay^b
+ =\frac{F(\zeta)}{1-xy},\qquad
+ \zeta=-\frac{x}{1-x}-\frac{y}{1-y}.
+\end{equation}
+Indeed, insert the Laguerre generating functions and integrate the
+resulting exponential in the factorial-functional sense. Since
+\[
+ \zeta-1=-\frac{1-xy}{(1-x)(1-y)},
+\]
+the identity $F=(t-1)G$ rewrites the kernel as
+$-G(\zeta)/((1-x)(1-y))$. Under $F_p(1)=0$ this describes removal of the
+corresponding local pole wherever the relevant realizations converge.
+It does not imply arithmetic integrality of the normalized coefficients.
+
+\section{Exact universal polynomial content}
+In this section $c_1,\ldots,c_s,\alpha_1,\ldots,\alpha_s$ are independent
+indeterminates, and $H_N\in\mathbb Z[\mathbf c,\boldsymbol\alpha]$.
+The content of an integer polynomial is the positive gcd of its coefficients.
+
+\begin{theorem}[Exact factorial content]\label{thm:content}
+For all $N,s\ge1$,
+\begin{equation}\label{eq:content}
+ \boxed{\ct(H_N)=d_{N,s}:=
+ \prod_{j=0}^{N-1}\bigl(\lfloor j/s\rfloor!\bigr)^2.}
+\end{equation}
+Consequently the exact common denominator of the coefficients of the
+universal polynomial $\Delta_N=H_N/D_N$ is $D_N/d_{N,s}$.
+\end{theorem}
+\begin{proof}
+The Euler moment matrix has the integer factorization
+\[
+ ((a+b)!)_{a,b<N}=B\,\operatorname{diag}((k!)^2)_{k<N}\,B^{\mathsf T},
+ \qquad B_{a,k}=\frac{a!}{k!}\binom ak.
+\]
+This follows from
+$\sum_k\binom ak\binom bk=\binom{a+b}{a}$, and $B$ is lower unitriangular.
+Let $(T_\alpha)_{a,k}=\binom ak\alpha^{a-k}$. With
+\[
+ C=[T_{\alpha_1}B\mid\cdots\mid T_{\alpha_s}B],
+\]
+the mixture moment matrix equals
+\[
+ C\,\operatorname{diag}\bigl(c_i(k!)^2\bigr)_{i,k}\,C^{\mathsf T}.
+\]
+Cauchy--Binet expands $H_N$ as
+\begin{equation}\label{eq:CB}
+ H_N=\sum_{|I|=N}(\det C_I)^2
+            \prod_{(i,k)\in I}c_i(k!)^2.
+\end{equation}
+There are $s$ available copies of each level $k$. For any selection of
+$N$ columns, its ordered levels $k_0\le\cdots\le k_{N-1}$ satisfy
+$k_j\ge\lfloor j/s\rfloor$. Hence every summand in \eqref{eq:CB} is
+divisible by $d_{N,s}$.
+
+For the reverse divisibility, choose balanced nonnegative integers
+$q_1,\ldots,q_s$ summing to $N$ (each is $\lfloor N/s\rfloor$ or
+$\lceil N/s\rceil$). In the coefficient of $\prod_i c_i^{q_i}$, the
+unique selection of maximal total $\alpha$-degree takes the levels
+$0,\ldots,q_i-1$ at atom $i$. The leading term of column $(i,k)$ is
+$\binom ak\alpha_i^{a-k}$. Its determinant is the confluent Vandermonde
+\[
+ \prod_{i<j}(\alpha_j-\alpha_i)^{q_iq_j}.
+\]
+Thus the highest homogeneous part of that coefficient is
+\[
+ d_{N,s}\prod_{i<j}(\alpha_j-\alpha_i)^{2q_iq_j}.
+\]
+The product is primitive, with a leading monomial of coefficient $1$.
+One coefficient of $H_N$ is therefore $\pm d_{N,s}$, proving equality.
+Finally $d_{N,s}\mid D_N$, so the asserted coefficient denominator follows.
+\end{proof}
+
+For fixed $s$,
+\begin{equation}\label{eq:content-cost}
+ \log\frac{D_N}{d_{N,s}}
+ =\left(1-\frac1s\right)N^2\log N+O_s(N^2).
+\end{equation}
+This follows by summing Stirling's formula, first over $j<N$ and then
+over the $s$ repeated levels in $d_{N,s}$.
+
+\begin{remark}[Scope of the obstruction]
+Theorem~\ref{thm:content} is a statement about polynomial content. It
+rules out a larger universal integer coefficient divisor. It does not
+compute the gcd after a particular arithmetic specialization, nor rule out
+extra divisibility forced by a hypothetical $p$-adic relation. Integer-valued
+polynomials can have specialization divisibility beyond their content.
+\end{remark}
+
+The full Euler normalization already fails to be integral for two small
+$3$-adic exponents. With $(\alpha_1,\alpha_2)=(0,3)$ and $c_1=c_2=1$,
+\[
+ (m_0,m_1,m_2,m_3,m_4)=(2,5,19,84,417),\qquad
+ H_3=410,\qquad \Delta_3=\frac{205}{2}.
+\]
+Both exponents are in the $3$-adic exponential disk. This is not a
+putative counterexample; it is an exact normalization check.
+
+\section{The remaining arithmetic condition}
+Let $K$ contain the input data, and let $v\mid p$ be the chosen place.
+Use absolute values extending the standard real and $p$-adic ones and
+weights $n_w=[K_w:\mathbb Q_w]/[K:\mathbb Q]$. Define
+\[
+ \hden(x)=\sum_{w\nmid\infty} n_w\log^+|x|_w.
+\]
+For $K=\mathbb Q$, this is the logarithm of the reduced positive denominator.
+
+\begin{proposition}[Quadratic local decay]\label{prop:pdecay}
+If $F_p(1)=0$, then
+\[
+ \log|\Delta_N|_v
+ \le-\delta N^2+O(N\log(N+1)),\qquad
+ \delta=\left(t_0-\frac1{p-1}\right)\log p>0.
+\]
+The inequality includes zero determinants by assigning them logarithm
+$-\infty$.
+\end{proposition}
+\begin{proof}
+Lemma~\ref{lem:tail} and the ultrametric determinant inequality give
+\[
+ |H_N|_v\le C_1^N(2N)^N A^{N(N-1)}.
+\]
+Also $v_p(D_N)=N^2/(p-1)+O(N\log(N+1))$. Divide by $D_N$ and take
+logarithms.
+\end{proof}
+
+\begin{theorem}[Denominator criterion and necessary growth]\label{thm:criterion}
+If $F_p(1)=0$, then along every nonzero $\Delta_N$,
+\begin{equation}\label{eq:den-lower}
+ \hden(\Delta_N)\ge n_v\delta N^2
+       -O(N^{3/2}+N\log(N+1)).
+\end{equation}
+Consequently, a bound $\hden(\Delta_N)=o(N^2)$ along an unbounded
+subsequence of nonzero determinants would exclude the relation.
+\end{theorem}
+\begin{proof}
+Apply the product formula to $\Delta_N\ne0$. The sum at infinite places
+is at most $o(N^2)$ by Theorem~\ref{thm:arch}. The contribution of $v$
+is at most $-n_v\delta N^2+O(N\log N)$. All positive contributions at
+finite places are bounded by $\hden(\Delta_N)$; discarding the other
+negative contributions proves \eqref{eq:den-lower}.
+\end{proof}
+
+This establishes three components of a determinant proof: infinitely many
+nonzero algebraic determinants, subquadratic Archimedean growth, and
+quadratic smallness at the prescribed prime under cancellation. The missing
+component is arithmetic control of their denominators. The exact universal
+coefficient denominator \eqref{eq:content-cost} has order
+$\exp((1-1/s)N^2\log N+O(N^2))$, so universal coefficient normalization
+does not provide the required bound.
+
+\begin{target}\label{target:arithmetic}
+Find additional arithmetic structure, or a different determinant/lattice
+construction, that yields subquadratic total denominator height along
+infinitely many nonzero determinants while preserving the two estimates
+in Theorem~\ref{thm:arch} and Proposition~\ref{prop:pdecay}.
+\end{target}
+The target is not asserted for the current normalized determinants in
+unrestricted families. Even a proof conditional on the putative relation
+would need a new arithmetic argument.
+
+\section{A precise warning about factorial renormalization}
+\begin{proposition}[Exact elementary denominator formula]\label{prop:den}
+Let $a\in\mathbb Z\setminus\{0\}$ and
+$g_n=-\sum_{k=0}^n a^k/k!$. The least common denominator $b_N$ of
+$g_0,\ldots,g_N$ is
+\[
+ b_N=\frac{N!}{\prod_{\ell\mid a}\ell^{v_\ell(N!)}},\qquad
+ \log b_N=N\log N+O_a(N).
+\]
+\end{proposition}
+\begin{proof}
+Set $u_n=n!g_n\in\mathbb Z$; then $u_n=nu_{n-1}-a^n$.
+For a prime $\ell\nmid a$ with $\ell\le N$, take the last multiple
+$n=\ell\lfloor N/\ell\rfloor$. We have $u_n\not\equiv0\pmod\ell$ and
+$v_\ell(n!)=v_\ell(N!)$, so the full $\ell$-part of $N!$ occurs in
+the common denominator. If $\ell\mid a$, all $a^k/k!$ are
+$\ell$-integral. This proves the exact formula. The finitely many removed
+prime contributions have logarithm $O_a(N)$.
+\end{proof}
+
+Thus factorial normalization improves infinite-place growth by creating
+large denominators elsewhere. Classical Gevrey growth alone does not imply
+\emph{arithmetic} Gevrey membership; the latter also requires exponential
+denominator control \cite{AndreSurvey}. In fact, if $U$ in
+\eqref{eq:transform} were arithmetic Gevrey of order $1$, its factorial
+renormalization $G$ would be a holonomic $G$-function. Then
+$F=(t-1)G$ would be an entire $G$-function, hence a polynomial by regular
+singularity at infinity. Distinct-exponential functional independence
+forces $F$ to be constant. This excludes a direct application of that
+arithmetic class to the nonconstant forcing family.
+
+The July 2026 revision of David--Hirata-Kohno--Kawashima
+\cite{DHK} supplies relevant uniform Pad\'e and Hermite-determinant methods.
+Its Euler-type nonvanishing conclusion selects a finite place for each
+coefficient vector; it does not supply nonvanishing at an arbitrarily
+prescribed place. No use of that result here changes its quantifiers.
+
+\section{Exact computational checks and scope}
+The accompanying Python script reproduces the moment recurrence, the
+$H_3=410$ example, the denominator formula in Proposition~\ref{prop:den},
+and the following exact-determinant experiment. Logs are rounded only
+after integer Bareiss elimination and reduction of $H_N/D_N$.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$N$ & $\log\operatorname{den}(\Delta_N)$ & $\log|\Delta_N|$\\
+\midrule
+3  & 0.693 & 4.630\\
+8  & 30.184 & 16.219\\
+16 & 190.654 & 36.693\\
+32 & 1102.753 & 79.980\\
+40 & 1888.863 & 102.152\\
+\bottomrule
+\end{tabular}
+\end{center}
+The parameters are $\alpha=(0,3)$, $c=(1,1)$. These data are not an
+asymptotic theorem and do not prove any transcendence statement. The exact
+polynomial-content theorem, rather than extrapolation from the table, is
+the rigorous limit on universal factorial extraction.
+
+\paragraph{Outcome of this attempt.}
+The local exact-radius problem has been sharpened and reduced to integral
+rational forcing. The EIT-style compact-period representation gives an
+effective Archimedean gain for normalized determinants. Exact content
+identifies why the most direct global normalization does not complete the
+proof. The remaining problem is Target~\ref{target:arithmetic}; neither
+full $p$-adic Lindemann--Weierstrass nor a general $p$-adic EIT is proved.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{BR} J.-P. B\'ezivin and P. Robba,
+\emph{A new $p$-adic method for proving irrationality and transcendence
+results}, Ann. of Math. \textbf{129} (1989), 151--160.
+\href{https://doi.org/10.2307/1971488}{doi:10.2307/1971488}.
+\bibitem{AndreSurvey} Y. Andr\'e,
+\emph{Arithmetic Gevrey series and transcendence. A survey},
+J. Th\'eor. Nombres Bordeaux \textbf{15} (2003), 1--10.
+\href{https://www.numdam.org/item/JTNB_2003__15_1_1_0/}{Primary journal record}.
+\bibitem{DHK} S. David, N. Hirata-Kohno and M. Kawashima,
+\emph{Linear independence of values of hypergeometric functions and
+arithmetic Gevrey series}, arXiv:2511.06534v2, 3 July 2026.
+\url{https://arxiv.org/abs/2511.06534}.
+\bibitem{Zudilin} W. Zudilin,
+\emph{Arithmetic applications of Hankel determinants},
+Oberwolfach Report 22/2012, 1345--1347.
+\href{https://doi.org/10.4171/OWR/2012/22}{doi:10.4171/OWR/2012/22}.
+\bibitem{EIT} C. D. Long and A.-A. Le Blanc,
+\emph{Algebraic Exponential Integrals: Transcendence and Linear Relations},
+Hexagon 2611.00736v1, 20 November 2026.
+\url{https://hexagonmath.org/2611.00736v1}.
+The present attempt uses its moment and compact-period viewpoint; its
+complex specialization theorem is not treated as a $p$-adic input.
+\end{thebibliography}
+\end{document}

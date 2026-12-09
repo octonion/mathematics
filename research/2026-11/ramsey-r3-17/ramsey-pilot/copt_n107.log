@@ -1,0 +1,122 @@
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+COPT> read work/ramsey-pilot/r3_17_n107_reused_psd.lp
+Reading from '/home/clong/Documents/Codex/2026-11-30/i-m-curious-is-this-something/work/ramsey-pilot/r3_17_n107_reused_psd.lp'
+Warning: 13 matrix elements were filtered out (matrix-tolerance 1e-10)
+Reading finished (0.01s)
+COPT>  set Threads 8
+Setting parameter 'Threads' to 8
+COPT>  set TimeLimit 30
+Setting parameter 'TimeLimit' to 30
+COPT>  set FeasTol 1e-9
+Setting parameter 'FeasTol' to 1e-09
+COPT>  optimize
+Model fingerprint: 3c6cce4
+
+Using Cardinal Optimizer v8.0.7 (e9a62f7d0e) on Linux (Ubuntu 26.04.1 LTS - x86_64)
+The CPU model is AMD Ryzen 9 5950X 16-Core Processor
+Hardware has 16 physical cores and 32 logical cores. Using instruction set X86_NATIVE (1)
+Minimizing an LP problem
+
+The original problem has:
+    769 rows, 902 columns and 51056 non-zero elements
+The presolved problem has:
+    893 rows, 1617 columns and 53354 non-zero elements
+
+Starting the simplex solver using up to 8 threads
+
+Problem info:
+    Range of matrix coefficients:    [5e-06,3e+04]
+    Range of rhs coefficients:       [0e+00,0e+00]
+    Range of bound coefficients:     [0e+00,0e+00]
+    Range of cost coefficients:      [8e-03,2e+02]
+
+Method   Iteration           Objective  Primal.NInf   Dual.NInf        Time
+Dual-I           0   -2.5000000000e-01          885           1       0.02s
+Dual-I         101   -2.5000180087e-01          684           1       0.03s
+Dual-I         202   -2.5000302940e-01          614           2       0.05s
+Dual-I         303   -2.5000598908e-01          579           1       0.06s
+Dual-I         404   -2.5001239399e-01          432           4       0.07s
+Dual-I         505   -2.5001085040e-01          659           2       0.09s
+Dual-I         606   -2.5001373363e-01          604           4       0.10s
+Dual-I         707   -2.5001559452e-01          545           7       0.12s
+Dual-I         808   -2.5001482898e-01          403           4       0.13s
+Dual-I         909   -2.5002080783e-01          609           6       0.15s
+Dual-I        1010   -2.5001626775e-01          730           9       0.16s
+Dual-I        1111   -2.5002358118e-01          605           6       0.18s
+Dual-I        1212   -2.5001474346e-01          507           9       0.19s
+Dual-I        1313   -2.5002090873e-01          649          10       0.21s
+Dual-I        1414   -2.5002210185e-01          539           7       0.22s
+Dual-I        1515   -2.5001883000e-01          557           7       0.24s
+Dual-I        1616   -2.5002178682e-01          695          10       0.25s
+Dual-I        1717   -2.5002735094e-01          501          14       0.27s
+Dual-I        1818   -2.5002730580e-01          514          11       0.28s
+Dual-I        1919   -2.5002492754e-01          500          14       0.29s
+
+Method   Iteration           Objective  Primal.NInf   Dual.NInf        Time
+Dual-I        2020   -2.5002533485e-01          468           9       0.31s
+Dual-I        2121   -2.5003043772e-01          487          16       0.32s
+Dual-I        2222   -2.5002863324e-01          388          15       0.34s
+Dual-I        2323   -2.5003179642e-01          510          17       0.35s
+Dual-I        2424   -2.5003224620e-01          558          11       0.37s
+Dual-I        2525   -2.5002922369e-01          576          15       0.38s
+Dual-I        2626   -2.5003279364e-01          798          18       0.40s
+Dual-I        2727   -2.5003278216e-01          571          17       0.41s
+Dual-I        2828   -2.5002941260e-01          543          13       0.42s
+Dual-I        2929   -2.5002327195e-01          576          22       0.44s
+Dual-I        3030   -2.5000817301e-01          568          18       0.45s
+Dual-I        3131   -2.4999035163e-01          538          20       0.46s
+Dual-I        3232   -2.4998054677e-01          666          22       0.48s
+Dual-I        3333   -2.4994885650e-01          607          20       0.49s
+Dual-I        3434   -2.4989296769e-01          593          28       0.51s
+Dual-I        3535   -2.4912305898e-01          807          57       0.52s
+Dual-I        3636   -7.7709405117e-02          480          64       0.54s
+Dual-I        3737   -5.9297913946e-02          472          52       0.55s
+Dual-I        3838   -5.0375854710e-02          378          47       0.56s
+Dual-I        3939   -3.9069663341e-02          420          46       0.58s
+
+Method   Iteration           Objective  Primal.NInf   Dual.NInf        Time
+Dual-I        4040   -2.3242141868e-02          586          48       0.59s
+Dual-I        4141   -1.5034029746e-02          710          47       0.60s
+Dual-I        4242   -7.8986378545e-03          497          38       0.62s
+Dual-I        4343   -5.1034211968e-03          314          31       0.63s
+Dual-I        4444   -3.7288239903e-03          341          26       0.65s
+Dual-I        4545   -2.9623071840e-03          188          27       0.66s
+Dual-I        4646   -2.7681197398e-03          163          27       0.67s
+Dual-I        4747   -2.5414408584e-03          172          15       0.69s
+Dual-I        4848   -1.7572653999e-03          390          14       0.70s
+Dual-I        4949   -1.0017529743e-03          377          13       0.71s
+Dual-I        5050   -8.0115215546e-04          342          15       0.72s
+Dual-I        5151   -4.0058930158e-04          374          15       0.74s
+Dual-I        5252   -1.4773379870e-04          403          13       0.75s
+Dual-I        5353   -6.5017145552e-05          349          11       0.76s
+Dual-I        5454   -4.3775838241e-05          444           7       0.77s
+Dual-I        5555   -3.1593689976e-05          359           6       0.79s
+Dual-I        5656   -1.3198717431e-05          446           5       0.80s
+Dual-I        5757   -6.7205545030e-06          432           4       0.81s
+Dual-I        5858   -6.8266450374e-06          392           4       0.82s
+Dual-I        5959   -6.5559451368e-06          360           4       0.83s
+
+Method   Iteration           Objective  Primal.NInf   Dual.NInf        Time
+Dual-I        6060   -5.9584123002e-06          470           4       0.85s
+Dual-I        6161   -5.4450909138e-06          212           4       0.86s
+Dual-I        6262   -5.1293422697e-06          277           4       0.87s
+Dual-I        6363   -4.8002153112e-06           50           4       0.88s
+Dual-I        6464   -4.6133775136e-06          259           4       0.89s
+Dual-I        6516   -4.5256641500e-06            0           4       0.89s
+Dual          6516   -0.0000000000e+00            0           0       0.89s
+Primal        6516   -0.0000000000e+00            0          32       0.89s
+Primal        6539   -0.0000000000e+00            0           0       0.90s
+Resolving with QuadMath due to large coefficient range
+Dual          6539   -0.0000000000e+00            0           0       0.90s
+Postsolving
+Dual          6539   -0.0000000000e+00            0           0       0.90s
+Dual          6539    0.0000000000e+00            4           0       0.90s
+Dual          6550    0.0000000000e+00            0           0       0.90s
+Dual          6550    0.0000000000e+00            0           0       0.90s
+
+Solving finished
+Status: Optimal  Objective: 0.0000000000e+00  Iterations: 6550  Time: 0.90s
+COPT>  quit
+  Exiting COPT ...

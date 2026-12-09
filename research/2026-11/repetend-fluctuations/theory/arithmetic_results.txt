@@ -1,0 +1,36 @@
+Index-2 decimal digit fluctuations: independent derivation
+
+For p>5 with chi_p(10)=1, define S_d=sum_{dp/10<r<(d+1)p/10} chi_p(r), epsilon=chi_p(-1), s=chi_p(2)=chi_p(5). For exact residual index2, t=(p-1)/2 and Z_d=(N_d-t/10)/sqrt(t)=S_d/sqrt(2p)+O(p^-1/2).
+
+EXACT SUPPORT RELATIONS (valid for all p with chi_p(10)=1):
+(epsilon,s)=(+,+): (x,y,y,-x-3y,y,y,-x-3y,y,y,x).
+(+,-): (x,y,2x+y,-x-y,-2x-y,-2x-y,-x-y,2x+y,y,x).
+(-,+): (x,y,3y,-y,-y,y,y,-3y,-y,-x).
+(-,-): (0,x,-x,y,x,-x,-y,x,-x,0).
+All have rank2. Fourier derivation symbolically verified and integer-checked for all 1120 eligible primes<20000 by verify_support.py.
+
+Fourier coefficient formula:
+f_d(n)=sin(2pi n(d+1)/10)-sin(2pi nd/10) if epsilon=+1;
+f_d(n)=cos(2pi nd/10)-cos(2pi n(d+1)/10) if epsilon=-1.
+K_du=f_d(u)+(16/15)*sum_{a=1}^4 (s/2)^a f_d(2^a u)+1_{epsilon=-1} s/(5-s) f_d(5), u=1,3.
+For the limiting character X, Z_d=(K_d1 U+K_d3 V)/(pi sqrt2).
+If epsilon=+1, U-iV=(1-si/2)L(1,X theta), theta mod5 with theta(2)=i.
+If epsilon=-1, U+V=(1-s/2)(1-s/5)L(1,X), U-V=(1+s/2)L(1,X psi5).
+
+EXACT INDEX2 FROBENIUS LAW (GRH permits passage to density and empirical laws):
+Index2 density alpha2=3A/4.
+pmod40=(1,3,9,13,27,31,37,39) conditional weights=(4,10,5,5,10,8,5,10)/57.
+Grouped (epsilon,s)=(+,+),(+,-),(-,+),(-,-) weights=9/57,10/57,18/57,20/57.
+Conditional on (epsilon,s), X(2)=X(5)=s. All odd q!=5 signs independent with E X(q)=-epsilon^((q-1)/2)/(q(q-1)-1).
+Proof: K_q=Q(zeta_q,10^(1/q)) for odd q has Galois group affine F_q, commutator C_q, maximal abelian subfield Q(zeta_q). Joint disjointness follows inductively: any common quotient has trivial commutator because new q does not divide old commutator, and cyclotomic conductors then separate. K4 has maximal abelian subfield Q(i,sqrt10), whose nontrivial quadratic subfields have conductors4,40,40; no odd-conductor subfield. Thus K4 disjoint from odd K_q compositum. Conditioning pmod40 adds only q5 cyclotomic intersection. For q!=2,5 Frobenius uniform in AGL1(q) excluding identity; its cyclotomic Legendre sign has expectation -1/(q(q-1)-1). Quadratic reciprocity inserts epsilon factor.
+For pmod40 weights, index2 imposes chi10=1 and excludes K4 splitting, giving half weight in p=1mod4 classes. Excluding K5 splitting gives factor4/5 in p=1mod5 classes1,31. Higher odd q factors common to all eight classes.
+
+ATOM STRUCTURE FOR INDEX2:
+Z0=0 identically when (epsilon,s)=(-,-): mass20/57 within index2.
+When (-,+), Z0=[L(1,X)-(sqrt5/2)L(1,X psi5)]/(pi sqrt2).
+Other components are nonatomic: splitting Euler primes by psi5=+/-1 gives independent continuous common scale and continuous ratio; even case uses continuous positive scale from theta=1 and continuous phase from theta=+/-i. Random Euler factors are nonzero a.s.
+Full vector has no zero atom for index2. For epsilon=-1, sum_d d Z_d=-9L(1,X)/(pi sqrt2) never zero. For epsilon=+1, map from nonzero complex L theta to 2-plane is injective.
+Hence index1 plus known index2 classes contribute scalar-zero mass A+(3A/4)(20/57)=24A/19, but vector-zero mass from these classes is only A. Higher indices may add scalar-zero mass; do not claim24A/19 is total.
+
+CONDITIONAL LIMIT EXISTS AS A COROLLARY UNDER GRH:
+Hussain-Lamzouri unconditional tightness of Legendre paths transfers to positive-density exact-index/congruence subsets. Finite Fourier coefficient laws follow from GRH exact-order densities in arithmetic progressions (finite Legendre signs are finite congruence data). Any subsequential path law has uniquely prescribed countable Fourier coordinates, hence unique law. Evaluation at d/10 continuous, producing digit vector law. This makes index2 conditional existence derivable, while the general m problem includes higher Gauss-sum phases and need not follow from Legendre theory.

@@ -1,0 +1,11 @@
+final upper-density lower bound: 0.0168495119725959456905994599902 > 1/60
+A interval: 34.6302569612405546352305410022 34.6302569612405546352305410022
+D_good(simple), D_good(optimal), D_bad: 1163/9 105437/816 4787/32
+earlier upper-density lower bound: 0.0153958257479203632122869238441 > 1/65
+exception-density threshold: 0.0170125850348087987354536020179 > 1/59
+exception density 1/64 expense 1200037/34816 certified margin 0.162282466755260517583482178650
+exception density 1/60 expense 23709233/685440 certified margin 0.0404562492891073896656483784628
+exception density 1/59 expense 23336347/674016 certified margin 0.00741863099320145667098158519179
+unshifted16 rational expense upper bound: 120723/3500
+unshifted16 certified rational margin > 3863/28000
+ALL CONSTANT CHECKS PASSED

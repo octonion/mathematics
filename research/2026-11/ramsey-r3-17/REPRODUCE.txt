@@ -1,0 +1,20 @@
+Ramsey pilot, 2026-11-30
+No new Ramsey bound is claimed.
+
+Extract this archive in an empty directory. Clone the upstream repository alongside ramsey-pilot:
+git clone https://github.com/brian-egra/ramsey-upper-bounds-2026.git
+git -C ramsey-upper-bounds-2026 checkout fe0bf16760a377128a11cc3dca80ce2e9abc2d4c
+
+Compile:
+g++ -O3 -std=c++17 -march=native -fopenmp ramsey-upper-bounds-2026/src/gen_flag_family.cpp -o ramsey-pilot/gen_flag_family
+
+Generate the control table and rerun exact screening:
+python3 ramsey-pilot/profile_family.py 3 17 8
+python3 ramsey-pilot/reuse_dual.py
+
+Other table profiles:
+python3 ramsey-pilot/profile_family.py 3 17 9
+python3 ramsey-pilot/profile_family.py 5 7 8
+python3 ramsey-pilot/profile_family.py 4 9 8
+
+The generated LP files can be read by COPT. Set Threads=8, TimeLimit=30 and FeasTol=1e-9, then optimize. They are numerical screens using fixed PSD witnesses, not full SDPs or exact proof certificates. The R(3,16)<=97 premise is drawn from Backelin, arXiv:1410.1843, section 6, and the 2026 Small Ramsey Numbers survey.

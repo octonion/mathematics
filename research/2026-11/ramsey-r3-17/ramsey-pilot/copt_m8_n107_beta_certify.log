@@ -1,0 +1,78 @@
+[22:09:48] Loading model_m8_n107_r16_97.pkl
+[22:09:52] Exact PSD reconstruction and contraction complete; maximum diagonal shift 6.85372e-12
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Setting parameter 'Threads' to 8
+Setting parameter 'TimeLimit' to 90
+Setting parameter 'FeasTol' to 1e-09
+Setting parameter 'DualTol' to 1e-09
+Model fingerprint: cd93f52d
+
+Using Cardinal Optimizer v8.0.7 (e9a62f7d0e) on Linux (Ubuntu 26.04.1 LTS - x86_64)
+The CPU model is AMD Ryzen 9 5950X 16-Core Processor
+Hardware has 16 physical cores and 32 logical cores. Using instruction set X86_NATIVE (1)
+Maximizing an LP problem
+
+The original problem has:
+    902 rows, 1554 columns and 18653 non-zero elements
+The presolved problem has:
+    602 rows, 893 columns and 16867 non-zero elements
+
+Starting the simplex solver using up to 8 threads
+
+Problem info:
+    Range of matrix coefficients:    [1e-04,2e+03]
+    Range of rhs coefficients:       [5e-01,4e+00]
+    Range of bound coefficients:     [5e-04,5e+02]
+    Range of cost coefficients:      [3e+00,2e+04]
+
+Method   Iteration           Objective  Primal.NInf   Dual.NInf        Time
+Dual             0   -8.7059277308e+04          329           0       0.02s
+Dual           101   -7.7261792859e+03          112           0       0.02s
+Dual           202   -2.1110322983e+03          113           0       0.02s
+Dual           303   -8.0339677620e+02           89           0       0.03s
+Dual           404   -4.9661480490e+02          101           0       0.03s
+Dual           505   -3.8614716954e+02           97           0       0.04s
+Dual           606   -1.1371897852e+02          115           0       0.05s
+Dual           707   -8.8262873153e+01          116           0       0.07s
+Dual           808   -4.7539142746e+01           83           0       0.09s
+Dual           909   -3.6088183376e+01           64           0       0.10s
+Dual          1010   -1.5671447997e+01           51           0       0.12s
+Dual          1111   -1.2414671474e+01           34           0       0.13s
+Dual          1212   -1.0244002184e+01           50           0       0.14s
+Dual          1313   -8.2477958308e+00           49           0       0.15s
+Dual          1414   -7.3141167593e+00           46           0       0.17s
+Dual          1515   -5.5901422557e+00           33           0       0.18s
+Dual          1616   -4.5596417315e+00           49           0       0.19s
+Dual          1717   -3.7337441590e+00           40           0       0.20s
+Dual          1818   -2.5745163770e+00           40           0       0.21s
+Dual          1919   -2.1295424952e+00           30           0       0.21s
+
+Method   Iteration           Objective  Primal.NInf   Dual.NInf        Time
+Dual          2020   -1.8914300648e+00           37           0       0.22s
+Dual          2121   -1.7072697409e+00           30           0       0.23s
+Dual          2222   -1.6011328317e+00           30           0       0.24s
+Dual          2303   -1.4733567603e+00           26           0       0.25s
+Dual          2404   -1.2757387834e+00           63           0       0.26s
+Dual          2505   -1.1078652928e+00           16           0       0.28s
+Dual          2606   -8.7555347134e-01           42           0       0.29s
+Dual          2701   -8.3540174324e-01            5           0       0.30s
+Dual          2748   -7.2138317920e-01           24           0       0.30s
+Dual          2828   -7.0918626470e-01           16           0       0.31s
+Dual          2862   -7.0609927275e-01           20           0       0.31s
+Dual          2906   -6.8058122905e-01           59           0       0.31s
+Dual          2960   -6.7737716195e-01           54           0       0.32s
+Dual          2987   -6.7627609228e-01           52           0       0.32s
+Dual          3023   -6.7455861868e-01           12           0       0.32s
+Dual          3033   -6.7455412340e-01            5           0       0.32s
+Dual          3042   -6.7453534541e-01            0           0       0.33s
+Postsolving
+Dual          3042   -6.7453530869e-01            0           0       0.33s
+Dual          3042   -6.7453530869e-01            0           0       0.33s
+Dual          3042   -6.7453530869e-01            0           0       0.33s
+
+Solving finished
+Status: Optimal  Objective: -6.7453530869e-01  Iterations: 3042  Time: 0.33s
+[22:09:52] {"solution": "copt_m8_n107_r16_97_gpu0_beta.pkl", "n": 107, "m": 8, "predecessor": 97, "bits": 42, "maximum_diagonal_shift": 6.853720975030533e-12, "lp": {"status": 1, "objective": -0.33726765434639494, "witness_scale": 2.0}, "certified": false, "elapsed_seconds": 3.9662162309978157}
+[22:09:52] Exact final gap: -0.337267654445; certified=False

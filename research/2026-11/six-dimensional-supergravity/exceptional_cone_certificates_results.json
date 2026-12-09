@@ -1,0 +1,163 @@
+{
+  "status": "All exact arithmetic checks passed",
+  "group_constants": {
+    "E8": {
+      "n": 12,
+      "dimension": 248,
+      "current_level_1": "8",
+      "current_level_2": "31/2",
+      "zariski_coefficient": "5/6",
+      "norm_tensor_allowance": 8,
+      "effectivity_tensor_allowance": "25/3"
+    },
+    "E7": {
+      "n": 8,
+      "dimension": 133,
+      "current_level_1": "7",
+      "current_level_2": "133/10",
+      "zariski_coefficient": "3/4",
+      "norm_tensor_allowance": 4,
+      "effectivity_tensor_allowance": "9/2"
+    },
+    "E6": {
+      "n": 6,
+      "dimension": 78,
+      "current_level_1": "6",
+      "current_level_2": "78/7",
+      "zariski_coefficient": "2/3",
+      "norm_tensor_allowance": 2,
+      "effectivity_tensor_allowance": "8/3"
+    },
+    "F4": {
+      "n": 5,
+      "dimension": 52,
+      "current_level_1": "26/5",
+      "current_level_2": "104/11",
+      "zariski_coefficient": "3/5",
+      "norm_tensor_allowance": 1,
+      "effectivity_tensor_allowance": "9/5"
+    }
+  },
+  "E8_squared_T26": {
+    "scope": "Conditional necessary tests for disjoint gauges with no charged matter",
+    "multiplicities": {
+      "E8": 2,
+      "E7": 0,
+      "E6": 0,
+      "F4": 0
+    },
+    "T": 26,
+    "V": 496,
+    "H0_from_local_gravitational_anomaly": 15,
+    "local_gravitational_anomaly_has_nonnegative_H0": true,
+    "nef_norm_certificate": {
+      "vector": "q = b0 - sum_i bi",
+      "q_squared": -1,
+      "tensor_upper_bound": 25,
+      "neutral_hyper_lower_bound": 44,
+      "violated": true,
+      "requires": "Complete BPS generator catalog and black-string cone inclusion"
+    },
+    "gravitational_effectivity_certificate": {
+      "vector": "L = scale*b0 - sum_i coefficient[type_i]*bi",
+      "scale": 6,
+      "coefficient_per_gauge_factor": {
+        "E8": 5
+      },
+      "L_dot_each_gauge_generator": 0,
+      "L_dot_each_E_generator_at_least": 1,
+      "L_dot_each_M_generator": 0,
+      "L_dot_b0": -2,
+      "P_dot_b0": "-1/3",
+      "tensor_upper_bound": 25,
+      "violated": true,
+      "requires": "Complete BPS generator catalog and effectiveness of b0"
+    },
+    "interpretation": "A violated certificate excludes the spectrum under its stated hypotheses. Passing these necessary tests is not a consistency proof."
+  },
+  "E8_squared_T25": {
+    "scope": "Conditional necessary tests for disjoint gauges with no charged matter",
+    "multiplicities": {
+      "E8": 2,
+      "E7": 0,
+      "E6": 0,
+      "F4": 0
+    },
+    "T": 25,
+    "V": 496,
+    "H0_from_local_gravitational_anomaly": 44,
+    "local_gravitational_anomaly_has_nonnegative_H0": true,
+    "nef_norm_certificate": {
+      "vector": "q = b0 - sum_i bi",
+      "q_squared": 0,
+      "tensor_upper_bound": 25,
+      "neutral_hyper_lower_bound": 44,
+      "violated": false,
+      "requires": "Complete BPS generator catalog and black-string cone inclusion"
+    },
+    "gravitational_effectivity_certificate": {
+      "vector": "L = scale*b0 - sum_i coefficient[type_i]*bi",
+      "scale": 6,
+      "coefficient_per_gauge_factor": {
+        "E8": 5
+      },
+      "L_dot_each_gauge_generator": 0,
+      "L_dot_each_E_generator_at_least": 1,
+      "L_dot_each_M_generator": 0,
+      "L_dot_b0": 4,
+      "P_dot_b0": "2/3",
+      "tensor_upper_bound": 25,
+      "violated": false,
+      "requires": "Complete BPS generator catalog and effectiveness of b0"
+    },
+    "interpretation": "A violated certificate excludes the spectrum under its stated hypotheses. Passing these necessary tests is not a consistency proof."
+  },
+  "mixed_boundary_example": {
+    "scope": "Conditional necessary tests for disjoint gauges with no charged matter",
+    "multiplicities": {
+      "E8": 1,
+      "E7": 1,
+      "E6": 1,
+      "F4": 1
+    },
+    "T": 24,
+    "V": 511,
+    "H0_from_local_gravitational_anomaly": 88,
+    "local_gravitational_anomaly_has_nonnegative_H0": true,
+    "nef_norm_certificate": {
+      "vector": "q = b0 - sum_i bi",
+      "q_squared": 0,
+      "tensor_upper_bound": 24,
+      "neutral_hyper_lower_bound": 88,
+      "violated": false,
+      "requires": "Complete BPS generator catalog and black-string cone inclusion"
+    },
+    "gravitational_effectivity_certificate": {
+      "vector": "L = scale*b0 - sum_i coefficient[type_i]*bi",
+      "scale": 60,
+      "coefficient_per_gauge_factor": {
+        "E8": 50,
+        "E7": 45,
+        "E6": 40,
+        "F4": 36
+      },
+      "L_dot_each_gauge_generator": 0,
+      "L_dot_each_E_generator_at_least": 10,
+      "L_dot_each_M_generator": 0,
+      "L_dot_b0": 138,
+      "P_dot_b0": "23/10",
+      "tensor_upper_bound": 26,
+      "violated": false,
+      "requires": "Complete BPS generator catalog and effectiveness of b0"
+    },
+    "interpretation": "A violated certificate excludes the spectrum under its stated hypotheses. Passing these necessary tests is not a consistency proof."
+  },
+  "populated_H_string_corollary": {
+    "scope": "T>1 and the complete BPS-cone hypotheses above",
+    "total_exceptional_current_level_upper_bound": 2,
+    "three_F4_level_one_current_cost": "78/5",
+    "three_F4_level_one_passes_bare_cL20_budget": true,
+    "three_F4_level_one_q_dot_f": -1,
+    "interpretation": "Three positive level-one F4 currents are excluded by q in K*, although they pass the bare H-string current budget. Level-zero/internal gauge factors are not excluded by this corollary."
+  }
+}

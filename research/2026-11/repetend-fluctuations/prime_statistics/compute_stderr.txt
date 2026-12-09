@@ -1,0 +1,11 @@
+band 0 (2,100000] population=9590 sample=9590
+band 1 (100000,200000] population=8392 sample=8392
+band 2 (200000,500000] population=23554 sample=23554
+band 3 (500000,1000000] population=36960 sample=4096
+band 4 (1000000,2000000] population=70435 sample=4096
+band 5 (2000000,5000000] population=199580 sample=4096
+band 6 (5000000,10000000] population=316066 sample=4096
+band 7 (10000000,20000000] population=606028 sample=4096
+band 8 (20000000,50000000] population=1730527 sample=4096
+band 9 (50000000,100000000] population=2760321 sample=4096
+Rows 70208 seconds 103.533

@@ -1,0 +1,222 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array,enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Finite zeta extensions and the fixed-prime repair}
+\fancyhead[R]{\small 27 November 2026}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\dep}{\operatorname{dep}}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\zetaA}{\zeta_{\mathcal A}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vp}{v_p}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\length}{\operatorname{length}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{\textbf{Finite multiple zeta values beyond nonvanishing}\\[3pt]
+\large Rational endpoints, prime densities, polynomial exclusions,\\
+and a rigorous framework for repairing the fixed-prime arguments}
+\author{Research working note prepared for Christopher D. Long}
+\date{27 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Starting from Matsusaka's supplied manuscript, we retain its actual scalar
+determinants and modify the finite harmonic-sum moments by convolution with a
+prescribed rational endpoint character. This proves collective nonrationality
+and the translated sum-of-64th-powers inequality from the supplied observation.
+A separate gap-cancellation certificate proves its unshifted exponent-16
+inequality. Further consequences include more general binary-form exclusions.
+Optimized analytic radii and prime
+cutoffs give an exceptional-prime threshold exceeding \(1/59\). A separate
+argument gives a positive upper Chebyshev density for disagreement with every
+fixed rational pair. We explain the exact reduction to a family of
+Kubota--Leopoldt values and give gauge-covariant Frobenius and scalar Smith
+module lemmas that replace invalid steps in the earlier fixed-prime drafts.
+These replacements do not establish the earlier twenty-two individual
+irrationality claims. All new claims here are research deductions with written
+proofs and reproducible finite checks, not a claim of external refereeing or
+proof-assistant formalization.
+\end{abstract}
+\setcounter{tocdepth}{1}
+\tableofcontents
+\newpage
+
+\section{Scope, conventions, and provenance}
+
+The input is Toshiki Matsusaka's ten-page manuscript
+\emph{One of the numbers \(Z_{\A}(3)\) and \(Z_{\A}(5)\) is non-zero},
+supplied in this conversation \cite{Matsusaka}. The additional screenshot
+attributes to the account \texttt{@eisenstein691} collective nonrationality,
+the rationally translated exponent-\(64\) inequality, and an unshifted
+exponent-\(16\) inequality. All three are independently derived below.
+The exponent-16 argument uses a separate gap-cancellation certificate
+that is not asserted for rationally shifted endpoints.
+
+We use the increasing-index convention
+\[
+ H_N(k_1,\ldots,k_r)=
+ \sum_{0<n_1<\cdots<n_r<N}\frac1{n_1^{k_1}\cdots n_r^{k_r}},
+ \qquad H_N(\varnothing)=1,
+\]
+and
+\[
+ \A=\Bigl(\prod_{p\ {\rm prime}}\F_p\Bigr)
+       \Big/\Bigl(\bigoplus_{p\ {\rm prime}}\F_p\Bigr),\qquad
+ Z_{\A}(k)=\left(\frac{B_{p-k}}k\bmod p\right)_p .
+\]
+Put \(x=\zetaA(1,2)=3Z_{\A}(3)\) and
+\(y=\zetaA(1,4)=5Z_{\A}(5)\). Reversing the order of either odd-weight
+index changes its sign in \(\A\). Thus the conclusions below translate
+directly to the screenshot's \(\zetaA(2,1),\zetaA(4,1)\); arbitrary
+rational shifts, invertible affine substitutions, and the displayed
+unshifted even powers are unaffected.
+
+An element of \(\A\) is zero exactly when its components vanish for all
+sufficiently large primes. The rational numbers embed diagonally, with the
+finitely many primes dividing a denominator omitted. Consequently,
+nonrationality has a precise meaning here but does not imply transcendence:
+\(\A\) has many nontrivial idempotents.
+
+The low-weight finite-MZV relations used below are established identities,
+not the Kaneko--Zagier isomorphism conjecture. Through weight six every
+value is a rational linear combination of \(Z_{\A}(3)\),
+\(Z_{\A}(5)\), and \(Z_{\A}(3)^2\)
+\cite[Example 7]{KanekoZagier}. A companion exact script also derives
+the reductions from stuffle, reversal, and star-duality relations.
+
+\paragraph{Logical status.}
+The finite-zeta results below depend on the stated finite-polylogarithm
+identities \cite{SakugawaSeki}, the supplied determinant construction, and
+the explicitly reproduced seed. Our modifications and arithmetic
+integrations are proved here. The fixed-prime section supplies replacement
+lemmas and identifies remaining hypotheses; it does not promote a
+conditional determinant estimate into an individual irrationality theorem.
+No priority claim is made for consequences already displayed in the
+screenshot.
+
+\input{endpoint_sections}
+\IfFileExists{arithmetic_sections.tex}{\input{arithmetic_sections}}{}
+\input{fixed_prime_sections}
+\input{research_sections}
+
+\section{Reproducibility and proof obligations}
+
+The source archive accompanying this note contains the complete LaTeX,
+the finite seed verification, the rational-endpoint moment check, endpoint
+valuation checks, exact low-weight reductions, rational interval
+certificates for every displayed logarithmic comparison, and the scalar
+Frobenius counterexample. These finite computations check explicit
+identities and inequalities; they do not substitute for the asymptotic
+arguments above.
+
+The original \(64\times64\) seed has determinant \(6\bmod17\).
+The seed script additionally checks all \(1,397\) relevant dual harmonic
+sums by direct tuple enumeration. The endpoint identity is checked on
+\(6,096\) instances at \(p=11,17,23\). The endpoint denominator bounds
+were checked on \(20,736\) actual matrix entries for
+\((p,m)=(5,4),(7,4),(11,7)\), using nonzero endpoint lifts. Low-weight
+reductions are checked independently through weight six. These are
+diagnostic exact checks of delicate signs and valuations, not statistical
+evidence for a theorem.
+
+For the earlier fixed-prime claims, the unresolved obligations remain:
+an actual global scalar source with the asserted degree budget; uniform
+lifted denominator bounds on that source; nonzero determinants after the
+hypothetical rational specialization; and a strictly positive
+height-versus-decay margin. The results of this note supply useful algebra
+and a tested proof architecture for those obligations, but do not silently
+assume them.
+
+\begin{thebibliography}{99}
+\small
+\raggedright
+\bibitem{Matsusaka}
+T.~Matsusaka, \emph{One of the numbers \(Z_{\A}(3)\) and
+\(Z_{\A}(5)\) is non-zero}, supplied ten-page manuscript,
+27 November 2026. Author's page:
+\url{https://sites.google.com/site/tmatsusaka556/}.
+
+\bibitem{KanekoZagier}
+M.~Kaneko and D.~Zagier, \emph{Finite multiple zeta values},
+author manuscript, especially Example 7 and the double-zeta formula.
+\url{https://www2.math.kyushu-u.ac.jp/~mkaneko/papers/FMZV.pdf}.
+
+\bibitem{SakugawaSeki}
+K.~Sakugawa and S.~Seki, \emph{On functional equations of finite
+multiple polylogarithms}, J. Algebra \textbf{469} (2017), 323--357.
+\url{https://arxiv.org/abs/1509.07653}.
+
+\bibitem{MaesakaOno}
+T.~Maesaka and M.~Ono, \emph{A generating function identity for finite
+and symmetric multiple zeta values via Dougall's bilateral
+\({}_2H_2\) summation}, 2026 preprint.
+\url{https://arxiv.org/abs/2610.17957}.
+
+\bibitem{Rosen}
+J.~Rosen, \emph{Asymptotic relations for truncated multiple zeta
+values}, J. London Math. Soc. (2) \textbf{91} (2015), 554--572,
+especially the normalization preceding Theorem 6.6.
+\url{https://julianrosen.net/pdf/Rosen_2015_Asymptotic_relations_for_truncated_multiple_zeta_values.pdf}.
+
+\bibitem{CDT}
+F.~Calegari, V.~Dimitrov, and Y.~Tang,
+\emph{Arithmetic holonomy bounds and effective Diophantine approximation},
+Proceedings of the International Congress of Mathematicians 2026,
+Vol. 3, 356--376, especially Section 5.2.
+\url{https://doi.org/10.1137/25M1806776}.
+
+\bibitem{Beukers}
+F.~Beukers, \emph{Irrationality of some \(p\)-adic \(L\)-values},
+Acta Math. Sin. (Engl. Ser.) \textbf{24} (2008), 663--686.
+\url{https://webspace.science.uu.nl/~beuke106/padicL.pdf}.
+
+\bibitem{LongDrafts}
+C.~D.~Long, \emph{Hybrid arithmetic holonomy},
+\emph{Filtered source six \(p\)-adic zeta}, and
+\emph{Partial repair of twenty-two \(p\)-adic zeta values},
+earlier research drafts supplied through the user's files.
+Status is governed by the later audit, not by their original abstracts.
+
+\bibitem{OctoberAudit}
+C.~D.~Long research records,
+\emph{Individual \(p\)-adic zeta irrationality: priority, audit and repair
+program}, \texttt{RESEARCH\_AUDIT\_2026-10-22.md},
+and \texttt{22\_VALUE\_REASSESSMENT.md}, 22 October 2026.
+The public reproducible issue is
+\url{https://github.com/octonion/p-adic-zeta-irrationality/issues/1}.
+
+\bibitem{FriendTree}
+C.~D.~Long, \emph{Friend-tree growth}, current research repository
+README, inspected 27 November 2026.
+\url{https://github.com/long-mathematics/friend-tree-growth}.
+
+\bibitem{Exponential}
+C.~D.~Long and A.-A.~Le Blanc, \emph{Exponential integral theorem},
+current research repository README, inspected 27 November 2026.
+\url{https://github.com/long-mathematics/exponential-integral-theorem}.
+\end{thebibliography}
+\end{document}

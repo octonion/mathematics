@@ -1,0 +1,8 @@
+I3 ((), (1,), (1, 1), (2,), (1, 1, 1), (1, 2), (2, 1), (3,))
+I4 ((), (1,), (1, 1), (2,), (1, 1, 1), (1, 2), (2, 1), (3,), (1, 1, 1, 1), (1, 1, 2), (1, 2, 1), (1, 3), (2, 1, 1), (2, 2), (3, 1), (4,))
+det mod17, pivots, swaps (6, [1, 1, 15, 9, 7, 9, 16, 3, 15, 4, 4, 10, 12, 1, 14, 2, 4, 13, 4, 3, 16, 6, 2, 6, 5, 6, 13, 1, 8, 16, 12, 2, 3, 15, 13, 10, 14, 6, 2, 3, 1, 7, 4, 9, 11, 9, 6, 8, 7, 8, 7, 10, 1, 6, 10, 2, 4, 2, 2, 14, 14, 13, 11, 2], 34)
+Independent direct Lambda checks: 1397
+Binomial product identity checked for all seed indices and X mod17.
+Prime 11 : translated moment identity checks 1270 x 4 y 5
+Prime 17 : translated moment identity checks 2032 x 4 y 4
+Prime 23 : translated moment identity checks 2794 x 15 y 9

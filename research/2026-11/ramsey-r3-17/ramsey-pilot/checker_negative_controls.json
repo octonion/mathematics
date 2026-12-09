@@ -1,0 +1,22 @@
+[
+  {
+    "mutation": "aggregate",
+    "rejected": true,
+    "reason": ""
+  },
+  {
+    "mutation": "row",
+    "rejected": true,
+    "reason": "('Unrecognized row', 'eq_rows')"
+  },
+  {
+    "mutation": "bound",
+    "rejected": true,
+    "reason": ""
+  },
+  {
+    "mutation": "psd",
+    "rejected": true,
+    "reason": "PSD FAIL (std_k0_s0_l4): negative residual diag at row 0: -5225677216531978214374007819525796486713665642299392"
+  }
+]

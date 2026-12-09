@@ -1,0 +1,3 @@
+[22:03:18] Loading order-9 exact flag tables
+[22:03:21] Building exact counting rows
+[22:03:53] Built 2389 variables, 72 equalities, 590 inequalities, 225 PSD blocks; assembly error 2.83e-15

@@ -1,0 +1,4 @@
+[22:29:48] Loading model_m9_n107_r16_97.pkl
+[22:30:29] Exact PSD reconstruction and contraction complete; maximum diagonal shift 1.06044e-11
+[22:30:29] {"solution": "mosek_m9_n107_r16_97_gpu0_beta.pkl", "n": 107, "m": 9, "predecessor": 97, "strengthened": false, "bits": 42, "maximum_diagonal_shift": 1.0604386372802343e-11, "lp": {"status": "solsta.optimal", "objective": -0.31043024197011493, "witness_scale": 1.0}, "certified": false, "elapsed_seconds": 41.310897647003}
+[22:30:29] Exact final gap: -0.310430242013; certified=False

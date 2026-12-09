@@ -1,0 +1,104 @@
+{
+  "theorem": "The specified repeated embedding admits an integral future-null H-type charge with nonnegative gauge levels iff ell>=134.",
+  "status": "Exact algebraic certificate; BPS-state existence and full quantum consistency are not certified.",
+  "checks_passed": 47,
+  "q2": [
+    -2,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    5,
+    5,
+    0,
+    0
+  ],
+  "q1": [
+    -1,
+    0,
+    -1,
+    0,
+    -1,
+    0,
+    -1,
+    2,
+    3,
+    0,
+    0
+  ],
+  "r": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    -1,
+    0,
+    0
+  ],
+  "kernel_minimum": "15*s^2+2*(s mod 2)",
+  "affine_integer_cuts": [
+    "norm_squared>=17*s",
+    "norm_squared>=43*s-26",
+    "norm_squared>=77*s-94",
+    "norm_squared>=103*s-172"
+  ],
+  "nonexistence_for_ell_at_most": 133,
+  "possible_time_components_at_ell134": [
+    89,
+    90,
+    91
+  ],
+  "witnesses": [
+    {
+      "ell": 134,
+      "T": 1474,
+      "time_component": 89,
+      "spatial_sum": 265,
+      "spatial_squared_norm": 7921,
+      "b0_dot_f": 2,
+      "gauge_levels_all_zero": true,
+      "primitive": true
+    },
+    {
+      "ell": 134,
+      "T": 1474,
+      "time_component": 90,
+      "spatial_sum": 268,
+      "spatial_squared_norm": 8100,
+      "b0_dot_f": 2,
+      "gauge_levels_all_zero": true,
+      "primitive": true
+    },
+    {
+      "ell": 134,
+      "T": 1474,
+      "time_component": 91,
+      "spatial_sum": 271,
+      "spatial_squared_norm": 8281,
+      "b0_dot_f": 2,
+      "gauge_levels_all_zero": true,
+      "primitive": true
+    },
+    {
+      "ell": 273,
+      "T": 3003,
+      "time_component": 90,
+      "spatial_sum": 268,
+      "spatial_squared_norm": 8100,
+      "b0_dot_f": 2,
+      "gauge_levels_all_zero": true,
+      "primitive": true
+    }
+  ],
+  "sources": [
+    "https://arxiv.org/abs/2507.20949",
+    "https://arxiv.org/abs/2411.19155",
+    "https://arxiv.org/abs/2607.05496"
+  ]
+}

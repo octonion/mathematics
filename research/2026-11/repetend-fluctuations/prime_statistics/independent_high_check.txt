@@ -1,0 +1,1 @@
+Direct full-orbit checks for 32 random primes >10m: PASSED (seed 20261121).

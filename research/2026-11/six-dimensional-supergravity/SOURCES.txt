@@ -1,0 +1,17 @@
+PRIMARY RESEARCH SOURCES
+https://arxiv.org/html/2507.20949v1
+https://arxiv.org/html/2411.19155v3
+https://arxiv.org/html/2607.05496v1
+https://arxiv.org/html/2607.26197v1
+https://arxiv.org/html/2310.20480v2
+https://arxiv.org/pdf/1808.01334
+https://arxiv.org/abs/1008.1062
+
+IDENTIFIED BUT PRIMARY FULL TEXT UNAVAILABLE IN THIS SESSION
+https://arxiv.org/abs/2610.10711
+
+OFFICIAL SOLVER DOCUMENTATION CONSULTED
+https://docs.gurobi.com/projects/optimizer/en/current/concepts/modeling/objectives.html
+https://www.ibm.com/docs/en/icos/22.1.2?topic=cplex-types-problems-solved
+https://guide.coap.online/copt/en-doc/modeling.html
+https://docs.mosek.com/latest/pythonapi/prob-def-conic.html

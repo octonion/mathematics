@@ -1,0 +1,4 @@
+[22:08:30] Loading model_m8_n108_r16_98.pkl
+[22:08:33] Exact PSD reconstruction and contraction complete; maximum diagonal shift 1.84213e-09
+[22:08:34] {"solution": "mosek_m8_n108_r16_98_gpu0_beta.pkl", "n": 108, "m": 8, "predecessor": 98, "bits": 42, "maximum_diagonal_shift": 1.8421330174233485e-09, "lp": {"status": "solsta.optimal", "objective": 1.0188818626212368, "witness_scale": 0.00390625}, "certified": true, "elapsed_seconds": 3.454917213999579, "certificate": "mosek_m8_n108_r16_98_gpu0_beta.dual", "checker": {"thm_id": "CERT_R317_le_108_m8", "file": "mosek_m8_n108_r16_98_gpu0_beta.dual", "n_vars": 902, "n_eq": 57, "n_le": 420, "n_blk": 117, "gap_num": 169290367028383288596775754303744076675334795021361, "gap_den": 166153090031747269055966431150080000000000000000000, "gap_float": 1.0188818456282491, "elapsed_s": 0.2775590419769287}}
+[22:08:34] Exact final gap: 1.01888184563; certified=True

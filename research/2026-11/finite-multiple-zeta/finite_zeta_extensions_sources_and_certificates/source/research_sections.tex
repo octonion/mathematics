@@ -1,0 +1,86 @@
+\section{Consequences for the broader research program}
+
+\subsection{A reusable analytic optimization}
+
+The asymmetric-radius improvement is not peculiar to finite zeta values.
+Suppose a two-variable coefficient determinant admits separate
+tangent-to-identity strip maps of radii \(R,S\), with constraint
+\(R+S=L\), and its leading row and column degree sums are
+\(\alpha m^2,\beta m^2\). Its leading decay term is
+\(-\alpha\log R-\beta\log S\). The best choice is
+\[
+ R=\frac{L\alpha}{\alpha+\beta},\qquad
+ S=\frac{L\beta}{\alpha+\beta}.
+\]
+This follows by differentiating the strictly concave function
+\(\alpha\log R+\beta\log(L-R)\). Relative to equal radii,
+the improvement is
+\[
+ \alpha\log\frac{2\alpha}{\alpha+\beta}
+ +\beta\log\frac{2\beta}{\alpha+\beta}\ge0.
+\]
+The finite-zeta instance has \((\alpha,\beta,L)=(16,8,8)\).
+Whenever our scalar period or holonomy determinants meet these precise
+analytic hypotheses, this optimization is available with no change of
+the arithmetic source.
+
+\subsection{What to transfer to the \(p\)-adic project}
+
+The useful transfer is a construction discipline with exact mathematical
+content:
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+\item Write the specialized scalar moments first. Encode their rational
+constant terms in the algebra, as the endpoint convolution does here.
+\item Derive prime-by-prime integrality and rank on those same matrices
+and the same source lattice. Use (G), (D), and (C), with all coordinate
+and degree costs retained.
+\item Seek a finite auxiliary-prime seed and a proved dilation or
+recursion that yields an unbounded family of nonzero determinants.
+Proper lower-weight corrections disappear in the present construction;
+an analogous fact must be proved rather than assumed for a new packet.
+\item Optimize analytic and arithmetic constants only after those
+identities are valid, and establish a contradiction using (PF), or sufficient subleading control in an equality case.
+\end{enumerate}
+This is substantive repair of the framework. It is not a proof of
+the old list of twenty-two individual values.
+The published scalar holonomy calculation for \(\zeta_2(5)\)
+in \cite[Section 5.2]{CDT} is a suitable control case for the rebuilt
+pipeline: it provides a valid scalar denominator budget and an actual
+positive contradiction margin. Agreement on that control is a
+calibration, not evidence for an unproved higher-weight extension.
+
+\subsection{Exponential periods and friend-tree exponents}
+
+The current exponential-integral project distinguishes functional
+comparison, numerical specialization, specified boundary fields, and
+actual-chain detection \cite{Exponential}. The lesson from the old
+\(p\)-adic gap applies precisely at these interfaces: a relation on an
+ambient tensor or torsor object does not automatically survive as a
+controlled relation on the chosen scalar source after specialization.
+The matrix and source-lattice lemmas above are useful audit tools.
+No new exponential-period independence theorem is asserted from the
+finite-zeta calculation alone.
+
+The current friend-tree repository reports positive finite certificates
+and convergence to the exponent, but also records that the primitive
+cleared polynomial values for one family satisfy
+\[
+ \min_{1\le m\le N}\log p_{m,N}(\mu)=N\log N+O(N),
+ \qquad p_{m,N}(\mu)>1
+\]
+\cite{FriendTree}. On that stated family, positivity and a nonzero
+finite seed do not give small arithmetic forms after denominator
+clearing. The finite-zeta method explains why the distinction matters:
+nonvanishing, analytic smallness, and denominator cost are separate
+requirements, and all three must concern the same determinant.
+The present work does not prove irrationality or transcendence of the
+original friend-tree exponent. A transfer would require a different
+family with a proved favorable height-versus-decay inequality.
+
+\paragraph{Concrete research outcome.}
+The finite-zeta side yields proved extensions with explicit constants.
+The fixed-prime side yields exact local replacement lemmas, an explicit
+counterexample to the discarded inference, and a clean global criterion
+that any repaired proof must satisfy. These should be retained together:
+the mathematical progress is real, and the distinction between that
+progress and the unresolved individual-value claims is equally real.

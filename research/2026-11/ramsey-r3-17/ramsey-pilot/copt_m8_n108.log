@@ -1,0 +1,98 @@
+[22:00:22] Loading model_m8_n108_r16_98.pkl
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Setting parameter 'Threads' to 8
+Setting parameter 'TimeLimit' to 180
+Setting parameter 'GPUMode' to 0
+Setting parameter 'BarPrimalTol' to 1e-09
+Setting parameter 'BarDualTol' to 1e-09
+Setting parameter 'BarGapTol' to 1e-09
+[22:00:23] COPT assembled in 1.0s; optimizing
+Model fingerprint: 67ec59c0
+
+Using Cardinal Optimizer v8.0.7 (e9a62f7d0e) on Linux (Ubuntu 26.04.1 LTS - x86_64)
+The CPU model is AMD Ryzen 9 5950X 16-Core Processor
+Hardware has 16 physical cores and 32 logical cores. Using instruction set X86_NATIVE (1)
+Maximizing an SDP problem
+
+The original problem has:
+    492 rows, 1554 columns and 4194 non-zero elements
+    117 PSD columns
+    411 PSD constraints
+
+Using Primal-Dual Method
+
+Starting barrier solver using 8 CPU threads
+
+Problem info:
+    Range of matrix coefficients:    [5e-23,9e+00]
+    Range of rhs coefficients:       [1e+00,1e+00]
+    Range of bound coefficients:     [0e+00,0e+00]
+    Range of cost coefficients:      [1e+00,2e+01]
+
+Factor info:
+    Number of dense columns:         1
+    Number of matrix entries:        2.738e+05
+    Number of factor entries:        3.595e+05
+    Number of factor flops:          1.946e+08
+
+Iter       Primal.Obj         Dual.Obj      Compl  Primal.Inf  Dual.Inf    Time
+   0  +0.00000000e+00  +0.00000000e+00   5.12e+03    2.72e+03  1.40e+01   0.48s
+   1  -1.09968617e+00  -6.38951452e-01   2.97e+03    2.44e+03  1.26e+01   0.73s
+   2  -3.21508527e+00  -2.21919657e+00   9.86e+02    1.44e+03  7.43e+00   0.96s
+   3  -3.18079905e+00  -2.99584564e+00   2.13e+02    3.54e+02  1.83e+00   1.17s
+   4  -3.02905056e+00  -2.99157822e+00   4.91e+01    7.95e+01  4.09e-01   1.39s
+   5  -2.59938805e+00  -2.58694397e+00   2.09e+01    2.97e+01  1.53e-01   1.62s
+   6  -2.03341114e+00  -2.02983142e+00   9.36e+00    1.09e+01  5.63e-02   1.87s
+   7  -1.53716150e+00  -1.53553271e+00   5.72e+00    5.57e+00  2.87e-02   2.09s
+   8  -1.13701422e+00  -1.13616034e+00   4.09e+00    3.38e+00  1.74e-02   2.30s
+   9  -6.02398895e-01  -6.02172497e-01   2.15e+00    1.35e+00  6.93e-03   2.53s
+  10  -3.35861222e-01  -3.35756613e-01   1.39e+00    7.28e-01  3.75e-03   2.73s
+  11  -1.81686829e-01  -1.81637202e-01   8.49e-01    3.90e-01  2.01e-03   2.95s
+  12  -1.70348876e-01  -1.70303665e-01   7.96e-01    3.61e-01  1.86e-03   3.17s
+  13  -1.04972720e-01  -1.04948965e-01   5.17e-01    2.18e-01  1.12e-03   3.40s
+  14  -7.42355685e-02  -7.42210114e-02   3.71e-01    1.50e-01  7.73e-04   3.62s
+  15  -4.52311310e-02  -4.52247336e-02   2.26e-01    8.74e-02  4.50e-04   3.85s
+  16  -3.10034998e-02  -3.10002885e-02   1.55e-01    5.87e-02  3.02e-04   4.06s
+  17  -2.34095989e-02  -2.34079207e-02   1.14e-01    4.24e-02  2.19e-04   4.25s
+  18  -1.68019491e-02  -1.68012456e-02   8.13e-02    2.97e-02  1.53e-04   4.48s
+  19  -1.37111790e-02  -1.37108066e-02   6.67e-02    2.42e-02  1.25e-04   4.68s
+  20  -8.28558596e-03  -8.28560931e-03   3.98e-02    1.42e-02  7.31e-05   4.89s
+  21  -6.74814296e-03  -6.74823526e-03   3.23e-02    1.14e-02  5.90e-05   5.09s
+  22  -5.23847056e-03  -5.23862080e-03   2.54e-02    8.96e-03  4.62e-05   5.29s
+  23  -2.28957788e-03  -2.28973173e-03   1.12e-02    3.90e-03  2.01e-05   5.52s
+  24  -1.78794714e-03  -1.78808870e-03   8.87e-03    3.08e-03  1.59e-05   5.72s
+  25  -1.05764519e-03  -1.05775317e-03   5.24e-03    1.81e-03  9.34e-06   5.94s
+  26  -5.27531365e-04  -5.27600266e-04   2.65e-03    9.11e-04  4.70e-06   6.15s
+  27  -2.94473674e-04  -2.94517398e-04   1.51e-03    5.16e-04  2.66e-06   6.35s
+  28  -1.03579555e-04  -1.03598751e-04   5.67e-04    1.93e-04  9.92e-07   6.57s
+  29  -5.13557849e-05  -5.13662007e-05   2.90e-04    9.80e-05  5.05e-07   6.79s
+  30  -2.45153520e-05  -2.45208062e-05   1.45e-04    4.87e-05  2.51e-07   7.00s
+  31  -1.11410176e-05  -1.11436822e-05   6.81e-05    2.29e-05  1.18e-07   7.21s
+  32  -6.45711961e-06  -6.45872353e-06   4.00e-05    1.35e-05  6.93e-08   7.42s
+  33  -5.34845817e-06  -5.34978984e-06   3.30e-05    1.11e-05  5.71e-08   7.62s
+  34  -3.09745793e-06  -3.09826521e-06   1.97e-05    6.62e-06  3.41e-08   7.93s
+  35  -2.46836035e-06  -2.46900510e-06   1.56e-05    5.24e-06  2.70e-08   8.13s
+  36  -1.25127540e-06  -1.25163552e-06   8.58e-06    2.87e-06  1.48e-08   8.41s
+  37  -7.29157184e-07  -7.29372409e-07   5.07e-06    1.68e-06  8.67e-09   8.62s
+  38  -4.22505700e-07  -4.22635226e-07   3.03e-06    1.00e-06  5.16e-09   8.86s
+  39  -1.97426682e-07  -1.97490037e-07   1.47e-06    4.80e-07  2.88e-09   9.23s
+
+Barrier status:                  OPTIMAL
+Primal objective:                -1.97426682e-07
+Dual objective:                  -1.97490037e-07
+Duality gap (abs/rel):           6.34e-11 / 6.34e-11
+Primal infeasibility (abs/rel):  4.80e-07 / 4.80e-07
+Dual infeasibility (abs/rel):    2.88e-09 / 1.92e-10
+
+Solving finished
+DIMACS errors: 2.449e-07 0.000e+00 1.312e-08 0.000e+00 2.399e-10 5.639e-07
+Status: Optimal  Objective: 1.9742668175e-07  Iterations: 39  Time: 9.26s
+Traceback (most recent call last):
+  File "/home/clong/Documents/Codex/2026-11-30/i-m-curious-is-this-something/work/ramsey-pilot/full_sdp.py", line 234, in <module>
+    result=solve(model,args.solver,args.seconds,args.threads,args.gpu)
+  File "/home/clong/Documents/Codex/2026-11-30/i-m-curious-is-this-something/work/ramsey-pilot/full_sdp.py", line 211, in solve
+    matrices=[np.asarray(Z.x).reshape((b['dimension'],b['dimension']),order='F') for Z,b in zip(psds,blocks)]
+              ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: cannot reshape array of size 1 into shape (7,7)

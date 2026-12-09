@@ -1,0 +1,15 @@
+{
+  "prime_rows": 70208,
+  "prime_census": 41536,
+  "prime_holdouts": 28672,
+  "highest_windows_rows": 12288,
+  "highest_index2": 3471,
+  "known_scalar_atom_fraction": 0.4737141927083333,
+  "predicted_scalar_atom": 0.47236523825583443,
+  "integer_rows": 134928,
+  "integer_checks": 1016,
+  "euler_samples_per_class": 50000,
+  "euler_prime_cutoff": 10000,
+  "analytic_prime_cutoff": 1000000,
+  "model_parameters_fitted": 0
+}

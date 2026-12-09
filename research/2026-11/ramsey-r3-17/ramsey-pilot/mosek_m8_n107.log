@@ -1,0 +1,81 @@
+[21:59:44] Loading order-8 exact flag tables
+[21:59:44] Building exact counting rows
+[21:59:46] Built 902 variables, 62 equalities, 590 inequalities, 117 PSD blocks; assembly error 2.63e-15
+[21:59:47] MOSEK assembled in 0.5s; optimizing
+Problem
+  Name                   :                 
+  Objective sense        : maximize        
+  Type                   : CONIC (conic optimization problem)
+  Constraints            : 903             
+  Affine conic cons.     : 0               
+  Disjunctive cons.      : 0               
+  Cones                  : 0               
+  Scalar variables       : 1554            
+  Matrix variables       : 117 (scalarized: 60479)
+  Integer variables      : 0               
+
+Optimizer started.
+Presolve started.
+Linear dependency checker started.
+Linear dependency checker terminated.
+Eliminator started.
+Freed constraints in eliminator : 7
+Eliminator terminated.
+Eliminator - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - tries                  : 1                 time                   : 0.00            
+Lin. dep.  - primal attempts        : 1                 successes              : 1               
+Lin. dep.  - dual attempts          : 0                 successes              : 0               
+Lin. dep.  - primal deps.           : 0                 dual deps.             : 0               
+Presolve terminated. Time: 0.00    
+Optimizer  - threads                : 8               
+Optimizer  - solved problem         : the primal      
+Optimizer  - Constraints            : 890             
+Optimizer  - Cones                  : 1               
+Optimizer  - Scalar variables       : 1691              conic                  : 56              
+Optimizer  - Semi-definite variables: 117               scalarized             : 60479           
+Factor     - setup time             : 0.10            
+Factor     - dense det. time        : 0.00              GP order time          : 0.01            
+Factor     - nonzeros before factor : 1.80e+05          after factor           : 1.92e+05        
+Factor     - dense dim.             : 35                flops                  : 3.07e+09        
+Factor     - GP saved nzs           : 392               GP saved flops         : 2.71e+05        
+ITE PFEAS    DFEAS    GFEAS    PRSTATUS   POBJ              DOBJ              MU       TIME  
+0   2.7e+03  1.5e+01  1.0e+00  0.00e+00   -0.000000000e+00  -0.000000000e+00  1.0e+00  0.22  
+1   1.7e+03  9.6e+00  7.4e-01  -7.99e-01  9.263514852e-01   5.254988614e-01   6.4e-01  0.38  
+2   4.2e+02  2.3e+00  2.4e-01  -6.40e-01  4.827828380e+00   3.050914999e+00   1.5e-01  0.56  
+3   1.0e+02  5.8e-01  2.9e-02  3.67e-01   4.390456444e+00   3.995819510e+00   3.8e-02  0.75  
+4   3.7e+01  2.1e-01  5.7e-03  1.03e+00   3.971741227e+00   3.854132531e+00   1.4e-02  0.96  
+5   1.6e+01  8.7e-02  1.4e-03  1.19e+00   3.386605980e+00   3.351598628e+00   5.8e-03  1.17  
+6   8.1e+00  4.5e-02  4.2e-04  1.48e+00   2.577514964e+00   2.566367842e+00   3.0e-03  1.37  
+7   6.4e+00  3.5e-02  2.7e-04  1.69e+00   2.175227330e+00   2.167901633e+00   2.4e-03  1.54  
+8   2.9e+00  1.6e-02  6.2e-05  1.74e+00   1.337995720e+00   1.336572345e+00   1.1e-03  1.75  
+9   2.0e+00  1.1e-02  2.8e-05  1.89e+00   8.343799451e-01   8.337885671e-01   7.3e-04  1.90  
+10  1.2e+00  6.8e-03  1.1e-05  1.91e+00   4.215131370e-01   4.213060591e-01   4.5e-04  2.06  
+11  8.0e-01  4.4e-03  5.3e-06  1.72e+00   2.324840523e-01   2.323812730e-01   2.9e-04  2.21  
+12  7.0e-01  3.9e-03  4.3e-06  1.48e+00   1.980757727e-01   1.979912161e-01   2.6e-04  2.39  
+13  3.3e-01  1.8e-03  1.3e-06  1.43e+00   8.648625593e-02   8.646005214e-02   1.2e-04  2.59  
+14  1.5e-01  8.1e-04  3.3e-07  1.25e+00   3.704117927e-02   3.703586437e-02   5.4e-05  2.79  
+15  7.4e-02  4.1e-04  1.1e-07  1.14e+00   1.916003065e-02   1.915925390e-02   2.7e-05  2.99  
+16  4.2e-02  2.3e-04  4.5e-08  1.09e+00   1.108843921e-02   1.108872535e-02   1.5e-05  3.17  
+17  3.3e-02  1.8e-04  3.1e-08  1.06e+00   8.482321914e-03   8.482769872e-03   1.2e-05  3.34  
+18  1.5e-02  8.2e-05  8.8e-09  1.05e+00   3.823822426e-03   3.824296617e-03   5.5e-06  3.54  
+19  9.3e-03  5.1e-05  4.2e-09  1.04e+00   2.364214097e-03   2.364587469e-03   3.4e-06  3.70  
+20  3.6e-03  2.0e-05  9.7e-10  1.03e+00   9.058369803e-04   9.060429973e-04   1.3e-06  3.89  
+21  1.2e-03  6.4e-06  1.6e-10  1.01e+00   2.795110388e-04   2.795964155e-04   4.3e-07  4.09  
+22  4.1e-04  2.3e-06  3.3e-11  1.01e+00   8.836452206e-05   8.839808676e-05   1.5e-07  4.29  
+23  1.3e-04  7.3e-07  5.8e-12  1.01e+00   2.596175573e-05   2.597322134e-05   4.8e-08  4.49  
+24  8.6e-05  4.8e-07  3.1e-12  1.00e+00   1.668921932e-05   1.669676843e-05   3.2e-08  4.64  
+25  2.2e-05  1.2e-07  4.0e-13  1.00e+00   3.443906884e-06   3.445949651e-06   8.2e-09  4.84  
+26  6.3e-06  3.5e-08  5.9e-14  1.01e+00   7.767756410e-07   7.773657351e-07   2.3e-09  5.03  
+27  2.1e-06  1.2e-08  1.2e-14  9.94e-01   2.195575920e-07   2.197552120e-07   7.8e-10  5.21  
+28  9.3e-07  5.1e-09  3.4e-15  1.00e+00   8.032625324e-08   8.041256566e-08   3.5e-10  5.49  
+29  2.5e-07  1.4e-09  4.6e-16  1.00e+00   1.361377532e-08   1.363683736e-08   9.2e-11  6.08  
+30  1.3e-07  7.0e-10  1.7e-16  1.00e+00   6.261332989e-09   6.273173976e-09   4.7e-11  6.26  
+31  4.6e-08  2.5e-10  3.7e-17  1.00e+00   1.707317526e-09   1.711681766e-09   1.7e-11  6.46  
+32  4.1e-08  2.2e-10  3.1e-17  1.00e+00   1.464049081e-09   1.467893207e-09   1.5e-11  6.81  
+33  3.8e-08  2.1e-10  2.7e-17  1.00e+00   1.322740161e-09   1.326272670e-09   1.4e-11  7.17  
+34  3.7e-08  2.0e-10  2.6e-17  1.00e+00   1.260676993e-09   1.264069963e-09   1.3e-11  7.68  
+35  3.7e-08  2.0e-10  2.6e-17  1.00e+00   1.260676993e-09   1.264069963e-09   1.3e-11  8.35  
+36  3.7e-08  2.0e-10  2.5e-17  1.00e+00   1.254154060e-09   1.257532019e-09   1.3e-11  8.85  
+Optimizer terminated. Time: 9.52    
+
+[21:59:57] {"solver": "mosek", "m": 8, "n": 107, "predecessor": 97, "status": "solsta.optimal", "objective": 1.2541540597850126e-09, "elapsed_seconds": 10.02103873300075, "gpu": 0, "recomputed_float_gap": -7.910058370022705e-06, "min_psd_eigenvalue": 4.273823750977154e-12}

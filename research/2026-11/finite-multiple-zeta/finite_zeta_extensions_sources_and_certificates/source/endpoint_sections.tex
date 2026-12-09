@@ -1,0 +1,766 @@
+\section{Rational endpoint values and scalar determinant matrices}
+\label{sec:endpoints}
+
+We use the increasing-index convention
+\[
+ \zeta_N(k_1,\ldots,k_r)=
+ \sum_{0<n_1<\cdots<n_r<N}\frac1{n_1^{k_1}\cdots n_r^{k_r}},
+ \qquad \zeta_N(\varnothing)=1.
+\]
+Set
+\[
+ x=\zeta_{\A}(1,2)=3Z_{\A}(3),\qquad
+ y=\zeta_{\A}(1,4)=5Z_{\A}(5).
+\]
+Thus $x,y$ are denoted by $\zeta_{\A}(2,1),\zeta_{\A}(4,1)$ in the
+opposite summation convention. All rational numbers below enter $\A$ through
+its canonical diagonal embedding.
+
+The purpose of this section is to retain the nonzero endpoint terms in the
+finite-polylogarithm identities used in \cite{Matsusaka}. The resulting
+objects are rational scalar matrices. No specialization of a period torsor,
+and no identification of a mixed-weight quotient with a field, is used.
+
+\subsection{The truncated endpoint character}
+
+Write $\mathcal I_d$ for the indices of weight at most $d$, including the
+empty index, and write $*$ for the stuffle product. The established
+low-weight identities give
+\begin{equation}\label{eq:low-weight-spans}
+ \zeta_{\A}(\boldsymbol k)=
+ \begin{cases}
+ 0,&\wt(\boldsymbol k)=1,2,4,\\
+ \alpha_{\boldsymbol k}x,&\wt(\boldsymbol k)=3,\\
+ \beta_{\boldsymbol k}y,&\wt(\boldsymbol k)=5,\\
+ \gamma_{\boldsymbol k}x^2,&\wt(\boldsymbol k)=6,
+ \end{cases}
+ \qquad \alpha_{\boldsymbol k},\beta_{\boldsymbol k},
+ \gamma_{\boldsymbol k}\in\Q.
+\end{equation}
+These are the weight-by-weight assertions in \cite[Section~1, Example~7]{KanekoZagier};
+in particular $\alpha_{(1,2)}=1$, $\alpha_{(2,1)}=-1$, and
+$\beta_{(1,4)}=1$.
+
+Fix $a,b\in\Q$. Substitute $x=a,y=b$ on the right of
+\eqref{eq:low-weight-spans}, and denote the resulting rational value by
+$c(\boldsymbol k)$; put $c(\varnothing)=1$. If the congruences
+$x_p=a,y_p=b$ hold at infinitely many primes, then
+\begin{equation}\label{eq:truncated-character}
+ c(\boldsymbol u*\boldsymbol v)=c(\boldsymbol u)c(\boldsymbol v)
+ \quad\text{if }\wt(\boldsymbol u)+\wt(\boldsymbol v)\le6.
+\end{equation}
+Indeed, each rational discrepancy reduces to zero at infinitely many
+primes, by the stuffle identity and \eqref{eq:low-weight-spans}, so it is
+zero. This argument suffices in every application below. Alternatively,
+the explicit low-weight coefficient certificate described at the end of
+this section verifies \eqref{eq:truncated-character} formally for arbitrary
+$a,b$.
+
+Convolution refers to deconcatenation:
+\[
+ (f*g)(\boldsymbol k)=
+ \sum_{\boldsymbol k=\boldsymbol u\boldsymbol v}
+ f(\boldsymbol u)g(\boldsymbol v).
+\]
+The convolution inverse $c^{-1}$ is defined through weight six. The
+quasi-shuffle antipode gives
+\begin{equation}\label{eq:character-inverse}
+ c^{-1}(\boldsymbol k)=(-1)^{\dep(\boldsymbol k)}
+ c^\star(\operatorname{rev}\boldsymbol k),
+\end{equation}
+where the star denotes the sum over all coarsenings. In particular,
+$c^{-1}*c$ is zero on every nonempty index of weight at most six.
+
+For a nonempty index $\boldsymbol k$ of weight $w\le7$, define
+$\widetilde\Lambda_{\boldsymbol k}:\Q[X]\longrightarrow\Q$ on
+$b_l(X)=\binom Xl$ by
+\begin{equation}\label{eq:regularized-functional}
+ \widetilde\Lambda_{\boldsymbol k}(b_l)
+ =(-1)^{l+w-1}
+ \sum_{\boldsymbol k^\vee=\boldsymbol\alpha\boldsymbol\beta,
+                         \ \boldsymbol\beta\ne\varnothing}
+ c^{-1}(\boldsymbol\alpha)
+ \bigl(\zeta_{l+2}(\boldsymbol\beta)
+                  -\zeta_{l+1}(\boldsymbol\beta)\bigr).
+\end{equation}
+Set $\widetilde\Lambda_\varnothing=0$ and extend linearly in the index.
+Only values of $c^{-1}$ of weight at most six occur. Also put
+\begin{equation}\label{eq:raw-functional}
+ \Lambda^c_{\boldsymbol k}
+ =\sum_{\boldsymbol k=\boldsymbol\alpha\boldsymbol\beta,
+                         \ \boldsymbol\beta\ne\varnothing}
+ c(\boldsymbol\alpha)\widetilde\Lambda_{\boldsymbol\beta},
+ \qquad \Lambda^c_\varnothing=0.
+\end{equation}
+
+\begin{lemma}[Moment identity with endpoint terms]\label{lem:shifted-moment}
+Suppose that $p$ is sufficiently large and
+$c(\boldsymbol s)\equiv\zeta_p(\boldsymbol s)\pmod p$ for all indices
+of weight at most six. If $\wt(\boldsymbol k)\le7$ and
+$P\in\Z_{(p)}[X]$ has degree at most $p-2$, then
+\[
+ \sum_{n=1}^p P(n-1)\zeta_n(\boldsymbol k)
+   \equiv\Lambda^c_{\boldsymbol k}(P)\pmod p.
+\]
+All terms are $p$-integral.
+\end{lemma}
+
+\begin{proof}
+It is enough to take $P=b_l$, $0\le l\le p-2$. Define
+\[
+ L_{\boldsymbol k}(t)=
+ \sum_{0<n_1<\cdots<n_r<p}
+ \frac{t^{n_r}}{n_1^{k_1}\cdots n_r^{k_r}},\qquad
+ T_{\boldsymbol k}(t)=
+ \sum_{0<n_1\le\cdots\le n_r<p}
+ \frac{t^{n_1}}{n_1^{k_1}\cdots n_r^{k_r}}.
+\]
+The strict/star relation and finite star duality of
+\cite{SakugawaSeki}, in these conventions, read
+\begin{align*}
+ T_{(k_1,\ldots,k_r)}(t)
+ &=\sum_{j=1}^r(-1)^{j-1}
+ L_{(k_j,\ldots,k_1)}(t)
+ \zeta_p^\star(k_{j+1},\ldots,k_r),\\
+ T_{\boldsymbol k}(1-t)
+ &=T_{\boldsymbol k^\vee}(t)-\zeta_p^\star(\boldsymbol k^\vee).
+\end{align*}
+Substitute the second identity in the first and use
+\eqref{eq:character-inverse}. Convolution inversion gives, modulo a
+constant polynomial in $t$,
+\begin{equation}\label{eq:reflected-polylog}
+ L_{\boldsymbol k}(1-t)=
+ \sum_{\boldsymbol k=\boldsymbol\alpha\boldsymbol\beta,
+                         \ \boldsymbol\beta\ne\varnothing}
+ c(\boldsymbol\alpha)(-1)^{\wt(\boldsymbol\beta)-1}
+ \sum_{\boldsymbol\beta^\vee=\boldsymbol u\boldsymbol v,
+                         \ \boldsymbol v\ne\varnothing}
+ c^{-1}(\boldsymbol u)L_{\boldsymbol v}(t).
+\end{equation}
+For completeness, the direct term in the reflected strict/star relation
+is $(-1)^{\wt(\boldsymbol k)-1}$ times the prefix-regularized sum for
+$\boldsymbol k^\vee$. The remaining terms are
+$-\sum_{\boldsymbol k=\boldsymbol\alpha\boldsymbol\beta,
+\boldsymbol\alpha,\boldsymbol\beta\ne\varnothing}
+c^{-1}(\boldsymbol\alpha)L_{\boldsymbol\beta}(1-t)$.
+Moving them to the left and convolving with $c$ yields
+\eqref{eq:reflected-polylog}. Every omitted endpoint has weight at most
+six; possible weight-seven endpoint terms are constant in $t$.
+
+Summation by parts and Pascal's identity give
+\[
+ \sum_{n=1}^p b_l(n-1)\zeta_n(\boldsymbol k)
+   =(-1)^l[t^{l+1}]L_{\boldsymbol k}(1-t)
+       \quad\text{in }\F_p.
+\]
+Taking the indicated coefficient in \eqref{eq:reflected-polylog} proves
+the assertion. For the empty index the sum is $\binom p{l+1}=0$ in
+$\F_p$. All denominators on the right are products of integers at most
+$l+1<p$, together with fixed rational coefficients whose denominators
+are excluded by taking $p$ sufficiently large.
+\end{proof}
+
+\subsection{The matrices and their nonvanishing}
+
+Use the row and column sets
+\[
+ (i,\boldsymbol u)\in\{0,\ldots,2m-1\}\times\mathcal I_3,
+ \qquad
+ (j,\boldsymbol v)\in\{0,\ldots,m-1\}\times\mathcal I_4.
+\]
+Both have cardinality $16m$. Define
+\[
+ \widetilde K_m[(i,\boldsymbol u),(j,\boldsymbol v)]
+ =\widetilde\Lambda_{\boldsymbol u*\boldsymbol v}(b_i b_j),
+\]
+and define $K_m^c$ with $\Lambda^c$ in place of
+$\widetilde\Lambda$.
+
+The translation
+\[
+ \mathcal T_c(\boldsymbol u)=
+ \sum_{\boldsymbol u=\boldsymbol\alpha\boldsymbol\beta}
+ c(\boldsymbol\alpha)\boldsymbol\beta
+\]
+is triangular by weight with diagonal one on each $\mathcal I_d$.
+Compatibility of deconcatenation and stuffle gives
+\begin{equation}\label{eq:triangular-matrix-identity}
+ \Lambda^c_{\boldsymbol u*\boldsymbol v}(P)
+ =\widetilde\Lambda_{\mathcal T_c(\boldsymbol u)*
+                              \mathcal T_c(\boldsymbol v)}(P).
+\end{equation}
+No character relation of weight seven is required: whenever the remaining
+index is nonempty, the consumed endpoint factors have total weight at
+most six; the empty remaining index is annihilated by
+$\widetilde\Lambda_\varnothing=0$. Consequently $K_m^c$ and
+$\widetilde K_m$ differ by determinant-one row and column transformations
+within fixed $i$ and fixed $j$ blocks.
+
+Let $G_{p,m}$ be the Gram matrix in \cite{Matsusaka}; its entries are
+\[
+ \sum_{n=1}^p b_i(n-1)b_j(n-1)
+                  \zeta_n(\boldsymbol u)\zeta_n(\boldsymbol v),
+ \qquad \operatorname{rank}_{\F_p}G_{p,m}\le p.
+\]
+At a prime satisfying the endpoint congruences,
+Lemma~\ref{lem:shifted-moment} identifies the corresponding entries of
+$K_m^c$ with $G_{p,m}$ whenever $i+j\le p-2$. In particular, if $p>m$,
+the submatrix of $\widetilde K_m$ with $i<p-m$ has rank at most $p$.
+These rows form complete $i$ blocks, so the triangular row changes
+preserve their selection. Multiplying columns afterward by arbitrary
+integral powers of $p$ cannot increase rank.
+
+\begin{lemma}[Propagation of the same finite seed]\label{lem:shifted-seed}
+For all sufficiently large $r$, with $q=17^r$ and $m=4q$, one has
+$\det\widetilde K_m\ne0$.
+\end{lemma}
+
+\begin{proof}
+In \eqref{eq:regularized-functional}, the term with empty prefix is the
+original $\Lambda_{\boldsymbol k}$ of \cite{Matsusaka}. Every other term
+has the form
+\[
+ (-1)^{\wt(\boldsymbol\alpha)}c^{-1}(\boldsymbol\alpha)
+            \Lambda_{\boldsymbol\beta^\vee},
+ \qquad \wt(\boldsymbol\beta)<\wt(\boldsymbol k).
+\]
+Multiply row $(i,\boldsymbol u)$ by $q^{\wt(\boldsymbol u)}$ and
+column $(j,\boldsymbol v)$ by $q^{\wt(\boldsymbol v)}$. In the binomial
+product expansion all summation variables satisfy $n<12q<17q$.
+Therefore $q/n$ is 17-integral. A proper-prefix correction has the extra
+factor $q^{\wt(\boldsymbol\alpha)}$, which absorbs its fixed rational
+coefficient and makes it vanish modulo 17 for large $r$.
+
+The reduction of the scaled matrix is therefore the same as in
+\cite[Lemma~3.1]{Matsusaka}: after reordering, it is
+$K_4\otimes B_q$, where $\det K_4\equiv6\pmod {17}$ and
+$\det B_q\equiv1\pmod {17}$. Hence it is nonsingular. Notice that the
+prime 17 is used solely for this unconditional seed; it is not assumed
+to satisfy the hypothetical endpoint congruences.
+\end{proof}
+
+\begin{lemma}\label{lem:dense-prime-seed}
+For every sufficiently large prime $\ell$, one has
+$\det\widetilde K_{4\ell}\ne0$.
+\end{lemma}
+
+\begin{proof}
+The original $K_4$ is a fixed rational matrix with nonzero determinant,
+as certified modulo 17. Thus it is integral and nonsingular modulo all
+but finitely many primes $\ell$. All endpoint coefficients are also
+$\ell$-integral for sufficiently large $\ell$.
+
+Repeat the seed propagation with $q=\ell$ in characteristic $\ell$.
+All summation variables satisfy $n<12\ell<\ell^2$ for $\ell>12$.
+After the row and column weight scaling, only terms in which every
+variable is divisible by $\ell$ survive. The Frobenius identity gives
+$K_4\otimes B_\ell$, with $\det B_\ell=1$ in $\F_\ell$.
+Proper-prefix endpoint corrections have an additional positive power of
+$\ell$, so vanish. This proves the assertion. This use of a varying seed
+prime certifies nonvanishing of rational determinants; it does not assume
+that any particular seed prime satisfies the endpoint congruences.
+\end{proof}
+
+\subsection{A sharper analytic bound}
+
+\begin{proposition}\label{prop:asymmetric-analytic}
+Let
+\begin{equation}\label{eq:analytic-A}
+ A=16\log(16/3)+8\log(8/3)=34.63025696124055\ldots.
+\end{equation}
+For every unbounded sequence of $m$ for which the determinant is nonzero,
+\[
+ \limsup_{m\to\infty}\frac{\log|\det\widetilde K_m|}{m^2}\le-A.
+\]
+\end{proposition}
+
+\begin{proof}
+The exponential generating function of
+$\widetilde\Lambda_{\boldsymbol k}$ is
+\[
+ \frac{(-1)^{\wt(\boldsymbol k)-1}}{1-e^t}
+ \sum_{\boldsymbol k^\vee=\boldsymbol\alpha\boldsymbol\beta,
+                         \ \boldsymbol\beta\ne\varnothing}
+ c^{-1}(\boldsymbol\alpha)\operatorname{Li}_{\boldsymbol\beta}(1-e^t).
+\]
+The differential recurrences used in \cite{Matsusaka} extend each term
+holomorphically to $|\operatorname{Im}t|<2\pi$. The apparent singularity
+at zero is removable. Thus fixed rational endpoint coefficients do not
+change the domain needed for the determinant estimate.
+
+For $R>0$ put
+\[
+ g_R(z)=\frac R2\log\frac{1+z/R}{1-z/R}.
+\]
+Then $g_R'(0)=1$, and $g_R$ maps $|z|<R$ into
+$|\operatorname{Im}g_R(z)|<\pi R/4$. Use separate maps with
+$R_1+R_2=8$ for the rows and columns. The polynomials
+$[z^i]e^{Xg_{R_1}(z)}$ and $[z^j]e^{Xg_{R_2}(z)}$ have the same leading
+coefficients as $b_i,b_j$, so these changes preserve the determinant.
+Cauchy's estimate at radii $\rho_1<R_1,\rho_2<R_2$ bounds the transformed
+entries by a constant times $\rho_1^{-i}\rho_2^{-j}$. The row and column
+exponents are respectively
+\[
+ 8\sum_{i=0}^{2m-1}i=16m^2-8m,
+ \qquad
+ 16\sum_{j=0}^{m-1}j=8m^2-8m.
+\]
+Hadamard's inequality, followed by $m\to\infty$ and
+$\rho_i\uparrow R_i$, gives the upper exponent
+$-16\log R_1-8\log R_2$. Its minimum under $R_1+R_2=8$ occurs at
+$R_1=16/3,R_2=8/3$, proving the result.
+\end{proof}
+
+\section{Arithmetic estimates with rational endpoints}
+\label{sec:endpoint-denominators}
+
+For an index $\boldsymbol u$, let $\nu(\boldsymbol u)$ be its number of
+entries equal to one. Write $z_+=\max(z,0)$.
+
+\begin{lemma}[Good and unrestricted prime bounds]\label{lem:endpoint-denominator}
+Suppose $p^2>3m$, and take $p$ sufficiently large relative to the fixed
+rational coefficients. Put
+\begin{align*}
+ r_{i,\boldsymbol u}
+ &=\nu(\boldsymbol u)\mathbf1_{i+m\ge p}
+      +\lfloor i/p\rfloor+
+                  (\lfloor(i+m)/p\rfloor-1)_+,\\
+ t_{j,\boldsymbol v}
+ &=\nu(\boldsymbol v)\mathbf1_{j+2m\ge p}+\lfloor j/p\rfloor.
+\end{align*}
+At a prime satisfying the endpoint congruences, the corresponding entry
+of $\widetilde K_m$ has valuation at least
+$-r_{i,\boldsymbol u}-t_{j,\boldsymbol v}$. At an arbitrary such prime,
+the valuation is at least
+$-r_{i,\boldsymbol u}-t_{j,\boldsymbol v}-\mathbf1_{i+m\ge p}$.
+\end{lemma}
+
+\begin{proof}
+Use
+\[
+ b_i b_j=\sum_{l=\max(i,j)}^{i+j}C^l_{ij}b_l,
+ \qquad C^l_{ij}=\binom li\binom i{i+j-l}.
+\]
+Fix a stuffle summand $\boldsymbol k$, put
+$\boldsymbol\gamma=\boldsymbol k^\vee=(\gamma_1,\ldots,\gamma_d)$,
+and fix $l$. In a term of \eqref{eq:regularized-functional} a prefix of
+$\boldsymbol\gamma$ is removed and the retained summation variables end
+at $n_d=l+1$. Group the terms by the nonempty set $J$ of original
+positions whose retained variables are divisible by $p$. Put $h=|J|$
+and $b=\min J$. Terms with $J=\varnothing$ are integral.
+
+Fix $n_b,\ldots,n_d$, and write $n_b=Cp$. Summation over all possible
+prefix cuts gives the factor
+\begin{equation}\label{eq:prefix-convolution-cancellation}
+ \sum_{a=0}^{b-1}c^{-1}(\gamma_1,\ldots,\gamma_a)
+ \sum_{\substack{0<n_{a+1}<\cdots<n_{b-1}<Cp\\
+                    p\nmid n_{a+1}\cdots n_{b-1}}}
+ \frac1{n_{a+1}^{\gamma_{a+1}}\cdots n_{b-1}^{\gamma_{b-1}}}.
+\end{equation}
+If $C=1$ and $b>1$, its reduction at a good prime is
+$(c^{-1}*c)(\gamma_1,\ldots,\gamma_{b-1})=0$. It therefore supplies an
+extra factor of $p$. If $C\ge2$, no cancellation is needed: the selected
+multiples omit $p$, so
+\[
+ h-\mathbf1_{d\in J}\le\lfloor l/p\rfloor-1.
+\]
+If $b=1$, the endpoint term $\mathbf1_{1\in J}$ supplies the same unit
+of slack below.
+
+The elementary Hoffman-dual counting inequality, applied to the original
+$\boldsymbol\gamma$ rather than to a shortened suffix, is
+\[
+ \sum_{a\in J}\gamma_a
+ \le\nu(\boldsymbol k)+2h-mathbf1_{1\in J}-\mathbf1_{d\in J}.
+\]
+All variables are less than $p^2$, so their individual $p$-valuations are
+zero or one. Also
+\[
+ v_p(C^l_{ij})\ge
+ \lfloor l/p\rfloor-\lfloor i/p\rfloor-\lfloor j/p\rfloor.
+\]
+The three cases above consequently give, at a good prime, the lower bound
+\[
+ 1-\nu(\boldsymbol k)-h-\lfloor i/p\rfloor-\lfloor j/p\rfloor
+\]
+for every grouped contribution. Since
+$\nu(\boldsymbol k)\le\nu(\boldsymbol u)+\nu(\boldsymbol v)$,
+$h\le\lfloor(i+m)/p\rfloor$, and a nonempty $J$ forces both
+$i+m\ge p$ and $j+2m\ge p$, this is at least the claimed good bound.
+Without the cancellation, the same argument loses at most one unit;
+that unit is supplied by the added row indicator in the unrestricted
+bound.
+\end{proof}
+
+For small primes use the original naive scaling: multiply the rows and
+columns by $p^{h\wt(\boldsymbol u)}$ and $p^{h\wt(\boldsymbol v)}$,
+where $h=\lfloor\log_p(3m)\rfloor$. Proper-prefix corrections have
+smaller summation weight, so their spare factor
+$p^{h\wt(\boldsymbol\alpha)}$ eventually absorbs any fixed denominator
+of $c^{-1}(\boldsymbol\alpha)$. Only finitely many primes divide such
+coefficient denominators. Thus this scaling is valid for every
+sufficiently large $m$, with no additional term of order $m^2$.
+
+\subsection{Exact exponent sums}
+
+The naive scaling has total exponent $83mh$, because
+\[
+ \sum_{\boldsymbol u\in\mathcal I_3}\wt(\boldsymbol u)=17,
+ \qquad
+ \sum_{\boldsymbol v\in\mathcal I_4}\wt(\boldsymbol v)=49.
+\]
+For $z=p/m$, summing the refined good exponents gives exactly $mE(z)$,
+where
+\begin{equation}\label{eq:good-cost-function}
+ E(z)=20\bigl((3-z)_+-(2-z)_+\bigr)
+ +8\sum_{k\ge1}\bigl((3-kz)_++(2-kz)_++(1-kz)_+\bigr).
+\end{equation}
+This follows by expanding the floor functions and using
+$\sum_{\mathcal I_3}\nu=8$, $\sum_{\mathcal I_4}\nu=20$.
+The unrestricted exponent sum is $m(E(z)+q(z))$, with
+\begin{equation}\label{eq:extra-bad-cost}
+ q(z)=8\bigl((3-z)_+-(1-z)_+\bigr).
+\end{equation}
+
+Use naive scaling below $\alpha m$ at good primes and below $\beta m$
+at the remaining primes. The corresponding denominator constants are
+\begin{align}
+ D_g(\alpha)&=83\alpha+\int_\alpha^3 E(z)\,dz,
+   \label{eq:good-D}\\
+ D_b(\beta)&=83\beta+\int_\beta^3(E(z)+q(z))\,dz.
+   \label{eq:bad-D}
+\end{align}
+The higher powers of primes below $\sqrt{3m}$ contribute $o(m^2)$, by the
+same elementary estimate as in \cite{Matsusaka}. Integrating the positive
+parts gives
+\begin{equation}\label{eq:denominator-constants}
+ D_g(2/3)=\frac{1163}{9},\qquad
+ D_g(89/136)=\frac{105437}{816},\qquad
+ D_b(13/16)=\frac{4787}{32}.
+\end{equation}
+The latter two cutoffs minimize their respective functions. These
+calculations can be checked directly from
+$\int_\alpha^\infty(c-kz)_+\,dz=(c-k\alpha)_+^2/(2k)$.
+
+At a good prime $p>m$, the rank discussion after
+\eqref{eq:triangular-matrix-identity}, followed by the same row and column
+scaling, gives the nonnegative rank deficit $mr(p/m)$, where
+\begin{equation}\label{eq:rank-profile}
+ r(z)=
+ \begin{cases}
+ 0,&z\le8/7,\\
+ 7z-8,&8/7<z\le3,\\
+ 16-z,&3<z<16,\\
+ 0,&z\ge16.
+ \end{cases}
+ \qquad
+ S:=\int_0^\infty r(z)\,dz=\frac{676}{7}.
+\end{equation}
+Indeed, before taking the nonnegative part the bound is
+$(16m-p)_+-8(3m-p)_+$. Discarding its negative portion improves the
+manuscript's integral by $1/14$.
+
+\section{Quantitative escape from rational pairs}
+\label{sec:density-endpoints}
+
+For a set of primes $\mathcal B$, write
+\[
+ \vartheta_{\mathcal B}(T)=\sum_{\substack{p\le T\\p\in\mathcal B}}\log p,
+ \qquad
+ \overline\delta_\vartheta(\mathcal B)
+   =\limsup_{T\to\infty}\frac{\vartheta_{\mathcal B}(T)}T.
+\]
+Removing finitely many primes does not affect these quantities.
+
+\begin{theorem}[Exceptional sets with a density]\label{thm:density-endpoints}
+Suppose $\vartheta_{\mathcal E}(T)=\varepsilon T+o(T)$. If
+\begin{equation}\label{eq:epsilon-star}
+ \varepsilon<\varepsilon_*:=
+ \frac{A-186443/5712}{1336073/11424}
+ =0.0170125850348\ldots,
+\end{equation}
+then there is no rational pair $(a,b)$ such that $x_p=a,y_p=b$ at every
+sufficiently large prime outside $\mathcal E$.
+\end{theorem}
+
+\begin{proof}
+The complement of $\mathcal E$ has infinitely many primes, so the
+truncated character is valid. Apply the good and unrestricted scalings
+with $\alpha=89/136$, $\beta=13/16$. The prime number theorem and the
+assumed density, applied to the fixed positive-part functions above,
+give the denominator contribution
+$((1-\varepsilon)D_g+\varepsilon D_b+o(1))m^2$.
+The rank contribution is at least $((1-\varepsilon)S+o(1))m^2$.
+Restrict to \(m=4\cdot17^r\) with \(r\) sufficiently large, so that
+nonvanishing is certified. All scaled determinants are integral locally. Since
+$\det\widetilde K_m\in\Q^\times$, the rational product formula gives
+\[
+ \liminf\frac{\log|\det\widetilde K_m|}{m^2}
+ \ge-\bigl((1-\varepsilon)(D_g-S)+\varepsilon D_b\bigr).
+\]
+Proposition~\ref{prop:asymmetric-analytic} contradicts this when
+$\varepsilon<(A-D_g+S)/(D_b-D_g+S)$. Substitution of
+\eqref{eq:denominator-constants} gives \eqref{eq:epsilon-star}.
+\end{proof}
+
+\begin{theorem}[Unconditional upper-density escape]\label{thm:upper-density-escape}
+For every $a,b\in\Q$, let
+\[
+ \mathcal B_{a,b}=\{p:(x_p,y_p)\ne(a,b)\text{ in }\F_p^2\}.
+\]
+Then
+\begin{equation}\label{eq:delta-zero}
+ \overline\delta_\vartheta(\mathcal B_{a,b})\ge
+ \delta_0:=\frac{14}{1653}\left(A-\frac{175477}{5376}\right)
+ =0.0168495119726\ldots>\frac1{60}.
+\end{equation}
+In particular at least one of $x,y$ is not rational.
+\end{theorem}
+
+\begin{proof}
+If only finitely many primes match $(a,b)$, the left side is one. Otherwise
+construct the endpoint character and matrices. Use the common cutoff
+$\alpha=21/32$ at all primes, with the extra row indicator at the bad
+primes. The exact denominator integral and the rank baseline give
+\[
+ D_g(\alpha)=\frac{99235}{768},\qquad
+ D_g(\alpha)-S=\frac{175477}{5376}.
+\]
+A bad prime loses $r(z)$ and incurs the extra denominator cost $q(z)$.
+Their combined loss for $z>\alpha$ is
+\[
+ h(z)=
+ \begin{cases}
+ 16,&\alpha<z\le1,\\
+ 24-8z,&1<z\le8/7,\\
+ 16-z,&8/7<z<16,\\
+ 0,&z\ge16.
+ \end{cases}
+\]
+This is nonincreasing on $(\alpha,\infty)$.
+
+Write $\delta=\overline\delta_\vartheta(\mathcal B_{a,b})$, and choose
+$T_n\to\infty$ such that
+$\vartheta_{\mathcal B_{a,b}}(T_n)/T_n\to\delta$. The prime number
+theorem supplies primes $\ell_n$ with $4\alpha\ell_n/T_n\to1$.
+Put $m_n=4\ell_n$. The total Chebyshev mass between $T_n$ and
+$\alpha m_n$ is $o(T_n)$, so
+\[
+ \frac{\vartheta_{\mathcal B_{a,b}}(\alpha m_n)}{\alpha m_n}
+       \longrightarrow\delta.
+\]
+Lemma~\ref{lem:dense-prime-seed} makes all these determinants nonzero for
+large $n$. All arithmetic estimates above hold as $m\to\infty$ without
+restricting $m$ to powers of 17; the analytic estimate also applies along
+this sequence.
+
+Partial summation, now retaining the lower boundary term, writes the
+weighted bad-prime loss as
+\[
+ -16m_n\vartheta_{\mathcal B_{a,b}}(\alpha m_n)
+ -\int_{\alpha m_n}^{16m_n}
+       h'(t/m_n)\vartheta_{\mathcal B_{a,b}}(t)\,dt.
+\]
+For every $\eta>0$ the bound
+$\vartheta_{\mathcal B_{a,b}}(t)\le(\delta+\eta)t$ holds uniformly on
+these intervals for large $n$. Since $h'\le0$, divide by $m_n^2$,
+take the upper limit, and then let \(\eta\downarrow0\). This gives the upper bound
+\begin{align*}
+ \delta\left(-16\alpha+8\int_1^{8/7}z\,dz+
+                         \int_{8/7}^{16}z\,dz\right)
+ &=\left(\frac{900}{7}-16\alpha\right)\delta\\
+ &=\frac{1653}{14}\delta.
+\end{align*}
+The rational product formula consequently yields, along this sequence,
+\[
+ \liminf\frac{\log|\det\widetilde K_{m_n}|}{m_n^2}
+ \ge-\frac{175477}{5376}-\frac{1653}{14}\delta.
+\]
+Comparison with Proposition~\ref{prop:asymmetric-analytic} proves
+\eqref{eq:delta-zero}. If both $x,y$ were rational, the corresponding
+bad set would be finite, a contradiction.
+\end{proof}
+
+\begin{remark}
+The simpler common cutoff $2/3$ yields
+\[
+ \overline\delta_\vartheta(\mathcal B_{a,b})\ge
+ \frac{21}{2476}\left(A-\frac{2057}{63}\right)
+ =0.0167886629723\ldots>\frac1{60}.
+\]
+If one uses only the geometric sequence $m=4\cdot17^r$, dropping the
+lower boundary term instead gives the weaker constant
+$\frac7{900}(A-2057/63)=0.0153958257\ldots$. The varying-prime seed is
+what permits the stronger unconditional upper-density estimate.
+\end{remark}
+
+\section{Excluded polynomial relations}
+\label{sec:polynomial-exclusions}
+
+\begin{corollary}[Rationally shifted powers]\label{cor:shifted-sixty-four}
+For all $a,b\in\Q$,
+\[
+ (x-a)^{64}+(y-b)^{64}\ne0\quad\text{in }\A.
+\]
+\end{corollary}
+
+\begin{proof}
+Otherwise the indicated sum vanishes at all sufficiently large primes.
+At an odd prime, a nonzero solution of $u^{64}+v^{64}=0$ implies that
+$-1$ is a 64th power in $\F_p^\times$, hence that $p\equiv1\pmod{128}$.
+Outside this class both coordinates must be zero. The exceptional
+class has Chebyshev density $1/64<\varepsilon_*$ by the prime number
+theorem in arithmetic progressions. Theorem~\ref{thm:density-endpoints}
+therefore applies. One can also use only the simple good cutoff $2/3$:
+the resulting arithmetic constant is
+\[
+ \frac{63}{64}\left(\frac{1163}{9}-\frac{676}{7}\right)
+ +\frac1{64}\frac{4787}{32}
+ =\frac{70611}{2048}=34.47802734375<A.
+\]
+\end{proof}
+
+\begin{theorem}[Homogeneous forms and affine substitutions]\label{thm:homogeneous-forms}
+Let $F(U,V)\in\Q[U,V]$ be a nonzero homogeneous form of positive degree.
+Suppose the primes at which its reduction has a nonzero zero in
+$\F_p^2$ form, apart from finitely many primes, a set of Chebyshev density
+less than $\varepsilon_*$. If
+\[
+ U=a_{11}x+a_{12}y+b_1,\qquad
+ V=a_{21}x+a_{22}y+b_2,
+ \qquad a_{ij},b_i\in\Q,\quad \det(a_{ij})\ne0,
+\]
+then $F(U,V)\ne0$ in $\A$.
+\end{theorem}
+
+\begin{proof}
+If $F(U,V)=0$, then outside the indicated exceptional prime set one has
+$U_p=V_p=0$. Excluding the finitely many denominator and determinant
+primes, inversion of the rational affine map forces $(x_p,y_p)$ to be
+one fixed rational pair. This contradicts
+Theorem~\ref{thm:density-endpoints}.
+\end{proof}
+
+\begin{corollary}[Cyclotomic forms]\label{cor:cyclotomic-forms}
+Let $\Phi_M(U,V)=V^{\varphi(M)}\Phi_M(U/V)$ be the homogenized cyclotomic
+polynomial. If $\varphi(M)\ge60$, then $\Phi_M(U,V)\ne0$ for every
+invertible rational affine pair as in
+Theorem~\ref{thm:homogeneous-forms}. In particular,
+\[
+ \sum_{j=0}^{60}U^{60-j}V^j\ne0.
+\]
+\end{corollary}
+
+\begin{proof}
+Apart from primes dividing $M$, a nonzero zero requires $V\ne0$ and
+makes $U/V$ an element of order $M$. Thus the exceptional primes are
+$p\equiv1\pmod M$, of density $1/\varphi(M)\le1/60<\varepsilon_*$.
+The displayed example is $M=61$.
+\end{proof}
+
+\begin{remark}[An explicit degree-59 construction]\label{rem:degree-fifty-nine}
+The density threshold also exceeds $1/59$, though not $1/58$. An
+explicit degree-59 form can be specified by Gaussian periods. The prime
+709 satisfies $709-1=12\cdot59$. Let $H$ be the subgroup of order 12 in
+$(\Z/709\Z)^\times$, and let
+\[
+ \eta=\sum_{h\in H}\zeta_{709}^{h}.
+\]
+Its 59 coset-period conjugates are distinct. Indeed, equality of two
+such sums would give a polynomial of degree at most 708, with constant
+coefficient zero, vanishing at $\zeta_{709}$; divisibility by
+$1+X+\cdots+X^{708}$ forces that polynomial to be zero. Hence $\eta$
+generates the cyclic degree-59 subfield fixed by $H$.
+
+Let $f_{59}\in\Z[T]$ be its monic minimal polynomial and put
+$F_{59}(U,V)=V^{59}f_{59}(U/V)$. Apart from finitely many discriminant and
+index primes, $f_{59}$ has a root modulo $p$ precisely when the Frobenius
+is trivial in this cyclic field, equivalently when $p\bmod709\in H$.
+These 12 residue classes have density $1/59$. Thus
+Theorem~\ref{thm:homogeneous-forms} gives $F_{59}(U,V)\ne0$ for every
+invertible rational affine pair. With the optimized cutoffs the relevant
+arithmetic constant is
+\[
+ \frac{23336347}{674016}=34.62283833024736\ldots<A.
+\]
+This construction specifies the form exactly without listing its 60
+coefficients. Neither this statement nor
+Corollary~\ref{cor:cyclotomic-forms} asserts algebraic independence.
+\end{remark}
+
+\section{A quantitative consequence in every weight interval}
+\label{sec:interval-density}
+
+\begin{corollary}\label{cor:quantitative-interval}
+For every integer $N\ge3$, there is an index $\boldsymbol k$ whose
+entries belong to $\{1,2\}$ and whose weight lies in $(N,2N]$, such that
+\[
+ \overline\delta_\vartheta
+ \{p:\zeta_p(\boldsymbol k)\not\equiv0\pmod p\}
+ \ge\frac{\delta_0}{F_{2N+3}-F_{N+3}}>0.
+\]
+Here $F_0=0,F_1=1$ are the Fibonacci numbers.
+\end{corollary}
+
+\begin{proof}
+The generating-function argument of
+\cite[Corollary~1.2]{Matsusaka}, based on \cite{MaesakaOno}, is
+primewise. For $p>2N+2$ form
+\[
+ F_p(t)=1+\sum_{n=1}^{p-1}\frac{t^2}{n^2}
+  \prod_{j=1}^{n-1}(1+t/j)^2
+  \prod_{j=n+1}^{p-1}(1-t/j)^2
+       \quad\text{in }\F_p[t]/(t^{2N+1}).
+\]
+The cited identity gives
+\[
+ F_p(t)F_p(-t)\equiv1\pmod {t^{2N+1}},\qquad
+ [t^3]F_p(t)=4x_p,\qquad [t^5]F_p(t)=36y_p.
+\]
+Each coefficient of degree $h\le2N$ is a linear combination of
+$\zeta_p(\boldsymbol k)$ with entries in $\{1,2\}$ and weight $h$.
+If all such values in $(N,2N]$ vanish, let $P(t)$ be the degree-$N$
+truncation. Then $P(t)P(-t)=1$ as an exact polynomial identity, because
+its degree is at most $2N$. Over $\F_p[t]$ this forces $P=1$, and hence
+$x_p=y_p=0$.
+
+Thus the set $\mathcal B_{0,0}$ is, up to finitely many primes, contained
+in the union of the nonvanishing sets of these finitely many indices.
+Its upper Chebyshev density is at least $\delta_0$ by
+Theorem~\ref{thm:upper-density-escape}. The number of compositions of
+$h$ with parts one and two is $F_{h+1}$, so the number of eligible indices
+is
+\[
+ \sum_{h=N+1}^{2N}F_{h+1}=F_{2N+3}-F_{N+3}.
+\]
+Subadditivity of upper density for a finite union yields the stated bound
+for at least one fixed index. This gives nonvanishing, not irrationality,
+of that higher-weight value.
+\end{proof}
+
+\begin{remark}[Finite certificates and scope]\label{rem:certificates}
+The numerical seed is exact: the defining $64\times64$ matrix gives
+$\det K_4=6$ modulo 17. Its auxiliary script independently checks 1,397
+functional values by direct tuple enumeration. The endpoint moment
+identity was checked for every index of weights one through seven and
+every allowable binomial degree at $p=11,17,23$ (6,096 identities).
+The new denominator bound was checked with exact rational arithmetic on
+20,736 entries at $(p,m)=(5,4),(7,4),(11,7)$, using nonzero endpoint
+lifts. These computations are checks of the proofs, not substitutes for
+the all-prime arguments.
+
+The low-weight coefficient table is also recoverable by an exact finite
+linear calculation: single-index vanishing, reversal, Hoffman star
+duality, and stuffle products give full rank in weights one through six,
+after retaining $(1,2)$ and $(1,4)$ as formal parameters. Weight six uses
+only their weight-three products. This derivation divides by neither
+parameter. The accompanying verification programs record these checks
+and include the complete low-weight coefficient table.
+
+The conclusions concern the quotient ring $\A$. They do not identify
+which of $x,y$ is irrational, establish their naive transcendence, or
+transfer irrationality to ordinary real zeta values. The analytic and
+arithmetic bounds apply along an unbounded sequence of matrices and
+sum valuations over varying primes. A calculation at one fixed prime
+cannot supply that product-formula contradiction.
+\end{remark}

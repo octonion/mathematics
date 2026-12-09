@@ -1,0 +1,320 @@
+\section{The exact connection with fixed-prime \(p\)-adic zeta values}
+
+The connection is arithmetic, but its quantifiers must be preserved. Adopt
+the normalization
+\[
+ \zeta_p^{\rm KL}(k)=L_p(k,\omega_p^{\,1-k}),
+\]
+where \(\omega_p\) is the Teichm\"uller character. This is the convention
+used in \cite{Rosen}; the untwisted function \(L_p(k,1)\) must not be
+substituted automatically.
+
+\begin{proposition}[Reduction of the normalized values]
+For odd \(k\ge3\) and \(p>k+1\),
+\[
+ \zeta_p^{\rm KL}(k)\in\Z_p,\qquad
+ \zeta_p^{\rm KL}(k)\equiv B_{p-k}/k\pmod p.
+\]
+\end{proposition}
+\begin{proof}
+For large \(r\), let \(n_r=1-k+(p-1)p^r\).
+These are positive even integers with
+\(n_r\equiv p-k\pmod{p-1}\) and \(n_r\to1-k\) in \(\Z_p\).
+Interpolation and continuity give
+\[
+ \zeta_p^{\rm KL}(k)
+ =\lim_{r\to\infty}-(1-p^{n_r-1})\frac{B_{n_r}}{n_r}.
+\]
+The relevant branch is nontrivial since \(p-1\nmid k-1\).
+Kummer congruences imply integrality and reduction
+\[
+ -B_{n_r}/n_r\equiv-B_{p-k}/(p-k)\equiv B_{p-k}/k\pmod p.
+\]
+Taking the limit proves the assertion.
+\end{proof}
+
+Thus \(Z_{\A}(k)\) is exactly the class of reductions of this
+\emph{varying-prime family}. In particular the density theorem gives
+positive upper Chebyshev density for
+\[
+ \{p:\ \zeta_p^{\rm KL}(3)\in\Z_p^\times
+             \text{ or }\zeta_p^{\rm KL}(5)\in\Z_p^\times\}.
+\]
+The rational-pair version applies as well, after multiplying its prescribed
+coordinates by \(3\) and \(5\).
+
+No prescribed prime follows from this conclusion: changing finitely many
+components changes nothing in \(\A\). Being a \(p\)-adic unit is also
+compatible with rationality. In particular none of the proposed individual
+irrationalities at \(p=2,3,5,7\) is restored by this bridge.
+
+For a fixed odd prime and integer \(s\ge1\), the stronger Washington expansion recorded in
+\cite[Theorem 6.6]{Rosen},
+\[
+ \sum_{n=1}^{p-1}n^{-s}
+  =-\sum_{j\ge1}\binom{-s}{j}p^j\zeta_p^{\rm KL}(s+j),
+\]
+is a convergent \(p\)-adic identity. It may organize future linear forms,
+but it supplies neither a nonzero approximating determinant nor a
+favorable global height estimate by itself.
+
+\section{What failed in the earlier fixed-prime arguments}
+
+The recovered October audit \cite{OctoberAudit} and the earlier drafts
+\cite{LongDrafts} identify a specific obstruction. A denominator
+cancellation for a raw Eichler series was transferred to the actual
+modularly normalized scalar packet without preserving the source lattice
+and the specialization kernel.
+
+Let \(p\ne\ell\), \(s\ge3\), and
+\[
+ J(q)=\sum_{n\ge1}\left(\sum_{\substack{d\mid n\\p\nmid d}}d^{-s}\right)q^n.
+\]
+Direct coefficient comparison proves
+\[
+ J(q)-\ell^{-s}J(q^\ell)\in\Z_\ell[[q]].
+\]
+Let \(A(q)=1+a_1q+\cdots\in\Z_\ell[[q]]^\times\) and
+\(\eta\in\Z_\ell\). For the actual scalar
+\(H=A(J+\eta)\), however,
+\[
+ \ell^s[q^{\ell+1}]H\equiv a_1\pmod\ell.
+\]
+Indeed the only coefficient of \(J\) up to index \(\ell+1\)
+with an \(\ell\)-denominator is its coefficient at index \(\ell\);
+after multiplication it contributes \(a_1\ell^{-s}\).
+There is no term of degree \(\ell+1\) in \(H(q^\ell)\).
+If \(a_1\not\equiv0\pmod\ell\), then
+\[
+ v_\ell\bigl([q^{\ell+1}](H-\ell^{-s}H(q^\ell))\bigr)=-s .
+\]
+For the actual level-five factor
+\[
+ A(q)=\frac{5E_2(5\tau)-E_2(\tau)}4,
+\]
+we have \(a_1=6\). Taking \(s=3,\ell=17\) gives an exact
+full-order pole. This is a counterexample to the transferred scalar
+cancellation, not merely a missing estimate.
+
+The related specialization error can be seen in a finite polynomial model.
+Over \(\F_5\), take
+\[
+ \Gamma(f,u,z)=u^3z-fz^2,\quad u=f^2,\quad z=f^5,\quad\Delta=f^6 .
+\]
+Then \(\Gamma(f,f^2,f^5)=0\), but
+\[
+ \Delta\,\partial_z\Gamma(f,f^2,f^5)=-f^{12}\not\equiv0
+                       \pmod{f^{13}}.
+\]
+Vanishing after specialization does not imply coefficientwise vanishing
+on the ambient polynomial source. An operator need not preserve the
+specialization kernel.
+
+\section{Replacement lemmas for a valid repair}
+
+\subsection{Gauge-covariant divided Frobenius}
+
+\begin{proposition}[Exact gauge transformation]
+Let \(R=\Z_\ell\), \(F\in\Q_\ell[[q]]^d\), and
+\(D\in\operatorname{Mat}_d(\Q_\ell)\). Let \(\sigma g(q)=g(q^\ell)\), and suppose
+\(F-D\sigma F=r\in R[[q]]^d\), where \(D\) is a constant matrix.
+For \(U\in{\rm GL}_d(R[[q]])\), put \(H=UF\). Then
+\[
+ \boxed{\quad H-\Phi_\ell\sigma H=Ur,\qquad
+ \Phi_\ell=UD(\sigma U)^{-1}.\quad}                       \tag{G}
+\]
+\end{proposition}
+\begin{proof}
+Substitute \(\sigma H=(\sigma U)(\sigma F)\).
+The identity holds before reduction, specialization, or truncation.
+\end{proof}
+
+For the series above take
+\[
+ F=(1,J,\theta J,\ldots,\theta^{s-1}J)^t,\quad
+ \theta=q\frac{d}{dq},\quad
+ D=\operatorname{diag}(1,\ell^{-s},\ell^{-(s-1)},\ldots,\ell^{-1}).
+\]
+For \(1\le e\le s\),
+\[
+ (\theta^{s-e}J)(q)-\ell^{-e}(\theta^{s-e}J)(q^\ell)
+                       \in R[[q]].
+\]
+At an index divisible by \(\ell\), its coefficient is
+\[
+ n^{s-e}\sum_{\substack{d\mid n\\p\nmid d,\ \ell\nmid d}}d^{-s},
+\]
+which is integral; the other indices are immediate.
+
+The constant term \(\eta\) must be included in the gauge. For
+\(H=A(J+\eta)\), augment by the coordinate \(1\) and use
+\[
+ U=\begin{pmatrix}1&0\\ A\eta&A\end{pmatrix}.
+\]
+Formula (G) then gives the actual scalar identity
+\[
+ \boxed{\quad
+ H-\ell^{-s}\frac{A}{\sigma A}\sigma H
+       -(1-\ell^{-s})A\eta
+       =A(J-\ell^{-s}\sigma J)\in R[[q]].
+ \quad}                                                    \tag{GS}
+\]
+The correction involving \(\eta\) cannot be discarded just because
+\(\eta\) is integral.
+
+If one uses an integral coordinate \(f(q)\in q+q^2R[[q]]\), whose inverse is then integral, its Frobenius
+substitution is
+\[
+ \varphi_\ell(f)=f(q(f)^\ell).
+\]
+Replacing it by \(f^\ell\) is an additional operation whose error must
+be estimated. Formula (G) itself remains exact with
+\(\sigma U=U(\varphi_\ell(f))\).
+
+\subsection{The bounded-degree source must be transported}
+
+For a vector \(F(x)\) and integers \(N\ge D\ge0\), define
+\[
+ L_D=(R[x]_{\le D})^d,\qquad
+ T_{F,D,N}(\lambda)=\operatorname{jet}_N(\lambda^tF).
+\]
+If \(H=UF\), then
+\[
+ T_{H,D,N}(\lambda)
+       =\operatorname{jet}_N((U^t\lambda)^tF).                 \tag{S}
+\]
+Multiplication by \(U^t\) is unimodular on the full vector-jet module
+\((R[[x]]/(x^{N+1}))^d\), but its image of \(L_D\) generally differs
+from \(L_D\). Thus ambient gauge equivalence does not preserve a
+bounded-degree scalar determinant problem.
+
+If \(U,U^{-1}\) are polynomial of degrees at most
+\(\delta,\epsilon\), respectively, then
+\[
+ L_{D-\epsilon}\subseteq U^tL_D\subseteq L_{D+\delta}.
+\]
+For a rational formal unit one must also pay for clearing its
+denominator. A description of degree \(O(\ell)\) modulo \(\ell\)
+does not give a fixed \(O(1)\) degree change when \(\ell\) is
+comparable to \(D\).
+
+\subsection{Exact scalar denominator modules}
+
+\begin{proposition}[All valuation layers on the actual source]
+Let \(L\) be a free \(R\)-module of rank \(r\), let
+\(T:L\to\Q_\ell^n\) be \(R\)-linear, and choose \(a\ge0\) such that
+\(A=\ell^aT\) is integral. Define
+\[
+ K_j=\{\lambda\in L:A\lambda\in\ell^jR^n\}
+                  \quad(0\le j\le a).
+\]
+The map
+\[
+ \gamma_j:K_{j-1}/\ell K_{j-1}\to\F_\ell^n,\qquad
+ \lambda\mapsto \ell^{-(j-1)}A\lambda\bmod\ell
+\]
+has rank \(r_j=\dim_{\F_\ell}(K_{j-1}/K_j)\).
+If the Smith factors of \(A\) are \(\ell^{s_i}\), assigning
+\(s_i=\infty\) to a zero factor, then the exact denominator cost is
+\[
+ \boxed{\quad c_\ell(T)=\length_R(L/K_a)
+          =\sum_{j=1}^a r_j=\sum_i(a-s_i)_+.\quad}           \tag{D}
+\]
+If \(T\) has column rank \(r\), every \(r\times r\) minor \(\Delta\)
+of \(T\) satisfies \(v_\ell(\Delta)\ge-c_\ell(T)\).
+\end{proposition}
+\begin{proof}
+We have \(\ell K_{j-1}\subseteq K_j\), and the kernel of
+\(\gamma_j\) is \(K_j/\ell K_{j-1}\). Additivity of length gives
+the first sum. After diagonalizing \(A\), its \(i\)-th coordinate
+in \(K_j\) must be divisible by \(\ell^{(j-s_i)_+}\), proving
+the second sum. For the minor bound, the least valuation of a
+full-rank minor is \(\sum_i(s_i-a)\). Dropping positive summands
+gives the asserted lower bound.
+\end{proof}
+
+For \(a\ge1\), knowing only \(\rank(A\bmod\ell)=r_1\) gives at most
+\(c_\ell(T)\le r_1+(a-1)r\). It does not identify higher
+lifted kernels. The successive maps in (D) provide an exact and
+auditable replacement for a presumed short scalar pole window.
+
+There is a separate signed pivot identity. If \(n_1<\cdots<n_r\)
+are the actual jumps of the rational vanishing filtration and \(T_P\)
+is the corresponding square coefficient matrix, a saturated adapted
+basis gives
+\[
+ v_\ell(\det T_P)=\sum_i v_\ell(c_i),
+\]
+where \(c_i\) are its primitive leading coefficients. This need not
+equal the full-jet Smith cost. For instance the series
+\(\ell x+x^2\) has first pivot coefficient \(\ell\), while
+its two-row coefficient column \((\ell,1)^t\) has unit Smith factor.
+
+\subsection{Compatible contact flags}
+
+\begin{proposition}[A valid aggregate saving]
+Suppose \(L=C_0\supseteq C_1\supseteq\cdots\supseteq C_a\)
+is a nested flag of saturated submodules and
+\(T(C_j)\subseteq\ell^{-a+j}R^n\). Then
+\[
+ \Lambda=\sum_{j=0}^a\ell^{a-j}C_j
+\]
+clears denominators, and
+\[
+ c_\ell(T)\le\length_R(L/\Lambda)
+       =ar-\sum_{j=1}^a\rank C_j.                         \tag{C}
+\]
+\end{proposition}
+\begin{proof}
+Every summand maps integrally. A basis can be chosen simultaneously
+adapted to the saturated flag. A basis direction surviving through
+\(C_h\) is multiplied in \(\Lambda\) by \(\ell^{a-h}\).
+Summing these exponents proves (C).
+\end{proof}
+
+This lemma justifies adding savings only when they belong to a
+compatible flag on the same actual scalar source. For a polynomial
+contact equation \(\Psi=b(f)X-a(f)\) of degree at most \(\delta\),
+with nonzero reduction and \(\Psi(f,u(f))\equiv0\pmod\ell\),
+write \(W_{D,t}=R[f,X]_{\deg_f\le D,\,\deg_X\le t}\), with
+negative degree bounds interpreted as zero. The candidate submodules
+\[
+ C_j=\Psi^j W_{D-j\delta,t-j}
+\]
+are nested and saturated and have ranks
+\((t-j+1)_+(D-j\delta+1)_+\). Saturation follows by reduction
+modulo \(\ell\), where multiplication by \(\bar\Psi^j\) is
+injective. But the needed evaluation improvement for these modules
+must still be proved for the actual differentiated scalar packet.
+Their formal existence alone is insufficient.
+
+\subsection{The global contradiction remains an independent obligation}
+
+For a nonzero rational determinant \(\Delta_N\), suppose
+\[
+ \log|\Delta_N|_\infty\le hS_N+o(S_N),\qquad
+ \log|\Delta_N|_p\le-dS_N+o(S_N),
+\]
+and
+\[
+ \sum_{\ell\ne p}\max(0,-v_\ell(\Delta_N))\log\ell
+                   \le cS_N+o(S_N),\qquad S_N\to\infty.
+\]
+These leading-order bounds force a contradiction by the product formula if
+\[
+                       d>h+c.                            \tag{PF}
+\]
+Nonvanishing is necessary. The strict inequality is the sufficient
+leading-order criterion; equality would require control of the subleading
+terms, and is not settled by the displayed bounds alone.
+Matsusaka's auxiliary-prime tensor seed is a useful model for proving
+nonvanishing uniformly after a hypothetical rational specialization.
+A generically nonzero determinant polynomial does not supply such
+specialized nonvanishing.
+
+The earlier October screening calculations already found negative
+margins for the existing contact model at such targets as
+\(\zeta_2(9),\zeta_3(7),\zeta_5(5)\) \cite{OctoberAudit}.
+Those were conditional model calculations, not impossibility theorems
+for other constructions. The present lemmas remove invalid local
+inferences; they do not change those negative margins automatically.

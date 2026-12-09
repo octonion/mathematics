@@ -1,0 +1,9 @@
+{
+  "status": "timeout",
+  "seconds": 180.06,
+  "iterations": 9538,
+  "has_primal_solution": false,
+  "certified": false,
+  "method": "COPT dual simplex",
+  "note": "A barrier LP trial followed this unsuccessful attempt."
+}

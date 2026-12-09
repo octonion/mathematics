@@ -1,0 +1,48 @@
+[22:11:11] Loading model_m9_n107_r16_97.pkl
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Setting parameter 'Threads' to 8
+Setting parameter 'TimeLimit' to 900
+Setting parameter 'GPUMode' to 1
+Setting parameter 'SDPMethod' to -1
+Setting parameter 'BarPrimalTol' to 1e-10
+Setting parameter 'BarDualTol' to 1e-10
+Setting parameter 'BarGapTol' to 1e-10
+[22:11:34] COPT assembled in 22.5s; optimizing
+Model fingerprint: dbeeecd2
+
+Using Cardinal Optimizer v8.0.7 (e9a62f7d0e) on Linux (Ubuntu 26.04.1 LTS - x86_64)
+The CPU model is AMD Ryzen 9 5950X 16-Core Processor
+Hardware has 16 physical cores and 32 logical cores. Using instruction set X86_NATIVE (1)
+Minimizing an SDP problem
+
+The original problem has:
+    493 rows, 3051 columns and 4650 non-zero elements
+    225 PSD columns
+    225 PSD objective elements
+    1897 PSD constraints
+
+Using Primal-Dual Method
+
+Hardware has 1 supported GPU device with CUDA 13.2
+  GPU 0: NVIDIA GeForce RTX 3090 (CUDA capability 8.6)
+
+Starting barrier solver using 8 CPU threads and GPU 0
+
+Problem info:
+    Range of matrix coefficients:    [1e-23,8e+00]
+    Range of rhs coefficients:       [1e+00,1e+00]
+    Range of bound coefficients:     [0e+00,0e+00]
+    Range of cost coefficients:      [1e-10,2e+01]
+
+Factor info:
+    Number of dense columns:         64
+    Number of matrix entries:        1.884e+06
+    Number of factor entries:        1.988e+06
+    Number of factor flops:          2.629e+09
+
+Iter       Primal.Obj         Dual.Obj      Compl  Primal.Inf  Dual.Inf    Time
+   0  -9.99998873e-01  -1.00000000e+00   1.66e+04    9.56e+01  1.40e+01  17.57s
+   1  +2.16554433e+00  +2.25196141e+00   1.41e+04    9.02e+01  1.32e+01  64.89s
+   2  +1.80500810e+00  +1.98626015e+00   9.52e+03    7.32e+01  1.07e+01    111s

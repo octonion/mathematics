@@ -1,0 +1,4904 @@
+{
+  "date": "2026-11-30",
+  "upstream": "https://github.com/brian-egra/ramsey-upper-bounds-2026",
+  "upstream_commit": "fe0bf16760a377128a11cc3dca80ce2e9abc2d4c",
+  "hardware": {
+    "cpu": "Ryzen 9 5950X",
+    "physical_cores": 16,
+    "ram_gib_approx": 128
+  },
+  "new_bound_proved": false,
+  "recommended_first_target": {
+    "s": 3,
+    "t": 17,
+    "reported_upper_bound": 108,
+    "target_upper_bound": 107,
+    "next_model_order": 9
+  },
+  "secondary_target": {
+    "s": 5,
+    "t": 7,
+    "reported_upper_bound": 128,
+    "target_upper_bound": 127,
+    "next_model_order": 8
+  },
+  "generation_method": "Unmodified upstream C++ compiled with -O3 -std=c++17 -march=native -fopenmp; 8 OpenMP threads. R(3,17) m9 and R(5,7) m8 were generated concurrently; timings are rough feasibility measurements, not isolated benchmark comparisons. Peak RSS covers generation only, not Python loading, model assembly or SDP solving.",
+  "profiles": [
+    {
+      "status": "ok",
+      "returncode": 0,
+      "s": 3,
+      "t": 17,
+      "m": 8,
+      "threads": 8,
+      "wall_seconds": 0.2858175540022785,
+      "graph_counts": [
+        1,
+        1,
+        2,
+        3,
+        7,
+        14,
+        38,
+        107,
+        410
+      ],
+      "containment_entries": 14840,
+      "file_bytes": 20455347,
+      "standard_blocks": [
+        {
+          "name": "std_k0_s0_l4",
+          "roots": 0,
+          "flag_order": 4,
+          "dimension": 7,
+          "records": 5797
+        },
+        {
+          "name": "std_k1_s0_l4",
+          "roots": 1,
+          "flag_order": 4,
+          "dimension": 12,
+          "records": 2763
+        },
+        {
+          "name": "std_k2_s0_l5",
+          "roots": 2,
+          "flag_order": 5,
+          "dimension": 57,
+          "records": 55914
+        },
+        {
+          "name": "std_k2_s1_l5",
+          "roots": 2,
+          "flag_order": 5,
+          "dimension": 34,
+          "records": 26090
+        },
+        {
+          "name": "std_k3_s0_l5",
+          "roots": 3,
+          "flag_order": 5,
+          "dimension": 50,
+          "records": 5877
+        },
+        {
+          "name": "std_k3_s1_l5",
+          "roots": 3,
+          "flag_order": 5,
+          "dimension": 32,
+          "records": 3069
+        },
+        {
+          "name": "std_k3_s2_l5",
+          "roots": 3,
+          "flag_order": 5,
+          "dimension": 24,
+          "records": 1939
+        },
+        {
+          "name": "std_k4_s0_l6",
+          "roots": 4,
+          "flag_order": 6,
+          "dimension": 177,
+          "records": 57173
+        },
+        {
+          "name": "std_k4_s1_l6",
+          "roots": 4,
+          "flag_order": 6,
+          "dimension": 110,
+          "records": 28375
+        },
+        {
+          "name": "std_k4_s2_l6",
+          "roots": 4,
+          "flag_order": 6,
+          "dimension": 81,
+          "records": 17603
+        },
+        {
+          "name": "std_k4_s3_l6",
+          "roots": 4,
+          "flag_order": 6,
+          "dimension": 70,
+          "records": 14253
+        },
+        {
+          "name": "std_k4_s4_l6",
+          "roots": 4,
+          "flag_order": 6,
+          "dimension": 67,
+          "records": 12496
+        },
+        {
+          "name": "std_k4_s5_l6",
+          "roots": 4,
+          "flag_order": 6,
+          "dimension": 57,
+          "records": 10281
+        },
+        {
+          "name": "std_k4_s6_l6",
+          "roots": 4,
+          "flag_order": 6,
+          "dimension": 46,
+          "records": 7042
+        },
+        {
+          "name": "std_k5_s0_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 32,
+          "records": 682
+        },
+        {
+          "name": "std_k5_s1_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 24,
+          "records": 419
+        },
+        {
+          "name": "std_k5_s2_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 20,
+          "records": 307
+        },
+        {
+          "name": "std_k5_s3_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 18,
+          "records": 263
+        },
+        {
+          "name": "std_k5_s4_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 18,
+          "records": 254
+        },
+        {
+          "name": "std_k5_s5_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 16,
+          "records": 214
+        },
+        {
+          "name": "std_k5_s6_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 15,
+          "records": 195
+        },
+        {
+          "name": "std_k5_s7_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 17,
+          "records": 227
+        },
+        {
+          "name": "std_k5_s8_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 14,
+          "records": 171
+        },
+        {
+          "name": "std_k5_s9_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 14,
+          "records": 172
+        },
+        {
+          "name": "std_k5_s10_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 13,
+          "records": 154
+        },
+        {
+          "name": "std_k5_s11_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 12,
+          "records": 134
+        },
+        {
+          "name": "std_k5_s12_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 11,
+          "records": 118
+        },
+        {
+          "name": "std_k5_s13_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 11,
+          "records": 116
+        },
+        {
+          "name": "std_k6_s0_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 2509
+        },
+        {
+          "name": "std_k6_s1_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 48,
+          "records": 1508
+        },
+        {
+          "name": "std_k6_s2_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 40,
+          "records": 1090
+        },
+        {
+          "name": "std_k6_s3_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 36,
+          "records": 923
+        },
+        {
+          "name": "std_k6_s4_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 36,
+          "records": 896
+        },
+        {
+          "name": "std_k6_s5_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 32,
+          "records": 745
+        },
+        {
+          "name": "std_k6_s6_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 30,
+          "records": 674
+        },
+        {
+          "name": "std_k6_s7_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 27,
+          "records": 577
+        },
+        {
+          "name": "std_k6_s8_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 34,
+          "records": 799
+        },
+        {
+          "name": "std_k6_s9_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 28,
+          "records": 589
+        },
+        {
+          "name": "std_k6_s10_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 27,
+          "records": 556
+        },
+        {
+          "name": "std_k6_s11_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 28,
+          "records": 592
+        },
+        {
+          "name": "std_k6_s12_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 26,
+          "records": 526
+        },
+        {
+          "name": "std_k6_s13_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 25,
+          "records": 495
+        },
+        {
+          "name": "std_k6_s14_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 24,
+          "records": 468
+        },
+        {
+          "name": "std_k6_s15_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 33,
+          "records": 748
+        },
+        {
+          "name": "std_k6_s16_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 26,
+          "records": 512
+        },
+        {
+          "name": "std_k6_s17_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 24,
+          "records": 455
+        },
+        {
+          "name": "std_k6_s18_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 24,
+          "records": 453
+        },
+        {
+          "name": "std_k6_s19_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 23,
+          "records": 424
+        },
+        {
+          "name": "std_k6_s20_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 22,
+          "records": 399
+        },
+        {
+          "name": "std_k6_s21_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 22,
+          "records": 397
+        },
+        {
+          "name": "std_k6_s22_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 21,
+          "records": 372
+        },
+        {
+          "name": "std_k6_s23_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 21,
+          "records": 375
+        },
+        {
+          "name": "std_k6_s24_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 22,
+          "records": 388
+        },
+        {
+          "name": "std_k6_s25_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 22,
+          "records": 391
+        },
+        {
+          "name": "std_k6_s26_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 21,
+          "records": 361
+        },
+        {
+          "name": "std_k6_s27_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 20,
+          "records": 338
+        },
+        {
+          "name": "std_k6_s28_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 19,
+          "records": 311
+        },
+        {
+          "name": "std_k6_s29_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 19,
+          "records": 314
+        },
+        {
+          "name": "std_k6_s30_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 18,
+          "records": 289
+        },
+        {
+          "name": "std_k6_s31_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 20,
+          "records": 329
+        },
+        {
+          "name": "std_k6_s32_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 18,
+          "records": 284
+        },
+        {
+          "name": "std_k6_s33_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 17,
+          "records": 258
+        },
+        {
+          "name": "std_k6_s34_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 17,
+          "records": 261
+        },
+        {
+          "name": "std_k6_s35_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 19,
+          "records": 299
+        },
+        {
+          "name": "std_k6_s36_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 16,
+          "records": 235
+        },
+        {
+          "name": "std_k6_s37_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 15,
+          "records": 211
+        }
+      ],
+      "localized_families": [
+        {
+          "name": "K1_lin",
+          "roots": 1,
+          "flag_order": 4,
+          "dimension": 12,
+          "weight_flags": 2,
+          "base_records": 2763,
+          "weighted_records": 33991
+        },
+        {
+          "name": "K1_quad",
+          "roots": 1,
+          "flag_order": 3,
+          "dimension": 5,
+          "weight_flags": 5,
+          "base_records": 97,
+          "weighted_records": 5380
+        },
+        {
+          "name": "K2_lin",
+          "roots": 2,
+          "flag_order": 4,
+          "dimension": 10,
+          "weight_flags": 3,
+          "base_records": 374,
+          "weighted_records": 5115
+        },
+        {
+          "name": "I2_lin",
+          "roots": 2,
+          "flag_order": 4,
+          "dimension": 15,
+          "weight_flags": 4,
+          "base_records": 682,
+          "weighted_records": 10781
+        },
+        {
+          "name": "K2_quad",
+          "roots": 2,
+          "flag_order": 4,
+          "dimension": 10,
+          "weight_flags": 10,
+          "base_records": 374,
+          "weighted_records": 63005
+        },
+        {
+          "name": "I2_quad",
+          "roots": 2,
+          "flag_order": 4,
+          "dimension": 15,
+          "weight_flags": 15,
+          "base_records": 682,
+          "weighted_records": 146794
+        },
+        {
+          "name": "I3_lin",
+          "roots": 3,
+          "flag_order": 5,
+          "dimension": 50,
+          "weight_flags": 8,
+          "base_records": 5877,
+          "weighted_records": 179259
+        },
+        {
+          "name": "I3_quad",
+          "roots": 3,
+          "flag_order": 4,
+          "dimension": 8,
+          "weight_flags": 50,
+          "base_records": 58,
+          "weighted_records": 11312
+        },
+        {
+          "name": "I4_lin",
+          "roots": 4,
+          "flag_order": 5,
+          "dimension": 16,
+          "weight_flags": 16,
+          "base_records": 193,
+          "weighted_records": 5454
+        },
+        {
+          "name": "I4_quad",
+          "roots": 4,
+          "flag_order": 5,
+          "dimension": 16,
+          "weight_flags": 177,
+          "base_records": 193,
+          "weighted_records": 112573
+        },
+        {
+          "name": "I5_lin",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 32,
+          "weight_flags": 32,
+          "base_records": 682,
+          "weighted_records": 34428
+        }
+      ],
+      "maximum_block_dimension": 177,
+      "generation_peak_rss_kib": 34752
+    },
+    {
+      "status": "ok",
+      "returncode": 0,
+      "s": 3,
+      "t": 17,
+      "m": 9,
+      "threads": 8,
+      "wall_seconds": 6.761649986998236,
+      "graph_counts": [
+        1,
+        1,
+        2,
+        3,
+        7,
+        14,
+        38,
+        107,
+        410,
+        1897
+      ],
+      "containment_entries": 121697,
+      "file_bytes": 365660373,
+      "standard_blocks": [
+        {
+          "name": "std_k0_s0_l4",
+          "roots": 0,
+          "flag_order": 4,
+          "dimension": 7,
+          "records": 5797
+        },
+        {
+          "name": "std_k1_s0_l5",
+          "roots": 1,
+          "flag_order": 5,
+          "dimension": 35,
+          "records": 237754
+        },
+        {
+          "name": "std_k2_s0_l5",
+          "roots": 2,
+          "flag_order": 5,
+          "dimension": 57,
+          "records": 55914
+        },
+        {
+          "name": "std_k2_s1_l5",
+          "roots": 2,
+          "flag_order": 5,
+          "dimension": 34,
+          "records": 26090
+        },
+        {
+          "name": "std_k3_s0_l6",
+          "roots": 3,
+          "flag_order": 6,
+          "dimension": 308,
+          "records": 1315110
+        },
+        {
+          "name": "std_k3_s1_l6",
+          "roots": 3,
+          "flag_order": 6,
+          "dimension": 175,
+          "records": 588243
+        },
+        {
+          "name": "std_k3_s2_l6",
+          "roots": 3,
+          "flag_order": 6,
+          "dimension": 120,
+          "records": 324097
+        },
+        {
+          "name": "std_k4_s0_l6",
+          "roots": 4,
+          "flag_order": 6,
+          "dimension": 177,
+          "records": 57173
+        },
+        {
+          "name": "std_k4_s1_l6",
+          "roots": 4,
+          "flag_order": 6,
+          "dimension": 110,
+          "records": 28375
+        },
+        {
+          "name": "std_k4_s2_l6",
+          "roots": 4,
+          "flag_order": 6,
+          "dimension": 81,
+          "records": 17603
+        },
+        {
+          "name": "std_k4_s3_l6",
+          "roots": 4,
+          "flag_order": 6,
+          "dimension": 70,
+          "records": 14253
+        },
+        {
+          "name": "std_k4_s4_l6",
+          "roots": 4,
+          "flag_order": 6,
+          "dimension": 67,
+          "records": 12496
+        },
+        {
+          "name": "std_k4_s5_l6",
+          "roots": 4,
+          "flag_order": 6,
+          "dimension": 57,
+          "records": 10281
+        },
+        {
+          "name": "std_k4_s6_l6",
+          "roots": 4,
+          "flag_order": 6,
+          "dimension": 46,
+          "records": 7042
+        },
+        {
+          "name": "std_k5_s0_l7",
+          "roots": 5,
+          "flag_order": 7,
+          "dimension": 650,
+          "records": 607627
+        },
+        {
+          "name": "std_k5_s1_l7",
+          "roots": 5,
+          "flag_order": 7,
+          "dimension": 395,
+          "records": 285536
+        },
+        {
+          "name": "std_k5_s2_l7",
+          "roots": 5,
+          "flag_order": 7,
+          "dimension": 287,
+          "records": 171961
+        },
+        {
+          "name": "std_k5_s3_l7",
+          "roots": 5,
+          "flag_order": 7,
+          "dimension": 245,
+          "records": 138804
+        },
+        {
+          "name": "std_k5_s4_l7",
+          "roots": 5,
+          "flag_order": 7,
+          "dimension": 236,
+          "records": 121928
+        },
+        {
+          "name": "std_k5_s5_l7",
+          "roots": 5,
+          "flag_order": 7,
+          "dimension": 198,
+          "records": 97701
+        },
+        {
+          "name": "std_k5_s6_l7",
+          "roots": 5,
+          "flag_order": 7,
+          "dimension": 180,
+          "records": 85329
+        },
+        {
+          "name": "std_k5_s7_l7",
+          "roots": 5,
+          "flag_order": 7,
+          "dimension": 210,
+          "records": 95622
+        },
+        {
+          "name": "std_k5_s8_l7",
+          "roots": 5,
+          "flag_order": 7,
+          "dimension": 157,
+          "records": 66496
+        },
+        {
+          "name": "std_k5_s9_l7",
+          "roots": 5,
+          "flag_order": 7,
+          "dimension": 158,
+          "records": 66947
+        },
+        {
+          "name": "std_k5_s10_l7",
+          "roots": 5,
+          "flag_order": 7,
+          "dimension": 141,
+          "records": 57650
+        },
+        {
+          "name": "std_k5_s11_l7",
+          "roots": 5,
+          "flag_order": 7,
+          "dimension": 122,
+          "records": 44599
+        },
+        {
+          "name": "std_k5_s12_l7",
+          "roots": 5,
+          "flag_order": 7,
+          "dimension": 107,
+          "records": 36135
+        },
+        {
+          "name": "std_k5_s13_l7",
+          "roots": 5,
+          "flag_order": 7,
+          "dimension": 105,
+          "records": 33655
+        },
+        {
+          "name": "std_k6_s0_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 2509
+        },
+        {
+          "name": "std_k6_s1_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 48,
+          "records": 1508
+        },
+        {
+          "name": "std_k6_s2_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 40,
+          "records": 1090
+        },
+        {
+          "name": "std_k6_s3_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 36,
+          "records": 923
+        },
+        {
+          "name": "std_k6_s4_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 36,
+          "records": 896
+        },
+        {
+          "name": "std_k6_s5_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 32,
+          "records": 745
+        },
+        {
+          "name": "std_k6_s6_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 30,
+          "records": 674
+        },
+        {
+          "name": "std_k6_s7_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 27,
+          "records": 577
+        },
+        {
+          "name": "std_k6_s8_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 34,
+          "records": 799
+        },
+        {
+          "name": "std_k6_s9_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 28,
+          "records": 589
+        },
+        {
+          "name": "std_k6_s10_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 27,
+          "records": 556
+        },
+        {
+          "name": "std_k6_s11_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 28,
+          "records": 592
+        },
+        {
+          "name": "std_k6_s12_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 26,
+          "records": 526
+        },
+        {
+          "name": "std_k6_s13_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 25,
+          "records": 495
+        },
+        {
+          "name": "std_k6_s14_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 24,
+          "records": 468
+        },
+        {
+          "name": "std_k6_s15_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 33,
+          "records": 748
+        },
+        {
+          "name": "std_k6_s16_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 26,
+          "records": 512
+        },
+        {
+          "name": "std_k6_s17_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 24,
+          "records": 455
+        },
+        {
+          "name": "std_k6_s18_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 24,
+          "records": 453
+        },
+        {
+          "name": "std_k6_s19_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 23,
+          "records": 424
+        },
+        {
+          "name": "std_k6_s20_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 22,
+          "records": 399
+        },
+        {
+          "name": "std_k6_s21_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 22,
+          "records": 397
+        },
+        {
+          "name": "std_k6_s22_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 21,
+          "records": 372
+        },
+        {
+          "name": "std_k6_s23_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 21,
+          "records": 375
+        },
+        {
+          "name": "std_k6_s24_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 22,
+          "records": 388
+        },
+        {
+          "name": "std_k6_s25_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 22,
+          "records": 391
+        },
+        {
+          "name": "std_k6_s26_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 21,
+          "records": 361
+        },
+        {
+          "name": "std_k6_s27_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 20,
+          "records": 338
+        },
+        {
+          "name": "std_k6_s28_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 19,
+          "records": 311
+        },
+        {
+          "name": "std_k6_s29_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 19,
+          "records": 314
+        },
+        {
+          "name": "std_k6_s30_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 18,
+          "records": 289
+        },
+        {
+          "name": "std_k6_s31_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 20,
+          "records": 329
+        },
+        {
+          "name": "std_k6_s32_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 18,
+          "records": 284
+        },
+        {
+          "name": "std_k6_s33_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 17,
+          "records": 258
+        },
+        {
+          "name": "std_k6_s34_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 17,
+          "records": 261
+        },
+        {
+          "name": "std_k6_s35_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 19,
+          "records": 299
+        },
+        {
+          "name": "std_k6_s36_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 16,
+          "records": 235
+        },
+        {
+          "name": "std_k6_s37_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 15,
+          "records": 211
+        },
+        {
+          "name": "std_k7_s0_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 128,
+          "records": 9478
+        },
+        {
+          "name": "std_k7_s1_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 96,
+          "records": 5603
+        },
+        {
+          "name": "std_k7_s2_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 80,
+          "records": 4009
+        },
+        {
+          "name": "std_k7_s3_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 72,
+          "records": 3362
+        },
+        {
+          "name": "std_k7_s4_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 72,
+          "records": 3281
+        },
+        {
+          "name": "std_k7_s5_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 64,
+          "records": 2698
+        },
+        {
+          "name": "std_k7_s6_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 60,
+          "records": 2426
+        },
+        {
+          "name": "std_k7_s7_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 54,
+          "records": 2054
+        },
+        {
+          "name": "std_k7_s8_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 68,
+          "records": 2923
+        },
+        {
+          "name": "std_k7_s9_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 56,
+          "records": 2116
+        },
+        {
+          "name": "std_k7_s10_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 54,
+          "records": 1991
+        },
+        {
+          "name": "std_k7_s11_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 56,
+          "records": 2125
+        },
+        {
+          "name": "std_k7_s12_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 52,
+          "records": 1876
+        },
+        {
+          "name": "std_k7_s13_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 50,
+          "records": 1759
+        },
+        {
+          "name": "std_k7_s14_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 48,
+          "records": 1655
+        },
+        {
+          "name": "std_k7_s15_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 45,
+          "records": 1497
+        },
+        {
+          "name": "std_k7_s16_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 66,
+          "records": 2738
+        },
+        {
+          "name": "std_k7_s17_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 52,
+          "records": 1834
+        },
+        {
+          "name": "std_k7_s18_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 51,
+          "records": 1773
+        },
+        {
+          "name": "std_k7_s19_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 48,
+          "records": 1616
+        },
+        {
+          "name": "std_k7_s20_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 48,
+          "records": 1610
+        },
+        {
+          "name": "std_k7_s21_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 46,
+          "records": 1501
+        },
+        {
+          "name": "std_k7_s22_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 45,
+          "records": 1446
+        },
+        {
+          "name": "std_k7_s23_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 44,
+          "records": 1405
+        },
+        {
+          "name": "std_k7_s24_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 42,
+          "records": 1306
+        },
+        {
+          "name": "std_k7_s25_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 44,
+          "records": 1399
+        },
+        {
+          "name": "std_k7_s26_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 42,
+          "records": 1304
+        },
+        {
+          "name": "std_k7_s27_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 40,
+          "records": 1209
+        },
+        {
+          "name": "std_k7_s28_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 42,
+          "records": 1313
+        },
+        {
+          "name": "std_k7_s29_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 39,
+          "records": 1166
+        },
+        {
+          "name": "std_k7_s30_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 65,
+          "records": 2639
+        },
+        {
+          "name": "std_k7_s31_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 50,
+          "records": 1689
+        },
+        {
+          "name": "std_k7_s32_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 44,
+          "records": 1372
+        },
+        {
+          "name": "std_k7_s33_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 44,
+          "records": 1368
+        },
+        {
+          "name": "std_k7_s34_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 43,
+          "records": 1315
+        },
+        {
+          "name": "std_k7_s35_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 44,
+          "records": 1381
+        },
+        {
+          "name": "std_k7_s36_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 42,
+          "records": 1271
+        },
+        {
+          "name": "std_k7_s37_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 41,
+          "records": 1216
+        },
+        {
+          "name": "std_k7_s38_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 40,
+          "records": 1181
+        },
+        {
+          "name": "std_k7_s39_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 40,
+          "records": 1183
+        },
+        {
+          "name": "std_k7_s40_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 38,
+          "records": 1084
+        },
+        {
+          "name": "std_k7_s41_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 38,
+          "records": 1088
+        },
+        {
+          "name": "std_k7_s42_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 37,
+          "records": 1041
+        },
+        {
+          "name": "std_k7_s43_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 38,
+          "records": 1093
+        },
+        {
+          "name": "std_k7_s44_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 36,
+          "records": 1001
+        },
+        {
+          "name": "std_k7_s45_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 36,
+          "records": 1007
+        },
+        {
+          "name": "std_k7_s46_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 35,
+          "records": 963
+        },
+        {
+          "name": "std_k7_s47_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 36,
+          "records": 1001
+        },
+        {
+          "name": "std_k7_s48_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 35,
+          "records": 962
+        },
+        {
+          "name": "std_k7_s49_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 34,
+          "records": 918
+        },
+        {
+          "name": "std_k7_s50_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 33,
+          "records": 878
+        },
+        {
+          "name": "std_k7_s51_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 42,
+          "records": 1247
+        },
+        {
+          "name": "std_k7_s52_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 40,
+          "records": 1156
+        },
+        {
+          "name": "std_k7_s53_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 39,
+          "records": 1101
+        },
+        {
+          "name": "std_k7_s54_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 36,
+          "records": 979
+        },
+        {
+          "name": "std_k7_s55_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 35,
+          "records": 930
+        },
+        {
+          "name": "std_k7_s56_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 34,
+          "records": 898
+        },
+        {
+          "name": "std_k7_s57_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 36,
+          "records": 986
+        },
+        {
+          "name": "std_k7_s58_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 34,
+          "records": 892
+        },
+        {
+          "name": "std_k7_s59_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 34,
+          "records": 896
+        },
+        {
+          "name": "std_k7_s60_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 33,
+          "records": 849
+        },
+        {
+          "name": "std_k7_s61_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 33,
+          "records": 855
+        },
+        {
+          "name": "std_k7_s62_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 33,
+          "records": 864
+        },
+        {
+          "name": "std_k7_s63_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 33,
+          "records": 856
+        },
+        {
+          "name": "std_k7_s64_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 34,
+          "records": 901
+        },
+        {
+          "name": "std_k7_s65_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 32,
+          "records": 813
+        },
+        {
+          "name": "std_k7_s66_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 32,
+          "records": 819
+        },
+        {
+          "name": "std_k7_s67_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 31,
+          "records": 776
+        },
+        {
+          "name": "std_k7_s68_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 31,
+          "records": 780
+        },
+        {
+          "name": "std_k7_s69_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 30,
+          "records": 739
+        },
+        {
+          "name": "std_k7_s70_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 29,
+          "records": 703
+        },
+        {
+          "name": "std_k7_s71_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 38,
+          "records": 1041
+        },
+        {
+          "name": "std_k7_s72_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 38,
+          "records": 1048
+        },
+        {
+          "name": "std_k7_s73_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 37,
+          "records": 994
+        },
+        {
+          "name": "std_k7_s74_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 32,
+          "records": 801
+        },
+        {
+          "name": "std_k7_s75_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 31,
+          "records": 754
+        },
+        {
+          "name": "std_k7_s76_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 31,
+          "records": 763
+        },
+        {
+          "name": "std_k7_s77_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 32,
+          "records": 802
+        },
+        {
+          "name": "std_k7_s78_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 30,
+          "records": 726
+        },
+        {
+          "name": "std_k7_s79_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 32,
+          "records": 808
+        },
+        {
+          "name": "std_k7_s80_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 30,
+          "records": 728
+        },
+        {
+          "name": "std_k7_s81_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 29,
+          "records": 683
+        },
+        {
+          "name": "std_k7_s82_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 29,
+          "records": 689
+        },
+        {
+          "name": "std_k7_s83_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 29,
+          "records": 690
+        },
+        {
+          "name": "std_k7_s84_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 29,
+          "records": 692
+        },
+        {
+          "name": "std_k7_s85_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 28,
+          "records": 651
+        },
+        {
+          "name": "std_k7_s86_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 28,
+          "records": 650
+        },
+        {
+          "name": "std_k7_s87_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 27,
+          "records": 613
+        },
+        {
+          "name": "std_k7_s88_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 27,
+          "records": 617
+        },
+        {
+          "name": "std_k7_s89_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 36,
+          "records": 938
+        },
+        {
+          "name": "std_k7_s90_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 30,
+          "records": 713
+        },
+        {
+          "name": "std_k7_s91_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 29,
+          "records": 667
+        },
+        {
+          "name": "std_k7_s92_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 28,
+          "records": 643
+        },
+        {
+          "name": "std_k7_s93_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 27,
+          "records": 598
+        },
+        {
+          "name": "std_k7_s94_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 27,
+          "records": 607
+        },
+        {
+          "name": "std_k7_s95_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 30,
+          "records": 722
+        },
+        {
+          "name": "std_k7_s96_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 27,
+          "records": 609
+        },
+        {
+          "name": "std_k7_s97_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 26,
+          "records": 572
+        },
+        {
+          "name": "std_k7_s98_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 25,
+          "records": 536
+        },
+        {
+          "name": "std_k7_s99_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 25,
+          "records": 539
+        },
+        {
+          "name": "std_k7_s100_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 35,
+          "records": 884
+        },
+        {
+          "name": "std_k7_s101_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 26,
+          "records": 565
+        },
+        {
+          "name": "std_k7_s102_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 26,
+          "records": 567
+        },
+        {
+          "name": "std_k7_s103_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 25,
+          "records": 532
+        },
+        {
+          "name": "std_k7_s104_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 23,
+          "records": 466
+        },
+        {
+          "name": "std_k7_s105_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 24,
+          "records": 494
+        },
+        {
+          "name": "std_k7_s106_l8",
+          "roots": 7,
+          "flag_order": 8,
+          "dimension": 23,
+          "records": 458
+        }
+      ],
+      "localized_families": [
+        {
+          "name": "K1_lin",
+          "roots": 1,
+          "flag_order": 4,
+          "dimension": 12,
+          "weight_flags": 2,
+          "base_records": 2763,
+          "weighted_records": 33991
+        },
+        {
+          "name": "K1_quad",
+          "roots": 1,
+          "flag_order": 4,
+          "dimension": 12,
+          "weight_flags": 5,
+          "base_records": 2763,
+          "weighted_records": 449328
+        },
+        {
+          "name": "K2_lin",
+          "roots": 2,
+          "flag_order": 5,
+          "dimension": 34,
+          "weight_flags": 3,
+          "base_records": 26090,
+          "weighted_records": 685167
+        },
+        {
+          "name": "I2_lin",
+          "roots": 2,
+          "flag_order": 5,
+          "dimension": 57,
+          "weight_flags": 4,
+          "base_records": 55914,
+          "weighted_records": 1693984
+        },
+        {
+          "name": "K2_quad",
+          "roots": 2,
+          "flag_order": 4,
+          "dimension": 10,
+          "weight_flags": 10,
+          "base_records": 374,
+          "weighted_records": 63005
+        },
+        {
+          "name": "I2_quad",
+          "roots": 2,
+          "flag_order": 4,
+          "dimension": 15,
+          "weight_flags": 15,
+          "base_records": 682,
+          "weighted_records": 146794
+        },
+        {
+          "name": "I3_lin",
+          "roots": 3,
+          "flag_order": 5,
+          "dimension": 50,
+          "weight_flags": 8,
+          "base_records": 5877,
+          "weighted_records": 179259
+        },
+        {
+          "name": "I3_quad",
+          "roots": 3,
+          "flag_order": 5,
+          "dimension": 50,
+          "weight_flags": 50,
+          "base_records": 5877,
+          "weighted_records": 4353069
+        },
+        {
+          "name": "I4_lin",
+          "roots": 4,
+          "flag_order": 6,
+          "dimension": 177,
+          "weight_flags": 16,
+          "base_records": 57173,
+          "weighted_records": 3099070
+        },
+        {
+          "name": "I4_quad",
+          "roots": 4,
+          "flag_order": 5,
+          "dimension": 16,
+          "weight_flags": 177,
+          "base_records": 193,
+          "weighted_records": 112573
+        },
+        {
+          "name": "I5_lin",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 32,
+          "weight_flags": 32,
+          "base_records": 682,
+          "weighted_records": 34428
+        },
+        {
+          "name": "I6_lin",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "weight_flags": 64,
+          "base_records": 2509,
+          "weighted_records": 229824
+        }
+      ],
+      "maximum_block_dimension": 650,
+      "generation_peak_rss_kib": 554204
+    },
+    {
+      "status": "ok",
+      "returncode": 0,
+      "s": 4,
+      "t": 9,
+      "m": 8,
+      "threads": 8,
+      "wall_seconds": 4.063647715996922,
+      "graph_counts": [
+        1,
+        1,
+        2,
+        4,
+        10,
+        29,
+        120,
+        685,
+        6431
+      ],
+      "containment_entries": 342626,
+      "file_bytes": 410687861,
+      "standard_blocks": [
+        {
+          "name": "std_k0_s0_l4",
+          "roots": 0,
+          "flag_order": 4,
+          "dimension": 10,
+          "records": 116811
+        },
+        {
+          "name": "std_k1_s0_l4",
+          "roots": 1,
+          "flag_order": 4,
+          "dimension": 19,
+          "records": 22837
+        },
+        {
+          "name": "std_k2_s0_l5",
+          "roots": 2,
+          "flag_order": 5,
+          "dimension": 113,
+          "records": 1173506
+        },
+        {
+          "name": "std_k2_s1_l5",
+          "roots": 2,
+          "flag_order": 5,
+          "dimension": 104,
+          "records": 968792
+        },
+        {
+          "name": "std_k3_s0_l5",
+          "roots": 3,
+          "flag_order": 5,
+          "dimension": 72,
+          "records": 30248
+        },
+        {
+          "name": "std_k3_s1_l5",
+          "roots": 3,
+          "flag_order": 5,
+          "dimension": 69,
+          "records": 27531
+        },
+        {
+          "name": "std_k3_s2_l5",
+          "roots": 3,
+          "flag_order": 5,
+          "dimension": 67,
+          "records": 25122
+        },
+        {
+          "name": "std_k3_s3_l5",
+          "roots": 3,
+          "flag_order": 5,
+          "dimension": 53,
+          "records": 16457
+        },
+        {
+          "name": "std_k4_s0_l6",
+          "roots": 4,
+          "flag_order": 6,
+          "dimension": 272,
+          "records": 439625
+        },
+        {
+          "name": "std_k4_s1_l6",
+          "roots": 4,
+          "flag_order": 6,
+          "dimension": 262,
+          "records": 400522
+        },
+        {
+          "name": "std_k4_s2_l6",
+          "roots": 4,
+          "flag_order": 6,
+          "dimension": 255,
+          "records": 367679
+        },
+        {
+          "name": "std_k4_s3_l6",
+          "roots": 4,
+          "flag_order": 6,
+          "dimension": 253,
+          "records": 353907
+        },
+        {
+          "name": "std_k4_s4_l6",
+          "roots": 4,
+          "flag_order": 6,
+          "dimension": 250,
+          "records": 338295
+        },
+        {
+          "name": "std_k4_s5_l6",
+          "roots": 4,
+          "flag_order": 6,
+          "dimension": 201,
+          "records": 242441
+        },
+        {
+          "name": "std_k4_s6_l6",
+          "roots": 4,
+          "flag_order": 6,
+          "dimension": 248,
+          "records": 334324
+        },
+        {
+          "name": "std_k4_s7_l6",
+          "roots": 4,
+          "flag_order": 6,
+          "dimension": 197,
+          "records": 228190
+        },
+        {
+          "name": "std_k4_s8_l6",
+          "roots": 4,
+          "flag_order": 6,
+          "dimension": 243,
+          "records": 304624
+        },
+        {
+          "name": "std_k4_s9_l6",
+          "roots": 4,
+          "flag_order": 6,
+          "dimension": 171,
+          "records": 173515
+        },
+        {
+          "name": "std_k5_s0_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 32,
+          "records": 1088
+        },
+        {
+          "name": "std_k5_s1_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 32,
+          "records": 1052
+        },
+        {
+          "name": "std_k5_s2_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 32,
+          "records": 1026
+        },
+        {
+          "name": "std_k5_s3_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 32,
+          "records": 1019
+        },
+        {
+          "name": "std_k5_s4_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 32,
+          "records": 1007
+        },
+        {
+          "name": "std_k5_s5_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 28,
+          "records": 810
+        },
+        {
+          "name": "std_k5_s6_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 32,
+          "records": 1000
+        },
+        {
+          "name": "std_k5_s7_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 32,
+          "records": 995
+        },
+        {
+          "name": "std_k5_s8_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 32,
+          "records": 993
+        },
+        {
+          "name": "std_k5_s9_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 28,
+          "records": 795
+        },
+        {
+          "name": "std_k5_s10_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 32,
+          "records": 981
+        },
+        {
+          "name": "std_k5_s11_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 32,
+          "records": 981
+        },
+        {
+          "name": "std_k5_s12_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 32,
+          "records": 976
+        },
+        {
+          "name": "std_k5_s13_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 28,
+          "records": 785
+        },
+        {
+          "name": "std_k5_s14_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 28,
+          "records": 784
+        },
+        {
+          "name": "std_k5_s15_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 26,
+          "records": 691
+        },
+        {
+          "name": "std_k5_s16_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 28,
+          "records": 780
+        },
+        {
+          "name": "std_k5_s17_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 32,
+          "records": 962
+        },
+        {
+          "name": "std_k5_s18_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 28,
+          "records": 774
+        },
+        {
+          "name": "std_k5_s19_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 32,
+          "records": 957
+        },
+        {
+          "name": "std_k5_s20_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 26,
+          "records": 682
+        },
+        {
+          "name": "std_k5_s21_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 32,
+          "records": 948
+        },
+        {
+          "name": "std_k5_s22_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 26,
+          "records": 676
+        },
+        {
+          "name": "std_k5_s23_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 25,
+          "records": 636
+        },
+        {
+          "name": "std_k5_s24_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 28,
+          "records": 763
+        },
+        {
+          "name": "std_k5_s25_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 25,
+          "records": 630
+        },
+        {
+          "name": "std_k5_s26_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 24,
+          "records": 585
+        },
+        {
+          "name": "std_k5_s27_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 26,
+          "records": 665
+        },
+        {
+          "name": "std_k5_s28_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 23,
+          "records": 536
+        },
+        {
+          "name": "std_k6_s0_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4224
+        },
+        {
+          "name": "std_k6_s1_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4088
+        },
+        {
+          "name": "std_k6_s2_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 3988
+        },
+        {
+          "name": "std_k6_s3_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 3962
+        },
+        {
+          "name": "std_k6_s4_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 3914
+        },
+        {
+          "name": "std_k6_s5_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 56,
+          "records": 3140
+        },
+        {
+          "name": "std_k6_s6_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 3888
+        },
+        {
+          "name": "std_k6_s7_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 3869
+        },
+        {
+          "name": "std_k6_s8_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 3845
+        },
+        {
+          "name": "std_k6_s9_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 3859
+        },
+        {
+          "name": "std_k6_s10_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 56,
+          "records": 3082
+        },
+        {
+          "name": "std_k6_s11_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 3814
+        },
+        {
+          "name": "std_k6_s12_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 3800
+        },
+        {
+          "name": "std_k6_s13_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 3814
+        },
+        {
+          "name": "std_k6_s14_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 3795
+        },
+        {
+          "name": "std_k6_s15_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 3781
+        },
+        {
+          "name": "std_k6_s16_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 56,
+          "records": 3044
+        },
+        {
+          "name": "std_k6_s17_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 3776
+        },
+        {
+          "name": "std_k6_s18_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 3818
+        },
+        {
+          "name": "std_k6_s19_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 56,
+          "records": 3039
+        },
+        {
+          "name": "std_k6_s20_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 3759
+        },
+        {
+          "name": "std_k6_s21_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 52,
+          "records": 2674
+        },
+        {
+          "name": "std_k6_s22_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 56,
+          "records": 3024
+        },
+        {
+          "name": "std_k6_s23_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 3740
+        },
+        {
+          "name": "std_k6_s24_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 3740
+        },
+        {
+          "name": "std_k6_s25_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 3726
+        },
+        {
+          "name": "std_k6_s26_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 56,
+          "records": 3001
+        },
+        {
+          "name": "std_k6_s27_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 56,
+          "records": 2973
+        },
+        {
+          "name": "std_k6_s28_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 3721
+        },
+        {
+          "name": "std_k6_s29_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 56,
+          "records": 2990
+        },
+        {
+          "name": "std_k6_s30_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 3721
+        },
+        {
+          "name": "std_k6_s31_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 3707
+        },
+        {
+          "name": "std_k6_s32_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 3707
+        },
+        {
+          "name": "std_k6_s33_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 56,
+          "records": 3007
+        },
+        {
+          "name": "std_k6_s34_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 52,
+          "records": 2639
+        },
+        {
+          "name": "std_k6_s35_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 56,
+          "records": 2981
+        },
+        {
+          "name": "std_k6_s36_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 3685
+        },
+        {
+          "name": "std_k6_s37_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 3685
+        },
+        {
+          "name": "std_k6_s38_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 3671
+        },
+        {
+          "name": "std_k6_s39_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 52,
+          "records": 2616
+        },
+        {
+          "name": "std_k6_s40_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 56,
+          "records": 2941
+        },
+        {
+          "name": "std_k6_s41_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 50,
+          "records": 2459
+        },
+        {
+          "name": "std_k6_s42_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 56,
+          "records": 2958
+        },
+        {
+          "name": "std_k6_s43_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 56,
+          "records": 2958
+        },
+        {
+          "name": "std_k6_s44_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 56,
+          "records": 2966
+        },
+        {
+          "name": "std_k6_s45_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 3666
+        },
+        {
+          "name": "std_k6_s46_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 56,
+          "records": 2947
+        },
+        {
+          "name": "std_k6_s47_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 3652
+        },
+        {
+          "name": "std_k6_s48_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 56,
+          "records": 2930
+        },
+        {
+          "name": "std_k6_s49_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 52,
+          "records": 2594
+        },
+        {
+          "name": "std_k6_s50_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 3652
+        },
+        {
+          "name": "std_k6_s51_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 3638
+        },
+        {
+          "name": "std_k6_s52_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 49,
+          "records": 2340
+        },
+        {
+          "name": "std_k6_s53_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 52,
+          "records": 2613
+        },
+        {
+          "name": "std_k6_s54_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 50,
+          "records": 2435
+        },
+        {
+          "name": "std_k6_s55_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 52,
+          "records": 2604
+        },
+        {
+          "name": "std_k6_s56_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 3630
+        },
+        {
+          "name": "std_k6_s57_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 52,
+          "records": 2573
+        },
+        {
+          "name": "std_k6_s58_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 50,
+          "records": 2434
+        },
+        {
+          "name": "std_k6_s59_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 48,
+          "records": 2259
+        },
+        {
+          "name": "std_k6_s60_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 52,
+          "records": 2581
+        },
+        {
+          "name": "std_k6_s61_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 56,
+          "records": 2915
+        },
+        {
+          "name": "std_k6_s62_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 52,
+          "records": 2573
+        },
+        {
+          "name": "std_k6_s63_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 52,
+          "records": 2562
+        },
+        {
+          "name": "std_k6_s64_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 50,
+          "records": 2411
+        },
+        {
+          "name": "std_k6_s65_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 56,
+          "records": 2898
+        },
+        {
+          "name": "std_k6_s66_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 52,
+          "records": 2568
+        },
+        {
+          "name": "std_k6_s67_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 56,
+          "records": 2898
+        },
+        {
+          "name": "std_k6_s68_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 3611
+        },
+        {
+          "name": "std_k6_s69_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 3597
+        },
+        {
+          "name": "std_k6_s70_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 56,
+          "records": 2904
+        },
+        {
+          "name": "std_k6_s71_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 52,
+          "records": 2551
+        },
+        {
+          "name": "std_k6_s72_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 56,
+          "records": 2887
+        },
+        {
+          "name": "std_k6_s73_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 3597
+        },
+        {
+          "name": "std_k6_s74_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 49,
+          "records": 2315
+        },
+        {
+          "name": "std_k6_s75_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 50,
+          "records": 2413
+        },
+        {
+          "name": "std_k6_s76_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 3589
+        },
+        {
+          "name": "std_k6_s77_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 48,
+          "records": 2238
+        },
+        {
+          "name": "std_k6_s78_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 48,
+          "records": 2224
+        },
+        {
+          "name": "std_k6_s79_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 52,
+          "records": 2530
+        },
+        {
+          "name": "std_k6_s80_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 47,
+          "records": 2150
+        },
+        {
+          "name": "std_k6_s81_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 50,
+          "records": 2377
+        },
+        {
+          "name": "std_k6_s82_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 52,
+          "records": 2542
+        },
+        {
+          "name": "std_k6_s83_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 56,
+          "records": 2866
+        },
+        {
+          "name": "std_k6_s84_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 46,
+          "records": 2067
+        },
+        {
+          "name": "std_k6_s85_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 52,
+          "records": 2538
+        },
+        {
+          "name": "std_k6_s86_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 48,
+          "records": 2211
+        },
+        {
+          "name": "std_k6_s87_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 52,
+          "records": 2519
+        },
+        {
+          "name": "std_k6_s88_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 50,
+          "records": 2372
+        },
+        {
+          "name": "std_k6_s89_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 52,
+          "records": 2525
+        },
+        {
+          "name": "std_k6_s90_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 56,
+          "records": 2855
+        },
+        {
+          "name": "std_k6_s91_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 3556
+        },
+        {
+          "name": "std_k6_s92_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 46,
+          "records": 2057
+        },
+        {
+          "name": "std_k6_s93_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 49,
+          "records": 2290
+        },
+        {
+          "name": "std_k6_s94_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 52,
+          "records": 2508
+        },
+        {
+          "name": "std_k6_s95_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 49,
+          "records": 2308
+        },
+        {
+          "name": "std_k6_s96_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 46,
+          "records": 2048
+        },
+        {
+          "name": "std_k6_s97_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 52,
+          "records": 2498
+        },
+        {
+          "name": "std_k6_s98_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 46,
+          "records": 2049
+        },
+        {
+          "name": "std_k6_s99_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 46,
+          "records": 2032
+        },
+        {
+          "name": "std_k6_s100_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 45,
+          "records": 1962
+        },
+        {
+          "name": "std_k6_s101_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 44,
+          "records": 1895
+        },
+        {
+          "name": "std_k6_s102_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 48,
+          "records": 2185
+        },
+        {
+          "name": "std_k6_s103_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 50,
+          "records": 2334
+        },
+        {
+          "name": "std_k6_s104_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 52,
+          "records": 2493
+        },
+        {
+          "name": "std_k6_s105_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 3515
+        },
+        {
+          "name": "std_k6_s106_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 44,
+          "records": 1885
+        },
+        {
+          "name": "std_k6_s107_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 46,
+          "records": 2032
+        },
+        {
+          "name": "std_k6_s108_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 48,
+          "records": 2172
+        },
+        {
+          "name": "std_k6_s109_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 49,
+          "records": 2265
+        },
+        {
+          "name": "std_k6_s110_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 44,
+          "records": 1864
+        },
+        {
+          "name": "std_k6_s111_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 46,
+          "records": 2006
+        },
+        {
+          "name": "std_k6_s112_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 50,
+          "records": 2302
+        },
+        {
+          "name": "std_k6_s113_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 42,
+          "records": 1721
+        },
+        {
+          "name": "std_k6_s114_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 43,
+          "records": 1792
+        },
+        {
+          "name": "std_k6_s115_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 43,
+          "records": 1779
+        },
+        {
+          "name": "std_k6_s116_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 44,
+          "records": 1860
+        },
+        {
+          "name": "std_k6_s117_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 43,
+          "records": 1768
+        },
+        {
+          "name": "std_k6_s118_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 40,
+          "records": 1565
+        },
+        {
+          "name": "std_k6_s119_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 37,
+          "records": 1356
+        }
+      ],
+      "localized_families": [
+        {
+          "name": "K1_lin",
+          "roots": 1,
+          "flag_order": 4,
+          "dimension": 19,
+          "weight_flags": 2,
+          "base_records": 22837,
+          "weighted_records": 888315
+        },
+        {
+          "name": "K1_quad",
+          "roots": 1,
+          "flag_order": 3,
+          "dimension": 6,
+          "weight_flags": 6,
+          "base_records": 206,
+          "weighted_records": 43617
+        },
+        {
+          "name": "K2_lin",
+          "roots": 2,
+          "flag_order": 4,
+          "dimension": 19,
+          "weight_flags": 4,
+          "base_records": 2014,
+          "weighted_records": 69145
+        },
+        {
+          "name": "I2_lin",
+          "roots": 2,
+          "flag_order": 4,
+          "dimension": 20,
+          "weight_flags": 4,
+          "base_records": 2270,
+          "weighted_records": 80000
+        },
+        {
+          "name": "K2_quad",
+          "roots": 2,
+          "flag_order": 4,
+          "dimension": 19,
+          "weight_flags": 19,
+          "base_records": 2014,
+          "weighted_records": 2738169
+        },
+        {
+          "name": "I2_quad",
+          "roots": 2,
+          "flag_order": 4,
+          "dimension": 20,
+          "weight_flags": 20,
+          "base_records": 2270,
+          "weighted_records": 3298739
+        },
+        {
+          "name": "K3_lin",
+          "roots": 3,
+          "flag_order": 5,
+          "dimension": 53,
+          "weight_flags": 7,
+          "base_records": 16457,
+          "weighted_records": 1219324
+        },
+        {
+          "name": "I3_lin",
+          "roots": 3,
+          "flag_order": 5,
+          "dimension": 72,
+          "weight_flags": 8,
+          "base_records": 30248,
+          "weighted_records": 2574641
+        },
+        {
+          "name": "K3_quad",
+          "roots": 3,
+          "flag_order": 4,
+          "dimension": 7,
+          "weight_flags": 53,
+          "base_records": 60,
+          "weighted_records": 30921
+        },
+        {
+          "name": "I3_quad",
+          "roots": 3,
+          "flag_order": 4,
+          "dimension": 8,
+          "weight_flags": 72,
+          "base_records": 80,
+          "weighted_records": 56258
+        },
+        {
+          "name": "I4_lin",
+          "roots": 4,
+          "flag_order": 5,
+          "dimension": 16,
+          "weight_flags": 16,
+          "base_records": 288,
+          "weighted_records": 15293
+        },
+        {
+          "name": "I4_quad",
+          "roots": 4,
+          "flag_order": 5,
+          "dimension": 16,
+          "weight_flags": 272,
+          "base_records": 288,
+          "weighted_records": 841723
+        },
+        {
+          "name": "I5_lin",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 32,
+          "weight_flags": 32,
+          "base_records": 1088,
+          "weighted_records": 117405
+        }
+      ],
+      "maximum_block_dimension": 272,
+      "generation_peak_rss_kib": 588204
+    },
+    {
+      "status": "ok",
+      "returncode": 0,
+      "s": 5,
+      "t": 7,
+      "m": 8,
+      "threads": 8,
+      "wall_seconds": 7.9053352090013504,
+      "graph_counts": [
+        1,
+        1,
+        2,
+        4,
+        11,
+        33,
+        150,
+        985,
+        11408
+      ],
+      "containment_entries": 618090,
+      "file_bytes": 723157715,
+      "standard_blocks": [
+        {
+          "name": "std_k0_s0_l4",
+          "roots": 0,
+          "flag_order": 4,
+          "dimension": 11,
+          "records": 203699
+        },
+        {
+          "name": "std_k1_s0_l4",
+          "roots": 1,
+          "flag_order": 4,
+          "dimension": 20,
+          "records": 31871
+        },
+        {
+          "name": "std_k2_s0_l5",
+          "roots": 2,
+          "flag_order": 5,
+          "dimension": 120,
+          "records": 1888194
+        },
+        {
+          "name": "std_k2_s1_l5",
+          "roots": 2,
+          "flag_order": 5,
+          "dimension": 119,
+          "records": 1843595
+        },
+        {
+          "name": "std_k3_s0_l5",
+          "roots": 3,
+          "flag_order": 5,
+          "dimension": 72,
+          "records": 35255
+        },
+        {
+          "name": "std_k3_s1_l5",
+          "roots": 3,
+          "flag_order": 5,
+          "dimension": 72,
+          "records": 35897
+        },
+        {
+          "name": "std_k3_s2_l5",
+          "roots": 3,
+          "flag_order": 5,
+          "dimension": 72,
+          "records": 35667
+        },
+        {
+          "name": "std_k3_s3_l5",
+          "roots": 3,
+          "flag_order": 5,
+          "dimension": 71,
+          "records": 33337
+        },
+        {
+          "name": "std_k4_s0_l6",
+          "roots": 4,
+          "flag_order": 6,
+          "dimension": 272,
+          "records": 529628
+        },
+        {
+          "name": "std_k4_s1_l6",
+          "roots": 4,
+          "flag_order": 6,
+          "dimension": 272,
+          "records": 540988
+        },
+        {
+          "name": "std_k4_s2_l6",
+          "roots": 4,
+          "flag_order": 6,
+          "dimension": 272,
+          "records": 542241
+        },
+        {
+          "name": "std_k4_s3_l6",
+          "roots": 4,
+          "flag_order": 6,
+          "dimension": 272,
+          "records": 534973
+        },
+        {
+          "name": "std_k4_s4_l6",
+          "roots": 4,
+          "flag_order": 6,
+          "dimension": 272,
+          "records": 533307
+        },
+        {
+          "name": "std_k4_s5_l6",
+          "roots": 4,
+          "flag_order": 6,
+          "dimension": 269,
+          "records": 514610
+        },
+        {
+          "name": "std_k4_s6_l6",
+          "roots": 4,
+          "flag_order": 6,
+          "dimension": 272,
+          "records": 540693
+        },
+        {
+          "name": "std_k4_s7_l6",
+          "roots": 4,
+          "flag_order": 6,
+          "dimension": 269,
+          "records": 518021
+        },
+        {
+          "name": "std_k4_s8_l6",
+          "roots": 4,
+          "flag_order": 6,
+          "dimension": 272,
+          "records": 529343
+        },
+        {
+          "name": "std_k4_s9_l6",
+          "roots": 4,
+          "flag_order": 6,
+          "dimension": 267,
+          "records": 498039
+        },
+        {
+          "name": "std_k4_s10_l6",
+          "roots": 4,
+          "flag_order": 6,
+          "dimension": 236,
+          "records": 385675
+        },
+        {
+          "name": "std_k5_s0_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 32,
+          "records": 1087
+        },
+        {
+          "name": "std_k5_s1_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 32,
+          "records": 1088
+        },
+        {
+          "name": "std_k5_s2_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 32,
+          "records": 1088
+        },
+        {
+          "name": "std_k5_s3_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 32,
+          "records": 1088
+        },
+        {
+          "name": "std_k5_s4_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 32,
+          "records": 1088
+        },
+        {
+          "name": "std_k5_s5_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 32,
+          "records": 1078
+        },
+        {
+          "name": "std_k5_s6_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 32,
+          "records": 1088
+        },
+        {
+          "name": "std_k5_s7_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 32,
+          "records": 1088
+        },
+        {
+          "name": "std_k5_s8_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 32,
+          "records": 1088
+        },
+        {
+          "name": "std_k5_s9_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 32,
+          "records": 1078
+        },
+        {
+          "name": "std_k5_s10_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 32,
+          "records": 1088
+        },
+        {
+          "name": "std_k5_s11_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 32,
+          "records": 1088
+        },
+        {
+          "name": "std_k5_s12_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 32,
+          "records": 1088
+        },
+        {
+          "name": "std_k5_s13_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 32,
+          "records": 1078
+        },
+        {
+          "name": "std_k5_s14_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 32,
+          "records": 1078
+        },
+        {
+          "name": "std_k5_s15_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 32,
+          "records": 1071
+        },
+        {
+          "name": "std_k5_s16_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 32,
+          "records": 1078
+        },
+        {
+          "name": "std_k5_s17_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 32,
+          "records": 1088
+        },
+        {
+          "name": "std_k5_s18_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 32,
+          "records": 1078
+        },
+        {
+          "name": "std_k5_s19_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 32,
+          "records": 1088
+        },
+        {
+          "name": "std_k5_s20_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 32,
+          "records": 1071
+        },
+        {
+          "name": "std_k5_s21_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 32,
+          "records": 1088
+        },
+        {
+          "name": "std_k5_s22_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 30,
+          "records": 948
+        },
+        {
+          "name": "std_k5_s23_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 32,
+          "records": 1071
+        },
+        {
+          "name": "std_k5_s24_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 32,
+          "records": 1069
+        },
+        {
+          "name": "std_k5_s25_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 32,
+          "records": 1078
+        },
+        {
+          "name": "std_k5_s26_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 32,
+          "records": 1066
+        },
+        {
+          "name": "std_k5_s27_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 30,
+          "records": 948
+        },
+        {
+          "name": "std_k5_s28_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 32,
+          "records": 1064
+        },
+        {
+          "name": "std_k5_s29_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 32,
+          "records": 1071
+        },
+        {
+          "name": "std_k5_s30_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 30,
+          "records": 944
+        },
+        {
+          "name": "std_k5_s31_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 32,
+          "records": 1059
+        },
+        {
+          "name": "std_k5_s32_l6",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 29,
+          "records": 883
+        },
+        {
+          "name": "std_k6_s0_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 63,
+          "records": 4089
+        },
+        {
+          "name": "std_k6_s1_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4219
+        },
+        {
+          "name": "std_k6_s2_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4221
+        },
+        {
+          "name": "std_k6_s3_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4224
+        },
+        {
+          "name": "std_k6_s4_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4221
+        },
+        {
+          "name": "std_k6_s5_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4188
+        },
+        {
+          "name": "std_k6_s6_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4224
+        },
+        {
+          "name": "std_k6_s7_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4224
+        },
+        {
+          "name": "std_k6_s8_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4224
+        },
+        {
+          "name": "std_k6_s9_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4221
+        },
+        {
+          "name": "std_k6_s10_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4188
+        },
+        {
+          "name": "std_k6_s11_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4224
+        },
+        {
+          "name": "std_k6_s12_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4224
+        },
+        {
+          "name": "std_k6_s13_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4224
+        },
+        {
+          "name": "std_k6_s14_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4224
+        },
+        {
+          "name": "std_k6_s15_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4224
+        },
+        {
+          "name": "std_k6_s16_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4188
+        },
+        {
+          "name": "std_k6_s17_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4224
+        },
+        {
+          "name": "std_k6_s18_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4221
+        },
+        {
+          "name": "std_k6_s19_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4188
+        },
+        {
+          "name": "std_k6_s20_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4224
+        },
+        {
+          "name": "std_k6_s21_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4162
+        },
+        {
+          "name": "std_k6_s22_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4188
+        },
+        {
+          "name": "std_k6_s23_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4224
+        },
+        {
+          "name": "std_k6_s24_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4224
+        },
+        {
+          "name": "std_k6_s25_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4224
+        },
+        {
+          "name": "std_k6_s26_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4188
+        },
+        {
+          "name": "std_k6_s27_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4188
+        },
+        {
+          "name": "std_k6_s28_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4224
+        },
+        {
+          "name": "std_k6_s29_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4188
+        },
+        {
+          "name": "std_k6_s30_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4224
+        },
+        {
+          "name": "std_k6_s31_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4224
+        },
+        {
+          "name": "std_k6_s32_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4224
+        },
+        {
+          "name": "std_k6_s33_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4188
+        },
+        {
+          "name": "std_k6_s34_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4162
+        },
+        {
+          "name": "std_k6_s35_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4188
+        },
+        {
+          "name": "std_k6_s36_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4224
+        },
+        {
+          "name": "std_k6_s37_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4224
+        },
+        {
+          "name": "std_k6_s38_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4224
+        },
+        {
+          "name": "std_k6_s39_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 60,
+          "records": 3680
+        },
+        {
+          "name": "std_k6_s40_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4162
+        },
+        {
+          "name": "std_k6_s41_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4188
+        },
+        {
+          "name": "std_k6_s42_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4155
+        },
+        {
+          "name": "std_k6_s43_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4188
+        },
+        {
+          "name": "std_k6_s44_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4188
+        },
+        {
+          "name": "std_k6_s45_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4188
+        },
+        {
+          "name": "std_k6_s46_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4224
+        },
+        {
+          "name": "std_k6_s47_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4188
+        },
+        {
+          "name": "std_k6_s48_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4224
+        },
+        {
+          "name": "std_k6_s49_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4188
+        },
+        {
+          "name": "std_k6_s50_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4162
+        },
+        {
+          "name": "std_k6_s51_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4224
+        },
+        {
+          "name": "std_k6_s52_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4224
+        },
+        {
+          "name": "std_k6_s53_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4153
+        },
+        {
+          "name": "std_k6_s54_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4162
+        },
+        {
+          "name": "std_k6_s55_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4143
+        },
+        {
+          "name": "std_k6_s56_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4162
+        },
+        {
+          "name": "std_k6_s57_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4224
+        },
+        {
+          "name": "std_k6_s58_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 60,
+          "records": 3680
+        },
+        {
+          "name": "std_k6_s59_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4162
+        },
+        {
+          "name": "std_k6_s60_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4155
+        },
+        {
+          "name": "std_k6_s61_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4136
+        },
+        {
+          "name": "std_k6_s62_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4162
+        },
+        {
+          "name": "std_k6_s63_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4188
+        },
+        {
+          "name": "std_k6_s64_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4162
+        },
+        {
+          "name": "std_k6_s65_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4162
+        },
+        {
+          "name": "std_k6_s66_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4155
+        },
+        {
+          "name": "std_k6_s67_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4188
+        },
+        {
+          "name": "std_k6_s68_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4162
+        },
+        {
+          "name": "std_k6_s69_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4188
+        },
+        {
+          "name": "std_k6_s70_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4224
+        },
+        {
+          "name": "std_k6_s71_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4224
+        },
+        {
+          "name": "std_k6_s72_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4188
+        },
+        {
+          "name": "std_k6_s73_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4162
+        },
+        {
+          "name": "std_k6_s74_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4188
+        },
+        {
+          "name": "std_k6_s75_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4224
+        },
+        {
+          "name": "std_k6_s76_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 60,
+          "records": 3680
+        },
+        {
+          "name": "std_k6_s77_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4153
+        },
+        {
+          "name": "std_k6_s78_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4143
+        },
+        {
+          "name": "std_k6_s79_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4224
+        },
+        {
+          "name": "std_k6_s80_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 60,
+          "records": 3680
+        },
+        {
+          "name": "std_k6_s81_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4136
+        },
+        {
+          "name": "std_k6_s82_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 60,
+          "records": 3665
+        },
+        {
+          "name": "std_k6_s83_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 60,
+          "records": 3680
+        },
+        {
+          "name": "std_k6_s84_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4136
+        },
+        {
+          "name": "std_k6_s85_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4162
+        },
+        {
+          "name": "std_k6_s86_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4131
+        },
+        {
+          "name": "std_k6_s87_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4143
+        },
+        {
+          "name": "std_k6_s88_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4162
+        },
+        {
+          "name": "std_k6_s89_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4188
+        },
+        {
+          "name": "std_k6_s90_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4117
+        },
+        {
+          "name": "std_k6_s91_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4162
+        },
+        {
+          "name": "std_k6_s92_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4136
+        },
+        {
+          "name": "std_k6_s93_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4162
+        },
+        {
+          "name": "std_k6_s94_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4155
+        },
+        {
+          "name": "std_k6_s95_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4162
+        },
+        {
+          "name": "std_k6_s96_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4188
+        },
+        {
+          "name": "std_k6_s97_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4224
+        },
+        {
+          "name": "std_k6_s98_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 60,
+          "records": 3680
+        },
+        {
+          "name": "std_k6_s99_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4129
+        },
+        {
+          "name": "std_k6_s100_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4153
+        },
+        {
+          "name": "std_k6_s101_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4162
+        },
+        {
+          "name": "std_k6_s102_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4129
+        },
+        {
+          "name": "std_k6_s103_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 60,
+          "records": 3665
+        },
+        {
+          "name": "std_k6_s104_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4117
+        },
+        {
+          "name": "std_k6_s105_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4162
+        },
+        {
+          "name": "std_k6_s106_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4117
+        },
+        {
+          "name": "std_k6_s107_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 58,
+          "records": 3426
+        },
+        {
+          "name": "std_k6_s108_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 60,
+          "records": 3665
+        },
+        {
+          "name": "std_k6_s109_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4117
+        },
+        {
+          "name": "std_k6_s110_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4112
+        },
+        {
+          "name": "std_k6_s111_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4110
+        },
+        {
+          "name": "std_k6_s112_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4136
+        },
+        {
+          "name": "std_k6_s113_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4143
+        },
+        {
+          "name": "std_k6_s114_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4162
+        },
+        {
+          "name": "std_k6_s115_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4224
+        },
+        {
+          "name": "std_k6_s116_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 60,
+          "records": 3665
+        },
+        {
+          "name": "std_k6_s117_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 60,
+          "records": 3655
+        },
+        {
+          "name": "std_k6_s118_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4110
+        },
+        {
+          "name": "std_k6_s119_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4129
+        },
+        {
+          "name": "std_k6_s120_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 60,
+          "records": 3680
+        },
+        {
+          "name": "std_k6_s121_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4136
+        },
+        {
+          "name": "std_k6_s122_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4153
+        },
+        {
+          "name": "std_k6_s123_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 60,
+          "records": 3654
+        },
+        {
+          "name": "std_k6_s124_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 58,
+          "records": 3426
+        },
+        {
+          "name": "std_k6_s125_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 60,
+          "records": 3650
+        },
+        {
+          "name": "std_k6_s126_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4098
+        },
+        {
+          "name": "std_k6_s127_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4117
+        },
+        {
+          "name": "std_k6_s128_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4143
+        },
+        {
+          "name": "std_k6_s129_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 58,
+          "records": 3426
+        },
+        {
+          "name": "std_k6_s130_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 60,
+          "records": 3644
+        },
+        {
+          "name": "std_k6_s131_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 60,
+          "records": 3650
+        },
+        {
+          "name": "std_k6_s132_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4091
+        },
+        {
+          "name": "std_k6_s133_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 60,
+          "records": 3665
+        },
+        {
+          "name": "std_k6_s134_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4105
+        },
+        {
+          "name": "std_k6_s135_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4093
+        },
+        {
+          "name": "std_k6_s136_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4110
+        },
+        {
+          "name": "std_k6_s137_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 58,
+          "records": 3417
+        },
+        {
+          "name": "std_k6_s138_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4084
+        },
+        {
+          "name": "std_k6_s139_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 58,
+          "records": 3411
+        },
+        {
+          "name": "std_k6_s140_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 58,
+          "records": 3426
+        },
+        {
+          "name": "std_k6_s141_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 57,
+          "records": 3305
+        },
+        {
+          "name": "std_k6_s142_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 60,
+          "records": 3633
+        },
+        {
+          "name": "std_k6_s143_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4072
+        },
+        {
+          "name": "std_k6_s144_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 60,
+          "records": 3650
+        },
+        {
+          "name": "std_k6_s145_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 57,
+          "records": 3296
+        },
+        {
+          "name": "std_k6_s146_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 56,
+          "records": 3185
+        },
+        {
+          "name": "std_k6_s147_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 58,
+          "records": 3400
+        },
+        {
+          "name": "std_k6_s148_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 64,
+          "records": 4039
+        },
+        {
+          "name": "std_k6_s149_l7",
+          "roots": 6,
+          "flag_order": 7,
+          "dimension": 55,
+          "records": 3067
+        }
+      ],
+      "localized_families": [
+        {
+          "name": "K1_lin",
+          "roots": 1,
+          "flag_order": 4,
+          "dimension": 20,
+          "weight_flags": 2,
+          "base_records": 31871,
+          "weighted_records": 1561292
+        },
+        {
+          "name": "K1_quad",
+          "roots": 1,
+          "flag_order": 3,
+          "dimension": 6,
+          "weight_flags": 6,
+          "base_records": 222,
+          "weighted_records": 59851
+        },
+        {
+          "name": "K2_lin",
+          "roots": 2,
+          "flag_order": 4,
+          "dimension": 20,
+          "weight_flags": 4,
+          "base_records": 2529,
+          "weighted_records": 101334
+        },
+        {
+          "name": "I2_lin",
+          "roots": 2,
+          "flag_order": 4,
+          "dimension": 20,
+          "weight_flags": 4,
+          "base_records": 2551,
+          "weighted_records": 102571
+        },
+        {
+          "name": "K2_quad",
+          "roots": 2,
+          "flag_order": 4,
+          "dimension": 20,
+          "weight_flags": 20,
+          "base_records": 2529,
+          "weighted_records": 5147112
+        },
+        {
+          "name": "I2_quad",
+          "roots": 2,
+          "flag_order": 4,
+          "dimension": 20,
+          "weight_flags": 20,
+          "base_records": 2551,
+          "weighted_records": 5242573
+        },
+        {
+          "name": "K3_lin",
+          "roots": 3,
+          "flag_order": 5,
+          "dimension": 71,
+          "weight_flags": 8,
+          "base_records": 33337,
+          "weighted_records": 3303843
+        },
+        {
+          "name": "I3_lin",
+          "roots": 3,
+          "flag_order": 5,
+          "dimension": 72,
+          "weight_flags": 8,
+          "base_records": 35255,
+          "weighted_records": 3574320
+        },
+        {
+          "name": "K3_quad",
+          "roots": 3,
+          "flag_order": 4,
+          "dimension": 8,
+          "weight_flags": 71,
+          "base_records": 79,
+          "weighted_records": 62128
+        },
+        {
+          "name": "I3_quad",
+          "roots": 3,
+          "flag_order": 4,
+          "dimension": 8,
+          "weight_flags": 72,
+          "base_records": 80,
+          "weighted_records": 65391
+        },
+        {
+          "name": "K4_lin",
+          "roots": 4,
+          "flag_order": 5,
+          "dimension": 15,
+          "weight_flags": 15,
+          "base_records": 251,
+          "weighted_records": 12983
+        },
+        {
+          "name": "I4_lin",
+          "roots": 4,
+          "flag_order": 5,
+          "dimension": 16,
+          "weight_flags": 16,
+          "base_records": 288,
+          "weighted_records": 16227
+        },
+        {
+          "name": "K4_quad",
+          "roots": 4,
+          "flag_order": 5,
+          "dimension": 15,
+          "weight_flags": 236,
+          "base_records": 251,
+          "weighted_records": 741262
+        },
+        {
+          "name": "I4_quad",
+          "roots": 4,
+          "flag_order": 5,
+          "dimension": 16,
+          "weight_flags": 272,
+          "base_records": 288,
+          "weighted_records": 1011703
+        },
+        {
+          "name": "I5_lin",
+          "roots": 5,
+          "flag_order": 6,
+          "dimension": 32,
+          "weight_flags": 32,
+          "base_records": 1087,
+          "weighted_records": 125571
+        }
+      ],
+      "maximum_block_dimension": 272,
+      "generation_peak_rss_kib": 965704
+    }
+  ],
+  "exact_fixed_dual_test": {
+    "experiment": "Reuse fixed exact dual multipliers and PSD matrices; regenerate coefficients",
+    "upstream_commit": "fe0bf16760a377128a11cc3dca80ce2e9abc2d4c",
+    "elapsed_seconds": 4.622851891999744,
+    "results": [
+      {
+        "n": 108,
+        "assumed_R3_16_upper": 98,
+        "exact_gap": "5929137885587677274071/14456519179502400000000000000",
+        "display_gap": 4.101359263573267e-07,
+        "contradiction": true,
+        "variables": 902,
+        "used_psd_blocks": 117
+      },
+      {
+        "n": 107,
+        "assumed_R3_16_upper": 97,
+        "exact_gap": "-50490555418302995413055009/144345786200000000000000000",
+        "display_gap": -0.3497889113877229,
+        "contradiction": false,
+        "variables": 902,
+        "used_psd_blocks": 117
+      }
+    ]
+  },
+  "numerical_screening": [
+    {
+      "n": 108,
+      "model": "LP outer approximation using 117 fixed exact PSD witnesses",
+      "status": "Infeasible",
+      "solver_seconds": 0.86,
+      "solver": "COPT 8.0.7, CPU, 8 threads",
+      "numerical_only": true
+    },
+    {
+      "n": 107,
+      "model": "LP outer approximation using 117 fixed exact PSD witnesses",
+      "status": "Optimal",
+      "solver_seconds": 0.9,
+      "solver": "COPT 8.0.7, CPU, 8 threads",
+      "numerical_only": true
+    }
+  ],
+  "interpretation": "The exact original n108 witness is reproduced. At n107 the unchanged multipliers fail; the LP with 117 fixed PSD directions is numerically feasible. Neither result settles feasibility of the full m8/m9 SDP or existence of a Ramsey graph.",
+  "sources": [
+    "https://arxiv.org/html/1410.1843v1",
+    "https://www.combinatorics.org/ds1"
+  ]
+}

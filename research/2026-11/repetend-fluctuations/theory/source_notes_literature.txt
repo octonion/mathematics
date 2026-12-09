@@ -1,0 +1,180 @@
+REPETEND FLUCTUATIONS: VERIFIED SOURCES AND CONDITIONAL DEDUCTIONS
+Research date: 2026-11-19
+
+1. Directly verified primary references
+
+[HL] Ayesha Hussain and Youness Lamzouri, The limiting distribution of Legendre
+paths, Journal de l'Ecole polytechnique -- Mathematiques 11 (2024), 589-611.
+https://doi.org/10.5802/jep.260
+https://arxiv.org/html/2304.13025v2
+Theorem 1.1 gives convergence in C[0,1] of interpolated normalized quadratic
+character paths over primes in [Q,2Q]. Section 3.2 gives an alternative proof
+using finite joint Fourier coefficient distributions and tightness.
+
+[HKMS] Su Hu, Min-Soo Kim, Pieter Moree and Min Sha, Irregular primes with
+respect to Genocchi numbers and Artin's primitive root conjecture,
+arXiv:1809.08431v2 (2019).
+https://arxiv.org/html/1809.08431v2
+Theorem 3.1 treats exact residual index simultaneously with a prescribed
+arithmetic progression. Write P(g,t,d,a)={p: p=1 mod t, p=a mod d,
+ord_p(g)=(p-1)/t}. Its predicted density is
+  delta(g,t,d,a)=sum_{n>=1} mu(n)c_a(nt)/[Q(zeta_d,zeta_nt,g^(1/(nt))):Q].
+Here c_a(m) is the indicator that the cyclotomic automorphism a fixes
+Q(zeta_d) intersect Q(zeta_m,g^(1/m)). Under RH for the displayed fields,
+with squarefree n, the counting function is
+  delta(g,t,d,a) x/log x + O_{g,t,d}(x log log x / log^2 x).
+
+[MS] Pieter Moree and Min Sha, Primes in arithmetic progressions and
+nonprimitive roots, Bulletin of the Australian Mathematical Society 100
+(2019), 388-394. https://doi.org/10.1017/S0004972719000443
+https://archive.mpim-bonn.mpg.de/id/eprint/664/1/preprint_2019_7.pdf
+Section 1.1 explicitly cites [HKMS, Theorem 3.1] for the progression/index
+density theorem, and distinguishes it from just primitive-root densities.
+
+[M] Pieter Moree, Near-primitive roots, Functiones et Approximatio Commentarii
+Mathematici 48.1 (2013), 133-145. https://arxiv.org/abs/1112.5090
+Explicit fixed residual-index densities under GRH, rational multiples of
+Artin's constant A.
+
+[LMS] H.W. Lenstra Jr., Pieter Moree and Peter Stevenhagen, Character sums for
+primitive root densities, Mathematical Proceedings of the Cambridge
+Philosophical Society 157 (2014), 489-511.
+https://arxiv.org/abs/1112.4816
+The local-factor/entanglement framework must be respected when imposing
+near-primitive-root conditions on random arithmetic coefficients.
+
+[G] Kurt Girstmair, On the decimal and octal digits of 1/p,
+arXiv:2510.07873v6, 27 April 2026.
+https://arxiv.org/html/2510.07873v6
+Version of record identified in the preprint:
+https://doi.org/10.1007/s00013-026-02252-z (Archiv der Mathematik).
+Theorem 1 gives exact digit frequencies for index-2 primes p=3 mod 4,
+in terms of h(-p), h(-5p). It is NOT a horizontal limiting-law theorem.
+Its Remark 3 gives the GRH density A/2 of index-2 primes p=3 mod 4.
+
+[KP] Par Kurlberg and Carl Pomerance, On the period of the linear
+congruential and power generators, Acta Arithmetica 119 (2005), 149-169.
+https://doi.org/10.4064/aa119-2-2
+https://arxiv.org/abs/math/0405120
+Readable author PDF: https://math.dartmouth.edu/~carlp/PDF/par11.pdf
+Theorem 1(1) states that ord*(e,n)>=n^(1/2+epsilon(n)) for all but o(x)
+integers n<=x, where epsilon tends to zero arbitrarily slowly.
+ord*(e,n) means the order after removing from n all primes dividing e.
+
+[DR] Alexander Dunn and Maksym Radziwill, Bias in cubic Gauss sums:
+Patterson's conjecture, Annals of Mathematics 200 (2024).
+https://annals.math.princeton.edu/2024/200-3/p03
+The published result proves, under GRH, the cubic-Gauss-sum secondary bias
+of size X^(5/6)/log X. The average normalized bias therefore decays only
+as X^(-1/6). This warns against interpreting nonzero empirical means at
+index 3 as permanent limiting means. A later preprint claiming removal
+of GRH is unnecessary for this caution and has not been audited here.
+
+2. Conditional index-2 limit deduced from established theorems
+
+This argument is a deduction recorded here, not an assertion that the exact
+corollary was explicitly stated in one of the references.
+
+Let P be index-2 primes for base 10, possibly restricted to a fixed
+admissible residue r modulo 40. Assume the GRH hypotheses of [HKMS] for
+every fixed arithmetic progression required below. Then P has positive
+prime density alpha. Let f_p be the normalized interpolated Legendre path.
+
+(i) By [HL], the laws of f_p over all primes Q<=p<=2Q are tight in C[0,1].
+The conditional probabilities over P are at most (2/alpha) times the
+unconditioned probabilities for all sufficiently large Q. Thus the
+conditional laws are tight.
+
+(ii) For every fixed nonzero integer h, [HL, section 3.2] gives
+  FT_p(h)=epsilon_p chi_p(-h)/(2 pi i h)+O_h(p^(-1/2)),
+where epsilon_p is 1 or i according as p=1 or 3 mod 4. A fixed finite
+collection of chi_p(h)'s is determined by p modulo a fixed integer.
+[HKMS, Theorem 3.1] therefore gives every finite joint conditional
+Fourier-coefficient limit.
+
+(iii) Any subsequential path limit has the same joint law of every
+nonzero Fourier coefficient. These coefficients separate continuous
+functions vanishing at zero: a continuous function with all its nonzero
+Fourier coefficients zero is constant, and its zero value at the origin
+fixes that constant. The coefficient maps are continuous and generate
+a separating Borel family on this separable space. Hence all subsequential
+limits coincide. The conditional path laws converge.
+
+(iv) Exact character orthogonality gives, for an interval I=[u,v) and t=(p-1)/2,
+  (N_p(I)-t|I|)/sqrt(t) = (f_p(v)-f_p(u))/sqrt(2)+o(1).
+Consequently every fixed collection of digit-block fluctuations has a
+joint conditional limit, by continuous evaluation of paths.
+
+This establishes a conditional existence result for index 2, including
+all fixed block lengths. Unconditional existence requires the relevant
+near-primitive-root progression asymptotics; a mere positive lower density
+for primitive roots does not supply them.
+
+3. Why conditioning changes the random Fourier model
+
+The standard [HL] model has independent fair signs X_q at primes q. Exact
+index 2 excludes every odd q from the residual index. For q not dividing 10,
+this locally discounts p=1 mod q by 1-1/q, while other nonzero residues
+have weight 1. Thus the local quadratic-sign bias is
+  E[(q*/p) | index 2] = -1/(q(q-1)-1),
+where q*=(-1)^((q-1)/2)q. For a fixed parity epsilon=(−1/p), equivalently
+  E[X_q] = -epsilon^((q-1)/2)/(q(q-1)-1), q!=2,5.
+The q=3 bias has magnitude 1/5, too large to omit. Values at 2 and 5 are
+fixed by the admissible mod-40 class. One must verify local independence
+and entanglement through [LMS]/[HKMS], rather than assume all signs fair.
+
+The biases above are summable over q. When the local product description
+is valid, its Radon--Nikodym density relative to fair signs is the uniformly
+convergent product prod_q(1+E[X_q]X_q), bounded above and below. Thus almost
+sure continuity/convergence of the [HL] Fourier series transfers.
+
+4. Density-one block uniformity for integer denominators: audit
+
+The elementary composite-modulus argument is valid. For H a subgroup of
+(Z/qZ)^*, |H|=t, any unit a, and integer h, character orthogonality together
+with the general Gauss-sum estimate gives
+  |sum_{r in aH} exp(2 pi i h r/q)| <= sqrt(q gcd(q,h)).
+There is no missing divisor-count factor. For gcd(h,q)=1, an imprimitive
+character Gauss sum has magnitude at most sqrt(q). In general, reduce the
+additive modulus to q/gcd(h,q); the multiplicity of lifts is at most
+gcd(h,q), yielding the displayed estimate.
+
+Erdos--Turan implies for any integer cutoff L>=1,
+  D(aH/q) <= C(1/L + (sqrt(q)/t) sum_{h<=L}sqrt(gcd(q,h))/h)
+           <= C'(1/L + (sqrt(q)/t)sqrt(L)).
+Optimizing gives
+  D(aH/q) << (sqrt(q)/t)^(2/3), when t>=sqrt(q).
+
+For general n=2^a5^b q, (q,10)=1, the periodic tail of 1/n is c/q for
+some UNIT c modulo q. It is a coset c<10>, not necessarily the same cycle
+as 1/q. The discrepancy estimate is uniform in c. [KP] supplies
+  t=ord*(10,n)>=n^(1/2+epsilon(n))
+on a density-one set, and q<=n. Hence D tends to zero there. Each fixed
+decimal block is one interval, proving density-one asymptotic block
+uniformity unconditionally. No Bourgain theorem is needed for this claim.
+
+Do not repeat the earlier claim of fixed-power discrepancy for almost all
+composite denominators without separately verifying its stronger hypotheses.
+
+5. Literature scope and limits
+
+No exact general-integer full-repetend digit-count fluctuation CLT or
+horizontal limit-law conjecture was found in the targeted search. This
+is a limited literature-search finding, not a theorem of nonexistence.
+Results for short moving character sums, random numerators, or internal
+digit variance concern different probability spaces. The prime-index
+mixture must not be transferred to all integers without new arguments.
+
+Other Girstmair items verified at metadata/abstract level only (full text
+could not be retrieved in this audit):
+  arXiv:2606.04512, Digit frequencies and class numbers.
+  arXiv:2606.29930, Mean values and variances of the digits of 1/p.
+  arXiv:2607.13663, The mean value of the digits of 1/p.
+
+Related block-occurrence literature, a different question:
+Igor E. Shparlinski and Wolfgang Steiner, On digit patterns in expansions
+of rational numbers with prime denominator, Quarterly Journal of
+Mathematics 64.4 (2013), 1231ff.; arXiv:1205.5673. Published abstract improves
+the preprint's exponent. Avoid quoting a numerical exponent without naming
+the version. These results establish occurrence of growing-length blocks,
+not a digit-count fluctuation limit law.

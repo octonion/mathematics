@@ -1,0 +1,13 @@
+Denominator integral: pieces=[15, 9/4, 9/2], sum=87/4
+Rank integral: pieces=[45/4, 12], sum=93/4
+Gap=3/2; existing-density threshold=2/31
+Sharp density-loss envelope=3*delta*(81*delta - 112)/(4*(delta - 2)); gap equation root=19/27 - 5*sqrt(13)/27
+Bernoulli cube congruence at every prime 7<=p<300 PASS
+m=2, anchor=5: parity, reflection, cubic blocks and 48 oriented moments PASS
+Seed q=59, m=2, anchor=5, c=30: E-rank=O-rank=Gram-rank=4; nodes=[6, 7, 8, 9]
+m=2: 464 exact modular shifted-Gram entries PASS; seeds=[59]
+m=4, anchor=10: parity, reflection, cubic blocks and 192 oriented moments PASS
+Seed q=109, m=4, anchor=10, c=56: E-rank=O-rank=Gram-rank=8; nodes=[11, 12, 13, 14, 15, 16, 17, 18]
+Seed q=113, m=4, anchor=10, c=76: E-rank=O-rank=Gram-rank=8; nodes=[11, 12, 13, 14, 15, 16, 17, 18]
+m=4: 1664 exact modular shifted-Gram entries PASS; seeds=[109, 113]
+TOTAL: 240 exact oriented moments and 2128 modular entries PASS

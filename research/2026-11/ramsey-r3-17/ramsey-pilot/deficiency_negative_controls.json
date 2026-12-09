@@ -1,0 +1,10 @@
+[
+  {
+    "mutation": "false_lower_bound",
+    "rejected": true
+  },
+  {
+    "mutation": "changed_premise",
+    "rejected": true
+  }
+]

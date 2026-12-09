@@ -1,0 +1,1 @@
+Exact integer index-2 character-sum support identities passed on all 19739 sampled index-2 primes.

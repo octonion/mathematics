@@ -1,0 +1,3 @@
+p,m= 5 4 entries= 4096 all bounds passed; worst slack= 0 sharp entries= 1260
+p,m= 7 4 entries= 4096 all bounds passed; worst slack= 0 sharp entries= 1367
+p,m= 11 7 entries= 12544 all bounds passed; worst slack= 0 sharp entries= 4748

@@ -1,0 +1,454 @@
+{
+  "experiment": "R(3,17) upper bound: reproduce 108 and attempt 107",
+  "date": "2026-11-30",
+  "upstream_commit": "fe0bf16760a377128a11cc3dca80ce2e9abc2d4c",
+  "hardware": "AMD Ryzen 9 5950X, 16 cores / 32 threads, approximately 128 GB RAM",
+  "solvers": [
+    "COPT 8.0.7",
+    "MOSEK 12.0.1 BETA"
+  ],
+  "model_sizes": [
+    {
+      "order": 8,
+      "graph_types": 410,
+      "variables": 902,
+      "equalities": 62,
+      "inequalities": 590,
+      "psd_blocks": 117,
+      "largest_psd_block": 177
+    },
+    {
+      "order": 9,
+      "graph_types": 1897,
+      "variables": 2389,
+      "equalities": 72,
+      "inequalities": 590,
+      "psd_blocks": 225,
+      "largest_psd_block": 650
+    }
+  ],
+  "baseline_108": [
+    {
+      "certificate": "copt_m8_n108_r16_98_gpu0_beta_eigen.dual",
+      "m": 8,
+      "n": 108,
+      "predecessor_R3_16_upper": 98,
+      "exact_model_regenerated": true,
+      "rows_bounds_and_contractions_match": true,
+      "arithmetic": {
+        "thm_id": "CERT_R317_le_108_m8",
+        "file": "copt_m8_n108_r16_98_gpu0_beta_eigen.dual",
+        "n_vars": 902,
+        "n_eq": 56,
+        "n_le": 220,
+        "n_blk": 117,
+        "gap_num": 827499618499884790994790308994169243429102723,
+        "gap_den": 827502807663567489814733178556907520000000000,
+        "gap_float": 0.9999961460388374,
+        "elapsed_s": 0.20198416709899902
+      },
+      "elapsed_seconds": 3.647171894001076
+    },
+    {
+      "certificate": "mosek_m8_n108_r16_98_gpu0_beta.dual",
+      "m": 8,
+      "n": 108,
+      "predecessor_R3_16_upper": 98,
+      "exact_model_regenerated": true,
+      "rows_bounds_and_contractions_match": true,
+      "arithmetic": {
+        "thm_id": "CERT_R317_le_108_m8",
+        "file": "mosek_m8_n108_r16_98_gpu0_beta.dual",
+        "n_vars": 902,
+        "n_eq": 57,
+        "n_le": 420,
+        "n_blk": 117,
+        "gap_num": 169290367028383288596775754303744076675334795021361,
+        "gap_den": 166153090031747269055966431150080000000000000000000,
+        "gap_float": 1.0188818456282491,
+        "elapsed_s": 0.2109055519104004
+      },
+      "elapsed_seconds": 3.8624166939989664
+    }
+  ],
+  "attempts_107": [
+    {
+      "solver": "copt",
+      "order": 8,
+      "solver_result": {
+        "solver": "copt",
+        "m": 8,
+        "n": 107,
+        "predecessor": 97,
+        "status": "7",
+        "objective": -0.3380383425972129,
+        "elapsed_seconds": 23.515278077000403,
+        "gpu": 0,
+        "objective_scale": 1.0,
+        "normalization": "beta",
+        "recomputed_float_gap": -0.3373760649951181,
+        "min_psd_eigenvalue": 5.986922273603172e-07
+      },
+      "certification": {
+        "solution": "copt_m8_n107_r16_97_gpu0_beta.pkl",
+        "n": 107,
+        "m": 8,
+        "predecessor": 97,
+        "bits": 42,
+        "maximum_diagonal_shift": 6.853720975030533e-12,
+        "lp": {
+          "status": 1,
+          "objective": -0.33726765434639494,
+          "witness_scale": 2.0
+        },
+        "gaps": [
+          {
+            "digits": 12,
+            "gap": "-1494348348257845571197863578956086014102781801/4430749067513260508159104830668800000000000000",
+            "display_gap": -0.3372676550822009
+          },
+          {
+            "digits": 15,
+            "gap": "-1120761259075075825191332651174248584282347556607/3323061800634945381119328623001600000000000000000",
+            "display_gap": -0.3372676544447441
+          },
+          {
+            "digits": 18,
+            "gap": "-28019031477249948746715464613633063128229581272807/83076545015873634527983215575040000000000000000000",
+            "display_gap": -0.33726765444923457
+          }
+        ],
+        "certified": false,
+        "elapsed_seconds": 3.9662162309978157
+      }
+    },
+    {
+      "solver": "mosek",
+      "order": 8,
+      "solver_result": {
+        "solver": "mosek",
+        "m": 8,
+        "n": 107,
+        "predecessor": 97,
+        "status": "solsta.unknown",
+        "objective": -0.3338904707472904,
+        "elapsed_seconds": 16.544612774996494,
+        "gpu": 0,
+        "objective_scale": 1.0,
+        "normalization": "beta",
+        "recomputed_float_gap": -0.3336489482065301,
+        "min_psd_eigenvalue": 3.768511892916387e-07
+      },
+      "certification": {
+        "solution": "mosek_m8_n107_r16_97_gpu0_beta.pkl",
+        "n": 107,
+        "m": 8,
+        "predecessor": 97,
+        "bits": 42,
+        "maximum_diagonal_shift": 1.547757158187505e-11,
+        "lp": {
+          "status": "solsta.optimal",
+          "objective": -0.33350060055238034,
+          "witness_scale": 1.0
+        },
+        "gaps": [
+          {
+            "digits": 12,
+            "gap": "-88659449184659783189229800760204152263851871/265844944050795630489546289840128000000000000",
+            "display_gap": -0.3335006031475228
+          },
+          {
+            "digits": 15,
+            "gap": "-1108243106517395297700653614596959906385739181789/3323061800634945381119328623001600000000000000000",
+            "display_gap": -0.3335006006525791
+          },
+          {
+            "digits": 18,
+            "gap": "-27706077658950722414597298370799508376351390934077/83076545015873634527983215575040000000000000000000",
+            "display_gap": -0.3335006006046214
+          }
+        ],
+        "certified": false,
+        "elapsed_seconds": 3.9045299950012122
+      },
+      "eigen_refinement": {
+        "solution": "mosek_m8_n107_r16_97_gpu0_beta_eigen.pkl",
+        "n": 107,
+        "m": 8,
+        "predecessor": 97,
+        "bits": 42,
+        "maximum_diagonal_shift": 1.6164494747913386e-11,
+        "lp": {
+          "status": "solsta.optimal",
+          "objective": -0.3326232845385495,
+          "witness_scale": 0.125
+        },
+        "gaps": [
+          {
+            "digits": 12,
+            "gap": "-113366962409378270600684652733881631237968193/340826851347173885243008063897600000000000000",
+            "display_gap": -0.3326233304719884
+          },
+          {
+            "digits": 15,
+            "gap": "-368442623087529437082042988744182973920679821623/1107687266878315127039776207667200000000000000000",
+            "display_gap": -0.33262332619013907
+          },
+          {
+            "digits": 18,
+            "gap": "-46055327882020352122518494954421072886985675229721/138460908359789390879972025958400000000000000000000",
+            "display_gap": -0.33262332616182183
+          }
+        ],
+        "certified": false,
+        "elapsed_seconds": 3.4495913030041265
+      }
+    },
+    {
+      "solver": "copt",
+      "order": 9,
+      "benchmark": {
+        "status": "stopped",
+        "reason": "Slow full SDP iterations; concentrated remaining order-nine search on MOSEK",
+        "completed_iterations": 2
+      }
+    },
+    {
+      "solver": "mosek",
+      "order": 9,
+      "solver_result": {
+        "solver": "mosek",
+        "m": 9,
+        "n": 107,
+        "predecessor": 97,
+        "status": "solsta.unknown",
+        "objective": -0.31074452350461856,
+        "elapsed_seconds": 780.3034915099997,
+        "gpu": 0,
+        "objective_scale": 1.0,
+        "normalization": "beta",
+        "sdp_method": -1,
+        "termination": "rescode.trm_stall",
+        "seconds_budget": 1200.0,
+        "threads": 16,
+        "recomputed_float_gap": -0.31051230626328774,
+        "min_psd_eigenvalue": 1.1150906618532734e-07
+      },
+      "certification": {
+        "solution": "mosek_m9_n107_r16_97_gpu0_beta.pkl",
+        "n": 107,
+        "m": 9,
+        "predecessor": 97,
+        "strengthened": false,
+        "bits": 42,
+        "maximum_diagonal_shift": 1.0604386372802343e-11,
+        "lp": {
+          "status": "solsta.optimal",
+          "objective": -0.31043024197011493,
+          "witness_scale": 1.0
+        },
+        "gaps": [
+          {
+            "digits": 12,
+            "gap": "-204252620820907543762350780571336542002886765803/657966236525719185461627067354316800000000000000",
+            "display_gap": -0.3104302462379064
+          },
+          {
+            "digits": 15,
+            "gap": "-25531577256165893321725742408608727769283407257423/82245779565714898182703383419289600000000000000000",
+            "display_gap": -0.31043024202556196
+          },
+          {
+            "digits": 18,
+            "gap": "-3191447156889841894593668342695681052064029642627263/10280722445714362272837922927411200000000000000000000",
+            "display_gap": -0.31043024201282987
+          }
+        ],
+        "certified": false,
+        "elapsed_seconds": 41.310897647003
+      }
+    }
+  ],
+  "negative_controls": [
+    {
+      "mutation": "aggregate",
+      "rejected": true,
+      "reason": ""
+    },
+    {
+      "mutation": "row",
+      "rejected": true,
+      "reason": "('Unrecognized row', 'eq_rows')"
+    },
+    {
+      "mutation": "bound",
+      "rejected": true,
+      "reason": ""
+    },
+    {
+      "mutation": "psd",
+      "rejected": true,
+      "reason": "PSD FAIL (std_k0_s0_l4): negative residual diag at row 0: -5225677216531978214374007819525796486713665642299392"
+    }
+  ],
+  "premises": {
+    "108": "R(3,16) <= 98 and the upstream published Ramsey / edge-count premises",
+    "107": "R(3,16) <= 97 and the same remaining premises; 97 was sourced from the literature, not proved here"
+  },
+  "interpretation": "Only an exact positive Farkas gap plus a regenerated-model audit counts as a certificate. Failure to obtain one does not prove the relaxation feasible or the bound impossible. Certificate gaps are scale dependent.",
+  "gpu_trial": "COPT order-nine GPU and CPU runs were stopped after slow initial iterations; the substantive order-nine search uses MOSEK on CPU.",
+  "additional_certification_attempts": [
+    {
+      "solution": "mosek_m8_n107_r16_97_gpu0_beta_deficiency.pkl",
+      "n": 107,
+      "m": 8,
+      "predecessor": 97,
+      "strengthened": true,
+      "bits": 42,
+      "maximum_diagonal_shift": 1.5139444729629123e-11,
+      "lp": {
+        "status": "solsta.optimal",
+        "objective": -0.33357772808687836,
+        "witness_scale": 2.0
+      },
+      "gaps": [
+        {
+          "digits": 12,
+          "gap": "-3224725579996989088139983873785660861546119063/9667088874574386563256228721459200000000000000",
+          "display_gap": -0.3335777318111151
+        },
+        {
+          "digits": 15,
+          "gap": "-57584384740705498689108472556606351986130510249/172626587045971188629575512883200000000000000000",
+          "display_gap": -0.33357772824049714
+        },
+        {
+          "digits": 18,
+          "gap": "-50386336652931812712759521869006050196622432849059/151048263665224790050878573772800000000000000000000",
+          "display_gap": -0.33357772827237103
+        }
+      ],
+      "certified": false,
+      "elapsed_seconds": 8.930516029999126
+    },
+    {
+      "solution": "mosek_m9_n107_r16_97_gpu0_beta_420seconds_eigen.pkl",
+      "n": 107,
+      "m": 9,
+      "predecessor": 97,
+      "strengthened": false,
+      "bits": 42,
+      "maximum_diagonal_shift": 2.503585327796749e-13,
+      "lp": {
+        "status": "solsta.optimal",
+        "objective": -0.41610928768759425,
+        "witness_scale": 32.0
+      },
+      "gaps": [
+        {
+          "digits": 12,
+          "gap": "-45630977490690576119586111400352774933646110869/109661039420953197576937844559052800000000000000",
+          "display_gap": -0.4161092921573362
+        },
+        {
+          "digits": 15,
+          "gap": "-34223232755695952347579729397904584695299879794197/82245779565714898182703383419289600000000000000000",
+          "display_gap": -0.4161092877519797
+        },
+        {
+          "digits": 18,
+          "gap": "-4277904094527553464512937484117300468371958621764533/10280722445714362272837922927411200000000000000000000",
+          "display_gap": -0.41610928775835665
+        }
+      ],
+      "certified": false,
+      "elapsed_seconds": 50.9319695660015
+    }
+  ],
+  "refinement_failures": [
+    {
+      "status": "timeout",
+      "seconds": 180.06,
+      "iterations": 9538,
+      "has_primal_solution": false,
+      "certified": false,
+      "method": "COPT dual simplex",
+      "note": "A barrier LP trial followed this unsuccessful attempt."
+    }
+  ],
+  "edge_bound_strengthening": {
+    "method": "Exact recursive degree-deficiency dual inequalities",
+    "improved_entries": 243,
+    "example": {
+      "k": 16,
+      "n": 96,
+      "old": 261,
+      "new": 699
+    },
+    "proof_checker": "deficiency_bounds.checked_table",
+    "negative_controls": [
+      {
+        "mutation": "false_lower_bound",
+        "rejected": true
+      },
+      {
+        "mutation": "changed_premise",
+        "rejected": true
+      }
+    ]
+  },
+  "bundle_verification": {
+    "fresh_archive_extraction": true,
+    "fresh_generator_compilation": true,
+    "checks": [
+      {
+        "certificate": "copt_m8_n108_r16_98_gpu0_beta_eigen.dual",
+        "m": 8,
+        "n": 108,
+        "predecessor_R3_16_upper": 98,
+        "strengthened": false,
+        "exact_model_regenerated": true,
+        "rows_bounds_and_contractions_match": true,
+        "arithmetic": {
+          "thm_id": "CERT_R317_le_108_m8",
+          "file": "copt_m8_n108_r16_98_gpu0_beta_eigen.dual",
+          "n_vars": 902,
+          "n_eq": 56,
+          "n_le": 220,
+          "n_blk": 117,
+          "gap_num": 827499618499884790994790308994169243429102723,
+          "gap_den": 827502807663567489814733178556907520000000000,
+          "gap_float": 0.9999961460388374,
+          "elapsed_s": 0.18448877334594727
+        },
+        "elapsed_seconds": 3.0671658360006404
+      },
+      {
+        "certificate": "mosek_m8_n108_r16_98_gpu0_beta.dual",
+        "m": 8,
+        "n": 108,
+        "predecessor_R3_16_upper": 98,
+        "strengthened": false,
+        "exact_model_regenerated": true,
+        "rows_bounds_and_contractions_match": true,
+        "arithmetic": {
+          "thm_id": "CERT_R317_le_108_m8",
+          "file": "mosek_m8_n108_r16_98_gpu0_beta.dual",
+          "n_vars": 902,
+          "n_eq": 57,
+          "n_le": 420,
+          "n_blk": 117,
+          "gap_num": 169290367028383288596775754303744076675334795021361,
+          "gap_den": 166153090031747269055966431150080000000000000000000,
+          "gap_float": 1.0188818456282491,
+          "elapsed_s": 0.19997763633728027
+        },
+        "elapsed_seconds": 3.2964728709994233
+      }
+    ]
+  },
+  "certificate_sha256": {
+    "copt_m8_n108_r16_98_gpu0_beta_eigen.dual": "b435e0acc66392e4a57b39498399c3dbeac39d426fa78fd22490bc005161418a",
+    "mosek_m8_n108_r16_98_gpu0_beta.dual": "d09bb01c0f52fa5a7c09938d25d06dffa6c647a3d50890940d43483acfbb4e0a"
+  }
+}

@@ -1,0 +1,21 @@
+ epsilon  s  pmod8  digit    n  observed_mean  observed_sd  observed_skew  observed_excess_kurtosis  gaussian_ks  predicted_mean  predicted_sd  predicted_skew  predicted_excess_kurtosis  biased_ks  fair_ks  biased_cutoff1000_ks
+       1  1      1      0  548       0.207560     0.073357      -0.084705                 -0.863654     0.068780        0.204198      0.075445        0.014228                  -0.828101   0.043672 0.069036              0.039392
+       1 -1      5      0  640       0.046552     0.106676       0.219710                 -1.123915     0.090369        0.047164      0.104419        0.201661                  -1.031955   0.035777 0.105655              0.034397
+      -1  1      7      0 1078       0.515466     0.336358       0.153387                 -0.978343     0.075454        0.528485      0.340380        0.141112                  -0.881224   0.026098 0.083295              0.029138
+      -1 -1      3      1 1205      -0.026128     0.191180      -0.377108                 -0.740724     0.076563       -0.039782      0.197383       -0.363705                  -0.840799   0.038619 0.133486              0.037430
+integer rows: 134928 independent checks: 1016
+{
+  "prime_rows": 70208,
+  "prime_census": 41536,
+  "prime_holdouts": 28672,
+  "highest_windows_rows": 12288,
+  "highest_index2": 3471,
+  "known_scalar_atom_fraction": 0.4737141927083333,
+  "predicted_scalar_atom": 0.47236523825583443,
+  "integer_rows": 134928,
+  "integer_checks": 1016,
+  "euler_samples_per_class": 50000,
+  "euler_prime_cutoff": 10000,
+  "analytic_prime_cutoff": 1000000,
+  "model_parameters_fitted": 0
+}

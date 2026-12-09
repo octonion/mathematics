@@ -1,0 +1,21 @@
+{
+  "certificate": "mosek_m8_n108_r16_98_gpu0_beta.dual",
+  "m": 8,
+  "n": 108,
+  "predecessor_R3_16_upper": 98,
+  "exact_model_regenerated": true,
+  "rows_bounds_and_contractions_match": true,
+  "arithmetic": {
+    "thm_id": "CERT_R317_le_108_m8",
+    "file": "mosek_m8_n108_r16_98_gpu0_beta.dual",
+    "n_vars": 902,
+    "n_eq": 57,
+    "n_le": 420,
+    "n_blk": 117,
+    "gap_num": 169290367028383288596775754303744076675334795021361,
+    "gap_den": 166153090031747269055966431150080000000000000000000,
+    "gap_float": 1.0188818456282491,
+    "elapsed_s": 0.2109055519104004
+  },
+  "elapsed_seconds": 3.8624166939989664
+}

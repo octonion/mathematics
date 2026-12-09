@@ -1,0 +1,452 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,longtable,graphicx,microtype,xcolor,hyperref,fancyhdr}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\definecolor{navy}{HTML}{193754}
+\definecolor{teal}{HTML}{007D79}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=navy}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Decimal repetend fluctuations}\fancyhead[R]{\small Research memorandum}\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}
+\newcommand{\E}{\mathbb E}\newcommand{\Pp}{\mathbb P}\newcommand{\Z}{\mathbf Z}\newcommand{\ord}{\operatorname{ord}}\newcommand{\Law}{\operatorname{Law}}
+\newtheorem{conjecture}{Conjecture}\newtheorem{proposition}{Proposition}
+\title{\color{navy}Arithmetic limit laws for decimal repetends\\[5pt]\large Verified literature, exact identities, and reproducible numerical evidence}
+\author{Research memorandum prepared for Christopher D. Long}
+\date{19 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the fluctuations of full-period digit counts of $1/p$ as the prime denominator varies. A fresh experiment covers 70,208 prime denominators through $10^8$, including a complete census below 500,000 and seven separately randomized prime samples. The strongest supported conjecture is an arithmetic mixture of generally non-Gaussian laws, with scalar atoms only at zero. The predicted atom masses are $24A/19$ for digits 0 and 9 and $A$ for the other digits, where $A$ is Artin's constant. The full-vector atom is predicted to have mass $A$. The index-2 component is explicitly described by biased random Euler products and four two-dimensional support planes. Its existence can be derived under the standard GRH hypotheses by combining established character-path and near-primitive-root results. An additional 134,928 integer-denominator computations show why the prime-denominator law should not be transferred to uniformly sampled integers without further analysis.
+\end{abstract}
+
+\section{Question, normalization, and status of the conclusions}
+
+Let $p\ne2,5$ be prime, set
+\[
+ t_p=\ord_p(10),\qquad m_p=\frac{p-1}{t_p},\qquad
+ Z_p(d)=\frac{N_p(d)-t_p/10}{\sqrt{t_p}},\quad 0\le d\le9,
+\]
+where $N_p(d)$ counts digit $d$ in one complete minimal repeating cycle. Digits are counted with leading zeros retained. For a word $w$ of length $k$, occurrences are counted cyclically, and its analogous statistic is $(N_p(w)-t_p10^{-k})/\sqrt{t_p}$.
+
+Uniform digit frequencies are a first-order question; the distribution of these centered counts as $p$ varies is a different, second-order question. The centering $t_p/10$ is the uniform-digit benchmark, not a claim that the empirical or limiting expectation of $Z_p(d)$ vanishes.
+
+The following labels are used throughout:
+\begin{itemize}
+\item \textbf{Exact}: finite arithmetic identities, with no asymptotic hypothesis.
+\item \textbf{Established literature}: the cited source proves the stated result.
+\item \textbf{Conditional deduction}: a result derived here from established theorems, with its arithmetic density hypotheses stated.
+\item \textbf{Conjecture}: a proposed unconditional limit law or assertion about its complete atomic part.
+\item \textbf{Numerical evidence}: finite computations, not a proof of an asymptotic assertion.
+\end{itemize}
+
+No assumption of Gaussianity, fair prime signs, independence of digits, or nonzero harmonic atoms is used to construct the proposed model. The exact-index density formulas used below are available under the GRH hypotheses of the cited literature. Positive density of primitive-root primes alone would not supply these more detailed densities.
+
+\section{The proposed prime-denominator conjecture}
+
+Write
+\[
+ A=\prod_{q\ \mathrm{prime}}\left(1-\frac{1}{q(q-1)}\right)
+ =0.373955813619202\ldots.
+\]
+Sample $p$ uniformly among the eligible primes in $[X,2X]$.
+
+\begin{conjecture}[Prime digit-fluctuation law]
+The vector $\Z_p=(Z_p(0),\ldots,Z_p(9))$ converges in distribution to a probability law $\mu$. This law decomposes by residual index as
+\[
+ \mu=\sum_{m\ge1}\alpha_m\mu_m,\qquad
+ \alpha_m=\sum_{r\ge1}\frac{\mu_{\rm Mob}(r)}{[\mathbb Q(\zeta_{mr},10^{1/(mr)}):\mathbb Q]},
+\]
+with $\sum_m\alpha_m=1$, $\mu_1=\delta_{\mathbf0}$, and $\mu$ having no point atoms other than
+\[
+ \mu(\{\mathbf0\})=A.
+\]
+The one-coordinate marginals have no nonzero atoms, and
+\[
+ \boxed{\Pp(Z_d=0)=
+ \begin{cases}
+ 24A/19=0.472365238255834\ldots,&d=0,9,\\
+ A=0.373955813619202\ldots,&d=1,\ldots,8.
+ \end{cases}}
+\]
+The non-atomic components are generally non-Gaussian and may be concentrated on proper linear subspaces of $\sum_d z_d=0$.
+\end{conjecture}
+
+The density expression is the established near-primitive-root prediction, not a fit to our data \cite{moree}. The explicit index-2 law below is part of the conjecture's specification. For $m\ge3$, existence and a complete description of the component laws require further work with higher-order characters and normalized Gauss sums. We do not specify nonexistent universal Gaussian parameters for them.
+
+The equalities asserting the \emph{complete} atomic masses are stronger than the conditional lower bounds furnished by indices 1 and 2. They require excluding further atomic cancellation in higher-index families. The data and a character-kernel calculation support these equalities, but do not establish them.
+
+A natural extension is joint convergence for all fixed word lengths. To express it, linearly interpolate the centered remainder-counting process
+\[
+ G_p(x)=\frac{\#\{h\in\langle10\rangle_p:h/p<x\}-t_px}{\sqrt{t_p}},
+ \qquad 0\le x\le1.
+\]
+Any continuous-process limit determines every fixed digit-block limit by increments at decimal rational endpoints. The full process conjecture is stronger than the one-digit formulation and should be treated separately.
+
+\section{Exact reduction to character sums}
+
+Long division starts with remainder 1 and visits
+\[
+ H_p=\{10^j\bmod p:0\le j<t_p\}.
+\]
+Digit $d$ is produced exactly when $dp/10<r<(d+1)p/10$. Put $I_d=(d/10,(d+1)/10)$ and
+\[
+ K_p(d)=\#\{1\le r<p:r/p\in I_d\}.
+\]
+If $\chi$ has order $m=m_p$ and kernel $H_p$, character orthogonality gives the exact identity
+\[
+ N_p(d)=\frac1m\left(K_p(d)+\sum_{j=1}^{m-1}
+ \sum_{r/p\in I_d}\chi^j(r)\right).
+\]
+The difference $K_p(d)-(p-1)/10$ is bounded in absolute value by 1. Thus, for each fixed $m$,
+\[
+ Z_p(d)=\frac{1}{\sqrt{mp}}
+ \sum_{j=1}^{m-1}\sum_{r/p\in I_d}\chi^j(r)+O_m(p^{-1/2}).
+\]
+This formula explains the square-root normalization, the index decomposition, and the necessity of preserving character correlations.
+
+When $m=1$, every nonzero residue occurs. Hence $|N_p(d)-t_p/10|<1$ and $\Z_p\to0$. The same bounded discrepancy holds for every fixed word. Under the full density prediction this supplies mass $A$ at the origin.
+
+Even periods for prime denominators satisfy $10^{t_p/2}\equiv-1\pmod p$, so the second half of the period is the digitwise nine's complement of the first. Consequently $N_p(d)=N_p(9-d)$ exactly. This is a restriction on vector support, not evidence of additional nonzero scalar atoms.
+
+\section{Index 2: four exact support planes}
+
+Suppose $m_p=2$, so $H_p$ is precisely the quadratic residues. Let $\chi_p$ denote the Legendre symbol, and write
+\[
+ S_d(p)=\sum_{dp/10<r<(d+1)p/10}\chi_p(r),\qquad
+ \varepsilon=\chi_p(-1),\qquad s=\chi_p(2)=\chi_p(5).
+\]
+Then
+\[
+ S_d(p)=2N_p(d)-K_p(d),\qquad
+ Z_p(d)=\frac{S_d(p)}{\sqrt{2p}}+O(p^{-1/2}).
+\]
+The following support identities hold whenever $\chi_p(10)=1$, whether or not the exact index is 2:
+\begin{align*}
+ (+,+):\quad &(x,y,y,-x-3y,y,y,-x-3y,y,y,x),\\
+ (+,-):\quad &(x,y,2x+y,-x-y,-2x-y,-2x-y,-x-y,2x+y,y,x),\\
+ (-,+):\quad &(x,y,3y,-y,-y,y,y,-3y,-y,-x),\\
+ (-,-):\quad &(0,x,-x,y,x,-x,-y,x,-x,0).
+\end{align*}
+Here the displayed vector is $(S_0,\ldots,S_9)$ and $x,y$ are the two free coordinates for the corresponding row. A derivation follows by grouping the quadratic P\'olya Fourier expansion into $n=2^a5^bu$, with $(u,10)=1$, and summing the geometric factors. The full coefficient formula appears in Section~\ref{sec:explicit}.
+
+These identities were symbolically checked and also verified with exact integers on all 19,739 index-2 primes in the experiment. Only the deterministic grid correction separates $\Z_p$ from its corresponding two-plane. This is substantially stronger than the four-dimensional constraint supplied by complementary-digit pairing alone.
+
+For $p\equiv3,27\pmod{40}$, the final row applies and
+\[
+ N_p(0)=\frac12\lfloor p/10\rfloor,\qquad
+ N_p(0)-\frac{p-1}{20}=
+ \begin{cases}-1/10,&p\equiv3\pmod{40},\\-3/10,&p\equiv27\pmod{40}.
+ \end{cases}
+\]
+Thus $Z_p(0)\to0$ in these classes, although their other coordinates fluctuate. This identity is also a special case of Girstmair's exact class-number formulas \cite{girstmair}. It creates a \emph{scalar} atom, not a vector atom.
+
+\section{The index-2 law and its arithmetic biases}
+
+\subsection{Why the prime signs are not fair}
+
+For an odd prime $q\ne5$, the splitting field
+\[
+ K_q=\mathbb Q(\zeta_q,10^{1/q})
+\]
+has Galois group the affine group on $\mathbb F_q$, of order $q(q-1)$. Exact index 2 excludes splitting completely in $K_q$, that is, excludes identity Frobenius. The quadratic sign of the cyclotomic coordinate has total sum zero over this group; the excluded identity contributes $+1$. Therefore its mean after exclusion is
+\[
+ -\frac{1}{q(q-1)-1}.
+\]
+Quadratic reciprocity inserts the parity sign. Conditional on $(\varepsilon,s)$, the limiting prime values are independent, with
+\[
+ X(2)=X(5)=s,\qquad
+ \boxed{\E X(q)=-\frac{\varepsilon^{(q-1)/2}}{q(q-1)-1}\quad(q\ne2,5).}
+\]
+Extend $X$ completely multiplicatively and set $X(-1)=\varepsilon$.
+
+For completeness, the relevant disjointness has a simple group-theoretic explanation. The commutator of $\operatorname{Gal}(K_q/\mathbb Q)$ has order $q$, and its maximal abelian subfield is $\mathbb Q(\zeta_q)$. Inductively, an intersection with a compositum for other odd primes is abelian, because its commutator order divides relatively prime products of these prime orders. The cyclotomic conductors then force that intersection to be trivial. The analogous $2$-part is $K_4$, whose maximal abelian subfield is $\mathbb Q(i,\sqrt{10})$. Its nontrivial quadratic subfields have conductors 4, 40, 40. Conditioning on modulo 40 only introduces the special fifth-prime cyclotomic intersection; it does not change the independence for $q\ne2,5$.
+
+Passage from finite splitting exclusions to the exact-index distribution uses the progression-refined density input; this is where the standard GRH hypotheses enter. The general framework for such local factors and their intersections is developed in \cite{lms,hkms}.
+
+The first nontrivial bias is large: the adjusted sign $(p/3)$ has predicted mean $-1/5$. Among the 8,159 index-2 primes in the seven sampled windows its observed mean is $-0.200882$, with sampling standard error approximately $0.010845$. Merely requiring $X(10)=1$ while retaining fair signs at other primes misses this effect.
+
+\subsection{Mixture weights}
+
+The index-2 density is $\alpha_2=3A/4$. The modulo-40 conditional weights are
+\[
+\begin{array}{c|rrrrrrrr}
+p\bmod40&1&3&9&13&27&31&37&39\\\hline
+57\times\text{weight}&4&10&5&5&10&8&5&10.
+\end{array}
+\]
+One can see the asymmetry directly. Excluding fourth-power splitting halves the weight of $p\equiv1\pmod4$ classes. Excluding fifth-power splitting supplies another factor $4/5$ in the classes $p\equiv1\pmod5$, namely 1 and 31. The remaining odd-prime factors are common.
+
+Grouping by the two relevant quadratic signs gives:
+\begin{center}
+\begin{tabular}{cccr}
+\toprule
+$p\bmod8$&$(\varepsilon,s)$&$p\bmod40$&Conditional weight\\
+\midrule
+1&$(+,+)$&1,9&$9/57$\\
+5&$(+,-)$&13,37&$10/57$\\
+7&$(-,+)$&31,39&$18/57$\\
+3&$(-,-)$&3,27&$20/57$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Explicit Fourier and Euler-product construction}\label{sec:explicit}
+
+Given the above biased signs, define
+\[
+ F_{X,+}(x)=\frac1\pi\sum_{n\ge1}\frac{X(n)\sin(2\pi nx)}n,\qquad
+ F_{X,-}(x)=\frac1\pi\sum_{n\ge1}\frac{X(n)(1-\cos(2\pi nx))}n.
+\]
+The index-2 limit vector is
+\[
+ Z_d^{(2)}=\frac1{\sqrt2}
+ \left(F_{X,\varepsilon}((d+1)/10)-F_{X,\varepsilon}(d/10)\right).
+\]
+These are the same Fourier functions as in the Legendre-path theory, with the arithmetic conditioning changing the prime-sign distribution. The biased product law is absolutely continuous with a bounded density relative to the fair-sign law, since the sum of the absolute biases converges. Almost-sure convergence therefore transfers to this model.
+
+For an efficient simulation, let $\theta$ be the character modulo 5 with $\theta(2)=i$, and form the products with the primes 2 and 5 omitted:
+\[
+ L_j^*=\prod_{q\ne2,5}\left(1-\frac{X(q)\theta(q)^j}{q}\right)^{-1},\quad j=0,1,2,3.
+\]
+Then $L_3^*=\overline{L_1^*}$, while $L_0^*,L_2^*$ are positive. Set
+\[
+ V_r=\frac14\sum_{j=0}^3\overline{\theta(r)^j}L_j^*,\quad r=1,3,7,9.
+\]
+Define
+\[
+ f_d(u)=\begin{cases}
+ \sin(2\pi u(d+1)/10)-\sin(2\pi ud/10),&\varepsilon=1,\\
+ \cos(2\pi ud/10)-\cos(2\pi u(d+1)/10),&\varepsilon=-1,
+ \end{cases}
+\]
+and
+\[
+ C_{d,r}=\frac1{\pi\sqrt2}\left[f_d(r)+\frac{16}{15}
+ \sum_{a=1}^4(s/2)^af_d(2^ar)+\frac{s}{5-s}f_d(5)\right].
+\]
+The last term is zero for even parity. The complete digit law is the explicit linear image
+\[
+ Z_d^{(2)}=\sum_{r\in\{1,3,7,9\}}C_{d,r}V_r.
+\]
+Only two real random parameters survive in each of the four classes. Odd parity uses the two real products; even parity uses a real projection of the complex product. This construction has no fitted digit-frequency parameter.
+
+\subsection{The exact index-2 atomic part}
+
+For $(\varepsilon,s)=(-,-)$, $Z_0^{(2)}=Z_9^{(2)}=0$. In the other three classes these coordinates are non-atomic. For example, if $(\varepsilon,s)=(-,+)$, with the factors at 2 and 5 restored,
+\[
+ Z_0^{(2)}=\frac{L(1,X)-(\sqrt5/2)L(1,X\psi_5)}{\pi\sqrt2},
+\]
+where $\psi_5=\theta^2$.
+
+Here is why the non-atomic assertion is substantive. Logarithms of the Euler factors give convergent sums of independent two-point variables with infinitely many nonzero coefficients and probabilities bounded away from 0 and 1. Such infinite sums are non-atomic. In the real-product case, primes with $\psi_5(q)=1$ supply an independent continuous common scale, while primes with $\psi_5(q)=-1$ supply a continuous ratio. In the complex-product case, primes with $\theta(q)=1$ supply a continuous positive scale and those with $\theta(q)=\pm i$ a continuous phase. Nonzero scalar projections consequently have no atoms unless an exact identity annihilates the projection.
+
+The vector itself is never identically zero. For odd parity,
+\[
+ \sum_{d=0}^9dZ_d^{(2)}=-\frac{9L(1,X)}{\pi\sqrt2}\ne0.
+\]
+For even parity its two coordinates are an injective image of a nonzero complex Euler product. Thus, within index 2, the scalar-zero mass is exactly $20/57$ for digits 0 and 9, there are no atoms in the other coordinates, and the whole vector is non-atomic.
+
+Combining indices 1 and 2 supplies
+\[
+ A+\frac{3A}{4}\frac{20}{57}=\frac{24A}{19}
+\]
+to the scalar zero atom and only $A$ to the vector origin atom. Excluding all further atomic contributions is the remaining conjectural step.
+
+\section{A conditional limit theorem available from existing work}
+
+Hussain and Lamzouri prove unconditionally that the normalized interpolated Legendre paths $f_p$ converge in $C[0,1]$ when $p$ varies over all primes in a large dyadic interval \cite{hl}. Hu--Kim--Moree--Sha, Theorem 3.1, give exact-index prime densities in every fixed arithmetic progression under RH for the relevant Kummer--cyclotomic fields \cite{hkms}.
+
+\begin{proposition}[Conditional deduction]
+Assume those progression-refined density statements for $g=10,t=2$. Then the index-2 digit-count vector converges to the explicit law above. The same conclusion holds jointly for any fixed collection of decimal words.
+\end{proposition}
+
+\begin{proof}
+Fix an admissible index-2 congruence class of positive density $\alpha$. Tightness of the unrestricted Legendre paths transfers to this class: a bad-event probability under the restricted sampling is at most $2/\alpha$ times its unrestricted probability for all sufficiently large $X$.
+
+For fixed $h\ne0$, the Fourier coefficient of $f_p$ is, up to $O_h(p^{-1/2})$, determined by the normalized quadratic Gauss factor and $\chi_p(-h)$. Thus finitely many such coefficients depend on finitely many Legendre signs and on $p\bmod4$. All this is fixed congruence data. The progression-refined densities give its limiting conditional law, which is the biased prime-sign law derived above.
+
+Every subsequential continuous-path limit therefore has the same joint law of all nonzero Fourier coefficients. These coefficients separate continuous functions vanishing at zero: their difference could only be constant, and the value at zero determines that constant. Tightness and uniqueness of the possible limit imply convergence. Evaluating increments at decimal endpoints is a continuous map, and the bounded grid correction disappears after normalization.
+\end{proof}
+
+This is a deduction from established theorems, not a claim that either cited paper states the present decimal-digit corollary. It also does not make the general-index conjecture unconditional. Higher-index Fourier expansions involve higher Gauss-sum phases and their relations; the quadratic argument alone does not resolve them.
+
+\section{Fresh numerical experiment}
+
+\subsection{Sampling and verification}
+
+The prime computation contains all 41,536 eligible primes at most 500,000 and 4,096 primes sampled uniformly without replacement in each of the seven windows
+\[
+ (0.5,1],\ (1,2],\ (2,5],\ (5,10],\ (10,20],\ (20,50],\ (50,100] \text{million}.
+\]
+The random seed is 20261119. Every selected prime has exact full-period counts of ten digits and 100 cyclic two-digit words. The complete sample has 70,208 primes. Pooled windows form a stratified sample, not a uniform sample of all primes below $10^8$.
+
+Verification includes every count sum, pair-flow identity, and applicable complement identity; 198 independently computed Python periods; and 32 additional full-orbit checks above ten million with independently coded C++ that omits the shortcuts. All 19,739 index-2 rows pass the exact support relations. The main prime count computation took 103.5 seconds, excluding sieve preparation.
+
+The Euler simulation used 50,000 independent draws in each of four classes with primes through 10,000. A cutoff-1,000 replication assesses truncation sensitivity. Means and variances in the table below come from deterministic products for moments through prime cutoff $10^6$, not from fitting to either the prime observations or Monte Carlo samples. Increasing the deterministic cutoff from $10^4$ to $10^6$ changes the means by less than $6\times10^{-6}$ and standard deviations by less than $1.3\times10^{-5}$. The displayed empirical CDF curves use the Monte Carlo draws.
+
+\subsection{Quantitative predictions of the index-2 model}
+
+The three highest windows contain 12,288 primes, of which 3,471 have index 2.
+\begin{center}\small
+\begin{tabular}{crrrrr}
+\toprule
+$p\bmod8$&Sample size&Observed mean $Z_0$&Predicted mean&Observed SD&Predicted SD\\
+\midrule
+1&548&0.207560&0.204198&0.073357&0.075445\\
+5&640&0.046552&0.047164&0.106676&0.104419\\
+7&1078&0.515466&0.528485&0.336358&0.340380\\
+3&1205&$-0.000051$&0&0.000033&0\\
+\bottomrule
+\end{tabular}\end{center}
+For the three nondegenerate $Z_0$ rows, observed excess kurtoses are respectively $-0.864,-1.124,-0.978$. The model predicts $-0.828,-1.032,-0.881$. A Gaussian has excess kurtosis zero. The small nonzero values in the final row are exactly the grid corrections, not noise requiring a fitted variance.
+
+In the $p\equiv3\pmod8$ class, digit 1 instead has observed mean $-0.0261$ and SD $0.1912$, versus model mean $-0.0398$ and SD $0.1974$. This makes visible the fluctuations hidden by the zero-digit projection.
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\textwidth]{arithmetic_model_comparison.pdf}
+\caption{Empirical CDFs in the three highest prime windows and independent model simulations. The arithmetic model uses derived biased signs and no fitted parameters. The fair-sign model changes the signs at primes other than 2 and 5 back to probability $1/2$, retaining the same arithmetic class. The Gaussian is fitted by the empirical mean and variance. Digit 1 is used in the final panel because digit 0 degenerates there.}
+\end{figure}
+
+The maximum CDF discrepancies are:
+\begin{center}
+\begin{tabular}{ccrrr}
+\toprule
+$p\bmod8$&Digit&Arithmetic model&Fair-sign model&Fitted Gaussian\\
+\midrule
+1&0&0.0437&0.0690&0.0688\\
+5&0&0.0358&0.1057&0.0904\\
+7&0&0.0261&0.0833&0.0755\\
+3&1&0.0386&0.1335&0.0766\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are descriptive distances, not proof of an asymptotic law or formal model-selection $p$-values. Sampling errors, Monte Carlo errors, and finite-prime corrections remain. Direct Kolmogorov distance to a point mass is inappropriate for the degenerating row: tiny negative deterministic values can converge weakly to zero while their CDF distance from $\delta_0$ remains one.
+
+\subsection{Atoms and the non-Gaussian remainder}
+
+The known scalar-zero families contain 5,821 of the 12,288 high-window primes, a fraction $0.473714$, close to the proposed $24A/19=0.472365$. Separately, the three highest-window fractions are $0.473145,0.474121,0.473877$.
+
+After removing \emph{both} known scalar-zero families, the remaining 6,467 values have mean $0.151350$, SD $0.296015$, skewness $0.802708$, and excess kurtosis $1.426524$. The distance to the Gaussian fitted by mean and variance is $0.085341$. The skewness and excess kurtosis remain substantial in each of the three high windows. Consequently a Gaussian plus the known atom is a poor finite-range description, even after allowing the Gaussian mean and variance to be fitted.
+
+Among the 4,201 high-window primes with index at least 3:
+\begin{center}
+\begin{tabular}{cr}
+\toprule
+Neighborhood&Observed fraction\\\midrule
+$|Z_0|<0.01$&0.035944\\
+$|Z_0|<0.003$&0.011902\\
+$|Z_0|<0.001$&0.004285\\
+$|Z_0|<0.0003$&0.000476\\
+\bottomrule
+\end{tabular}
+\end{center}
+The shrinkage is consistent with a continuous component near zero. It does not exclude an additional small-density atomic family. None of the 7,672 non-primitive-root primes in the highest windows has full-vector norm below 0.01. Complementary checks for all ten digits are saved in the package.
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\textwidth]{atoms_and_remainder.pdf}
+\caption{Left: frequencies of exact arithmetic families contributing the scalar zero atom, with approximate sampling intervals in each separately sampled window. Right: the remaining $Z_0$ values after those families have been removed. A fitted Gaussian misses the shape. Error bars express sampling uncertainty, not uncertainty about an asymptotic theorem.}
+\end{figure}
+
+\section{Why no nonzero harmonic atoms are conjectured}
+
+Discrete indices and congruence classes label different probability measures. They do not force those measures to sit at discrete numerical locations. For index 2, the explicit Euler products show continuous variation within each nondegenerate coordinate, while the vector is confined to a two-plane.
+
+There is additional algebraic evidence for completeness of the proposed scalar atoms. For a character with $\chi(10)=1$, put $\lambda=\overline{\chi(2)}$ and $\varepsilon=\chi(-1)$. After grouping the digit-zero Fourier kernel by powers of 2 and 5 and clearing denominators, the common factors of its two independent residue coefficients are
+\[
+ \begin{array}{c|c}
+ \varepsilon=1&(\lambda-2)(\lambda+2)\\
+ \varepsilon=-1&(\lambda+1)(\lambda^2+4).
+ \end{array}
+\]
+The denominators have no unit-circle zeros. Hence the only root-of-unity cancellation is $\varepsilon=-1,\lambda=-1$. For digits 1--8 no root-of-unity value annihilates the entire kernel. These symbolic checks are included in \texttt{theory/zero\_kernel.py}.
+
+For an index greater than 2, the nonprincipal characters include powers that cannot all satisfy this cancellation. Thus index 2 is the only nontrivial family where every contributing character separately vanishes in the zero-digit statistic. This does not exclude a more subtle joint cancellation involving higher Gauss sums. That exclusion, and control of the unbounded-index tail, remain necessary for the complete atom conjecture.
+
+Higher-index finite-range moments require care. Cubic Gauss sums have a famous slowly decaying numerical bias; Dunn--Radziwi\l\l identify the corresponding secondary term under GRH \cite{dr}. Their result is not a formula for our digit means, but it warns against treating a finite-range mean in the index-3 data as an asymptotic constant.
+
+\section{General integer denominators}
+
+For $n=2^a5^bq$ with $(q,10)=1$ and $h=\max(a,b)$, the periodic tail of $1/n$ is the purely periodic part of
+\[
+ \frac{2^{h-a}5^{h-b}}{q}.
+\]
+Its remainder set is a unit coset of $\langle10\rangle\bmod q$, not necessarily the subgroup itself. This distinction matters for fluctuations. The unit group for composite $q$ can be noncyclic, so the prime-index model does not simply carry over.
+
+The separate experiment counts all nonterminating denominators up to 100,000 (99,928 cases), then 5,000 uniformly sampled integers without replacement in each of seven windows, for 134,928 nonterminating denominators in total. It handles the initial nonperiodic prefix by the exact coset formula. Independent direct decimal long division, without factorization-based prefix removal, verified 1,016 cases.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Integer range&Cases&Mean $Z_0$&SD&Skewness\\
+\midrule
+$n\le100,000$&99,928&0.1122&0.2409&1.2036\\
+$(5,10]$ million&5,000&0.0746&0.2328&0.6988\\
+$(10,20]$ million&5,000&0.0687&0.2223&0.7009\\
+$(20,50]$ million&5,000&0.0607&0.2276&0.8269\\
+$(50,100]$ million&5,000&0.0556&0.2217&0.5403\\
+\bottomrule
+\end{tabular}
+\end{center}
+The square-root scale remains informative through this range, but the mean and shape drift. These data do not justify transferring the prime atom weights or specifying a Gaussian limit. A lower-confidence conjecture is existence of a distinct nondegenerate limiting vector law at the same scale; its precise form remains undetermined. Tightness alone is a safer first target. We do not claim this weaker conjecture is established by the experiment.
+
+The first-order density-one block-uniformity statement remains valid unconditionally. Kurlberg--Pomerance give the required almost-all multiplicative-order lower bound \cite{kp}. For a subgroup $H$ of the units modulo $q$ and a unit coset $aH$, character expansion and Gauss sums give
+\[
+ \left|\sum_{r\in aH}e(hr/q)\right|\le\sqrt{q\gcd(q,h)}.
+\]
+Erd\H{o}s--Tur\'an then yields
+\[
+ D(aH/q)\ll\inf_{L\ge1}\left(\frac1L+\frac{\sqrt q}{|H|}\sqrt L\right)
+ \ll\left(\frac{\sqrt q}{|H|}\right)^{2/3}
+\]
+when $|H|\ge\sqrt q$. The bound is uniform in the coset. This first-order conclusion supplies no Gaussian second-order law.
+
+\section{What would settle the proposed conjecture}
+
+The index-2 component is the most concrete theorem target: write the conditional corollary and the finite-field local-law calculation as a fully audited argument, with the precise field-RH hypothesis. It already explains the extra scalar atom, the nonzero mean shifts, and the two-dimensional supports.
+
+For higher fixed indices, the required inputs are joint laws of normalized Gauss sums and the finite character values, conditional on the exact order of 10. The character powers are related, so assigning their phases independently would be another unproved and potentially incorrect simplification. One must then establish component tightness and exclude additional atoms in scalar projections.
+
+Finally, to assemble the full prime mixture, control the prime probability of indices exceeding $M$ uniformly as first $X\to\infty$ and then $M\to\infty$. This prevents mass from escaping to index infinity. The composite-denominator problem needs a separate treatment of its Chinese-remainder structure and unit cosets.
+
+\section*{Reproduction and package contents}
+
+The accompanying archive contains exact count tables, C++ generators, independent checks, model simulation, deterministic moment calculations, plotting scripts, this source, the PDF, and verified-source notes. Principal commands, run at the archive root:
+\begin{verbatim}
+g++ -O3 -fopenmp -std=c++17 \
+  prime_statistics/repetend_primes.cpp -o /tmp/repetend_primes
+/tmp/repetend_primes
+python3 prime_statistics/analyze_primes.py
+python3 prime_statistics/atom_checks.py
+python3 prime_statistics/check_rank2.py
+
+g++ -O3 -std=c++17 prime_statistics/euler_model.cpp \
+  -o /tmp/euler_model
+/tmp/euler_model prime_statistics/euler_biased.csv 10000 50000 1
+/tmp/euler_model prime_statistics/euler_fair.csv 10000 50000 0
+/tmp/euler_model prime_statistics/euler_biased_cutoff1000.csv \
+  1000 50000 1
+
+g++ -O3 -std=c++17 integer_statistics/integer_experiment.cpp \
+  -o /tmp/integer_experiment
+/tmp/integer_experiment integer_statistics/integers.csv
+/tmp/integer_experiment integer_statistics/integers_high.csv high
+python3 compare_models.py
+cd output
+pdflatex -interaction=nonstopmode repetend_fluctuation_report.tex
+pdflatex -interaction=nonstopmode repetend_fluctuation_report.tex
+\end{verbatim}
+Python dependencies are NumPy, pandas, SciPy, Matplotlib, and SymPy for the symbolic checks. A prime sieve through $10^8$ uses about 400 MB. Monte Carlo CSVs use finite decimal output precision; all observed digit counts are exact integers. Descriptive Gaussian comparisons do not use significance thresholds to certify an asymptotic claim.
+
+\begingroup\small\setlength{\parskip}{0pt}
+\begin{thebibliography}{9}\setlength{\itemsep}{3pt}
+\bibitem{hl} A. Hussain and Y. Lamzouri, \emph{The limiting distribution of Legendre paths}, J. \'{E}c. polytech. Math. \textbf{11} (2024), 589--611. Theorem 1.1 and Section 3.2. \href{https://doi.org/10.5802/jep.260}{doi:10.5802/jep.260}; \href{https://arxiv.org/abs/2304.13025}{arXiv:2304.13025}.
+\bibitem{hkms} S. Hu, M.-S. Kim, P. Moree, and M. Sha, \emph{Irregular primes with respect to Genocchi numbers and Artin's primitive root conjecture}, arXiv:1809.08431v2 (2019), Theorem 3.1. \url{https://arxiv.org/html/1809.08431v2}.
+\bibitem{moree} P. Moree, \emph{Near-primitive roots}, Funct. Approx. Comment. Math. \textbf{48.1} (2013), 133--145. \url{https://arxiv.org/abs/1112.5090}.
+\bibitem{lms} H. W. Lenstra Jr., P. Moree, and P. Stevenhagen, \emph{Character sums for primitive root densities}, Math. Proc. Cambridge Philos. Soc. \textbf{157} (2014), 489--511. \url{https://arxiv.org/abs/1112.4816}.
+\bibitem{girstmair} K. Girstmair, \emph{On the decimal and octal digits of $1/p$}, arXiv:2510.07873v6 (27 April 2026), Theorem 1. Version of record: Archiv der Mathematik, \href{https://doi.org/10.1007/s00013-026-02252-z}{doi:10.1007/s00013-026-02252-z}. \url{https://arxiv.org/html/2510.07873v6}.
+\bibitem{dr} A. Dunn and M. Radziwi\l\l, \emph{Bias in cubic Gauss sums: Patterson's conjecture}, Annals of Mathematics \textbf{200} (2024), 967--1057. \href{https://doi.org/10.4007/annals.2024.200.3.3}{doi:10.4007/annals.2024.200.3.3}.
+\bibitem{kp} P. Kurlberg and C. Pomerance, \emph{On the periods of the linear congruential and power generators}, Acta Arithmetica \textbf{119} (2005), 149--169, Theorem 1. \url{https://math.dartmouth.edu/~carlp/PDF/par11.pdf}.
+\end{thebibliography}
+\endgroup
+\end{document}

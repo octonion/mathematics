@@ -1,0 +1,14 @@
+{
+  "solver": "copt",
+  "m": 8,
+  "n": 107,
+  "predecessor": 97,
+  "status": "7",
+  "objective": -0.3380383425972129,
+  "elapsed_seconds": 23.515278077000403,
+  "gpu": 0,
+  "objective_scale": 1.0,
+  "normalization": "beta",
+  "recomputed_float_gap": -0.3373760649951181,
+  "min_psd_eigenvalue": 5.986922273603172e-07
+}

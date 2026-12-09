@@ -1,0 +1,21 @@
+{
+  "certificate": "copt_m8_n108_r16_98_gpu0_beta_eigen.dual",
+  "m": 8,
+  "n": 108,
+  "predecessor_R3_16_upper": 98,
+  "exact_model_regenerated": true,
+  "rows_bounds_and_contractions_match": true,
+  "arithmetic": {
+    "thm_id": "CERT_R317_le_108_m8",
+    "file": "copt_m8_n108_r16_98_gpu0_beta_eigen.dual",
+    "n_vars": 902,
+    "n_eq": 56,
+    "n_le": 220,
+    "n_blk": 117,
+    "gap_num": 827499618499884790994790308994169243429102723,
+    "gap_den": 827502807663567489814733178556907520000000000,
+    "gap_float": 0.9999961460388374,
+    "elapsed_s": 0.20198416709899902
+  },
+  "elapsed_seconds": 3.647171894001076
+}

@@ -1,0 +1,77 @@
+[22:21:41] Loading model_m9_n107_r16_97.pkl
+[22:21:54] Optimizing 8133 eigenvector directions
+Cardinal Optimizer v8.0.7. Build date Sep 20 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Setting parameter 'Threads' to 8
+Setting parameter 'TimeLimit' to 180
+Setting parameter 'FeasTol' to 1e-09
+Setting parameter 'DualTol' to 1e-09
+Model fingerprint: 2ba61f4a
+
+Using Cardinal Optimizer v8.0.7 (e9a62f7d0e) on Linux (Ubuntu 26.04.1 LTS - x86_64)
+The CPU model is AMD Ryzen 9 5950X 16-Core Processor
+Hardware has 16 physical cores and 32 logical cores. Using instruction set X86_NATIVE (1)
+Minimizing an LP problem
+
+The original problem has:
+    2390 rows, 11184 columns and 7012341 non-zero elements
+The presolved problem has:
+    2383 rows, 9506 columns and 5788338 non-zero elements
+
+Starting the simplex solver using up to 8 threads
+
+Problem info:
+    Range of matrix coefficients:    [3e-09,2e+03]
+    Range of rhs coefficients:       [1e+00,3e+01]
+    Range of bound coefficients:     [0e+00,0e+00]
+    Range of cost coefficients:      [8e-03,2e+02]
+
+Method   Iteration           Objective  Primal.NInf   Dual.NInf        Time
+Dual             0    0.0000000000e+00         1897           0       3.52s
+Dual           101    1.3118381092e-09         1012           0       3.61s
+Dual           202    6.6331290225e-08         1034           0       3.82s
+Dual           303    6.7341903915e-08         1032           0       4.11s
+Dual           404    2.7042008122e-07          991           0       4.48s
+Dual           509    2.7060894804e-07          837           0       4.73s
+Dual           634    7.0509649534e-07          974           0       5.28s
+Dual           779    7.0534406248e-07          956           0       6.63s
+Dual           960    1.4185138425e-06          962           0       8.51s
+Dual          1148    2.3837036030e-06          972           0      10.80s
+Dual          1353    2.3843569946e-06         1073           0      13.69s
+Dual          1557    3.7192386737e-06          997           0      15.65s
+Dual          1774    5.3686746429e-06         1105           0      16.40s
+Dual          2007    5.3698606377e-06         1051           0      17.28s
+Dual          2254    7.4597421920e-06         1029           0      18.32s
+Dual          2497    7.4618766786e-06          971           0      19.46s
+Dual          2774    1.0281044236e-05          967           0      21.68s
+Dual          3061    1.0286379862e-05         1116           0      26.23s
+Dual          3366    1.3824421955e-05         1061           0      34.78s
+Dual          3689    1.3832118112e-05         1107           0      37.00s
+
+Method   Iteration           Objective  Primal.NInf   Dual.NInf        Time
+Dual          4050    1.3840633770e-05          958           0      42.15s
+Dual          4192    1.8109614426e-05         1118           0      46.46s
+Dual          4630    1.8128899492e-05         1195           0      55.19s
+Dual          5036    1.8143895054e-05         1128           0      65.98s
+Dual          5457    1.8157935993e-05         1147           0      73.04s
+Dual          5928    1.8181453147e-05         1046           0      85.87s
+Dual          6388    1.8215358345e-05         1087           0     100.37s
+Dual          6802    1.8250354526e-05         1076           0     104.83s
+Dual          7270    1.8290942044e-05         1145           0     120.48s
+Dual          7734    1.8315813279e-05         1076           0     131.49s
+Dual          8164    1.8354497465e-05         1182           0     144.37s
+Dual          8582    2.4347817776e-05         1156           0     158.92s
+Dual          8968    2.4365515305e-05         1148           0     171.96s
+Dual          9375    2.4412984495e-05         1161           0     178.43s
+
+Solving unfinished
+Status: Timeout  Objective: -  Iterations: 9538  Time: 180.06s
+Traceback (most recent call last):
+  File "/home/clong/Documents/Codex/2026-11-30/i-m-curious-is-this-something/work/ramsey-pilot/polish_eigen.py", line 68, in <module>
+    args=ap.parse_args();polish(args.solution,args.rank_cap,args.relative_cutoff)
+                         ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/clong/Documents/Codex/2026-11-30/i-m-curious-is-this-something/work/ramsey-pilot/polish_eigen.py", line 50, in polish
+    assert task.haslpsol
+           ^^^^^^^^^^^^^
+AssertionError

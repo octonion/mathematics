@@ -1,0 +1,827 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=25mm]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{5}
+
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage{needspace}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Extensions of Bachmann's determinant}
+\fancyhead[R]{\small Research note}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\AtBeginDocument{\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}}
+\pdfmapfile{+lm.map}
+\pdfmapfile{+cm.map}
+\pdfmapfile{+symbols.map}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Nonrationality and density bounds from Bachmann's determinant},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Nonrationality and density bounds from Bachmann's determinant}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{Extensions, exact checks, and implications for the p-adic
+proof program}
+\author{}
+\date{November 27, 2026}
+
+\begin{document}
+\maketitle
+
+\section{Scope and conclusions}\label{scope-and-conclusions}
+
+Henrik Bachmann's three-page manuscript, \emph{There are infinitely many
+non-Wolstenholme primes} (November 27, 2026), proves that \[
+Z_{\mathcal A}(3)\ne0.
+\] This selects weight three from Matsusaka's alternative that at least
+one of \(Z_{\mathcal A}(3)\) and \(Z_{\mathcal A}(5)\) is nonzero. The
+argument uses parity to isolate a single cubic harmonic sum, then
+compares a determinant's prime divisibility with its rational
+denominator and ordinary size.
+
+This note gives additional deductions from that construction, with their
+proofs. They are not statements attributed to the manuscript, and no
+claim of priority or independent publication is made. The strongest
+qualitative deduction is \[
+\boxed{Z_{\mathcal A}(3)\notin\mathbb Q.}
+\] A rational shift of the matrix already proves this with Bachmann's
+original parameters. Moving the lower endpoint from \(2m\) to \(5m/2\),
+for even \(m\), strengthens the estimates further. The resulting
+statements include positive lower density of disagreement with every
+rational value, and a universal sixteenth-power obstruction that
+improves the translated exponent 64 in the observation supplied with the
+original question to 16.
+
+The supplied proof was audited for parity, reflection, the Bernoulli
+congruence, oriented interval identities, determinant nonvanishing,
+denominator scaling, and archimedean size. No gap was found in those
+steps. The exact checks listed at the end supplement the proofs; they do
+not replace the asymptotic arguments. The author's public publications
+page also lists this manuscript as a preprint.
+
+The distinction relevant to the earlier research is precise: these are
+statements about a sequence indexed by varying primes. They do not
+establish irrationality of a zeta value in one specified
+\(\mathbb Q_p\).
+
+\section{Notation and results}\label{notation-and-results}
+
+Write
+
+\[
+z=Z_{\mathcal A}(3)=\bigl(B_{p-3}/3\bmod p\bigr)_p,
+\qquad
+\mathcal A=\prod_p\mathbb F_p/\bigoplus_p\mathbb F_p.
+\]
+
+\Needspace{5\baselineskip}
+
+For fixed \(c\in\mathbb Q\), let
+
+\[
+B_c=\{p:p\nmid\operatorname{den}(c),\ z_p\ne c\bmod p\},
+\quad
+\theta_{B_c}(X)=\sum_{p\le X,\,p\in B_c}\log p.
+\]
+
+The finitely many excluded primes never affect the conclusions.
+
+The following assertions are proved below.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  For every \(c\in\mathbb Q\), \[
+  \liminf_{X\to\infty}\frac{\theta_{B_c}(X)}X\ge\lambda,
+  \qquad \lambda=\frac{8-2\sqrt{15}}9=0.028225923\ldots.
+  \] Equivalently, the lower relative density of \(B_c\) among primes is
+  at least \(\lambda\).
+\item
+  If a set of primes \(E\) has relative density \(\epsilon<2/31\), then
+  \(z_p=c\pmod p\) cannot hold at every sufficiently large prime outside
+  \(E\). In particular, if \(B_c\) has a relative density, that density
+  is at least \(2/31\).
+\item
+  In particular, \(z\notin\mathbb Q\).
+\item
+  For every \(c\in\mathbb Q\) and every \(v\in\mathcal A\), \[
+  (z-c)^{16}+v^{16}\ne0\quad\text{in }\mathcal A.
+  \] Thus, for arbitrary \(Y\in\mathcal A\) and \(a,b\in\mathbb Q\), \[
+  (z-a)^{16}+(Y-b)^{16}\ne0.
+  \]
+\item
+  The upper relative density of \(B_c\) is at least \[
+  \delta_* = \frac{19-5\sqrt{13}}{27}=0.036009023\ldots.
+  \]
+\end{enumerate}
+
+For clarity, the three different density assertions are \[
+\begin{aligned}
+\liminf_{X\to\infty}\frac{\pi_{B_c}(X)}{\pi(X)}
+  &\ge\frac{8-2\sqrt{15}}9=0.028225923\ldots,\\
+\limsup_{X\to\infty}\frac{\pi_{B_c}(X)}{\pi(X)}
+  &\ge\frac{19-5\sqrt{13}}{27}=0.036009023\ldots,\\
+\lim_{X\to\infty}\frac{\pi_{B_c}(X)}{\pi(X)}
+  &\ge\frac2{31}=0.064516129\ldots\quad\text{if the limit exists}.
+\end{aligned}
+\] Here \(\pi_{B_c}(X)\) counts primes of \(B_c\) up to \(X\). These are
+proportions among primes, not densities among all positive integers. For
+\(c=0\), \(B_c\) is the set of non-Wolstenholme primes.
+
+All conclusions concern the sequence of reductions as the prime varies.
+They do not establish irrationality of a zeta value at one fixed prime.
+
+\section{The harmonic congruence}\label{the-harmonic-congruence}
+
+The only Bernoulli input is Bachmann's Lemma 2.1: \[
+H_{\lfloor p/6\rfloor}^{(3)}\equiv-30B_{p-3}\pmod p\qquad(p>5).
+\] For completeness, put \(d=p-3\) and \(h=\lfloor p/6\rfloor\).
+Fermat's theorem and the Bernoulli polynomial power-sum formula give \[
+H_h^{(3)}\equiv\frac{B_d(h+1)-B_d}{d}\pmod p.
+\] Modulo \(p\), \(h+1\) is \(1/6\) or \(5/6\). Since \(d\) is even, the
+reflection identity identifies the two Bernoulli polynomial values. The
+multiplication formula, with inclusion-exclusion over the reduced
+residues modulo 6, gives \[
+2B_d(1/6)=(2^{1-d}-1)(3^{1-d}-1)B_d
+\equiv182B_d\pmod p.
+\] Thus \(B_d(1/6)-B_d\equiv90B_d\), and division by
+\(d\equiv-3\pmod p\) gives the claimed factor \(-30\). All reductions
+are defined: the relevant Bernoulli denominators and powers of 6 are
+units at \(p>5\).
+
+\section{The cubic coefficient and rational
+shift}\label{the-cubic-coefficient-and-rational-shift}
+
+For \(1\le a\le m\) and \(r=1,2\), put
+
+\[
+E_{a,r}(t)=(t+a)^{-r}+(-1)^r(t-a)^{-r},\qquad
+O_{a,r}(t)=(t+a)^{-r}-(-1)^r(t-a)^{-r}.
+\]
+
+For \(R=E_{a,r}O_{b,s}\), write its partial fraction decomposition as
+\(R=\sum_{x,k}c_{x,k}(t+x)^{-k}\), using distinct signed pole locations.
+The matrix of total cubic coefficients is
+
+\[
+C_m[(a,r),(b,s)] := \sum_xc_{x,3}
+=2\delta_{ab}\mathbf1_{r+s=3}.
+\tag{1}
+\]
+
+Indeed, for \(a\ne b\) each pole has order at most two. For \(a=b\), the
+products with \(r+s=3\) have pure cubic terms \((t+a)^{-3}+(t-a)^{-3}\),
+while their mixed terms have pole order at most two. The product
+\(E_{a,2}O_{a,2}\) is \((t+a)^{-4}-(t-a)^{-4}\). Thus, with indices
+ordered by \(a\), \(C_m\) is the block diagonal matrix with blocks
+\(\begin{psmallmatrix}0&2\\2&0\end{psmallmatrix}\).
+
+For a positive integer \(x\), let
+
+\[
+D_{x,k}(u)=\sum_{j=1}^x(u+j)^{-k},\qquad
+D_{-x,k}(u)=-\sum_{j=0}^{x-1}(u-j)^{-k}.
+\]
+
+Take \(m\) even and set \(A=5m/2\). Define
+
+\[
+T^{A}_{R}(u)=\sum_{x,k}c_{x,k}\bigl(D_{x,k}(u)-H_{A+x}^{(k)}\bigr),
+\quad
+K_m^{A}[R]=T^{A}_{R}(-1/6),
+\]
+
+and the rational-endpoint matrix
+
+\[
+M_m(c)=K_m^{A}-90c\,C_m.
+\tag{2}
+\]
+
+Oddness of \(R\), the cancellation of total simple-pole coefficients,
+and the identity \(D_{-x,k}(-1-u)=(-1)^{k+1}D_{x,k}(u)\) give
+
+\[
+T_R^{A}(-1-u)=T_R^{A}(u),\qquad
+\sum_{n=A+1}^{h}R(n)=T_R^{A}(h)+H_h^{(3)}\sum_xc_{x,3}.
+\tag{3}
+\]
+
+The sum is oriented when \(h<A\). For \(p>5\), \(h=\lfloor p/6\rfloor\),
+Bachmann's Lemma 2.1 gives
+
+\[
+H_h^{(3)}\equiv-30B_{p-3}=-90z_p\pmod p.
+\tag{4}
+\]
+
+Since \(h\equiv-1/6\) or \(-5/6\pmod p\), equations (2)--(4) show that,
+at every sufficiently large prime \(p>6m+1\) outside \(B_c\),
+
+\[
+M_m(c)\equiv\sum_{n=A+1}^{h}
+\bigl(E_{a,r}(n)\bigr)_{a,r}\bigl(O_{b,s}(n)\bigr)_{b,s}^{\mathsf T}
+\pmod p.
+\tag{5}
+\]
+
+All nodes are greater than \(m\) and less than \(p-m\), so all
+evaluations are defined. In particular,
+
+\[
+\operatorname{rank}_{\mathbb F_p}M_m(c)\le\left|\lfloor p/6\rfloor-\frac{5m}{2}\right|.
+\tag{6}
+\]
+
+\section{Nonzero determinants from a union of two
+progressions}\label{nonzero-determinants-from-a-union-of-two-progressions}
+
+Suppose \(q\notin B_c\) is a sufficiently large prime congruent to
+either \(1\) or \(5\pmod {54}\). Write
+
+\[
+q=54n+r,\quad r\in\{1,5\},\quad m=2n.
+\]
+
+Then \(A=5n\), \(h=9n\), and the oriented interval in (5) contains
+exactly \(4n=2m\) nodes, namely \(5n+1,\ldots,9n\).
+
+Let \(D(t)=\prod_{a=1}^m(t^2-a^2)^2\). Multiplication by \(D(t)\) turns
+the \(2m\) even functions \(E_{a,r}\) into a basis of the polynomials
+\(P(t^2)\) with \(\deg P<2m\), and turns the \(2m\) odd functions
+\(O_{a,r}\) into a basis of \(tP(t^2)\) with \(\deg P<2m\). Degree
+bounds follow from parity and decay. Independence follows by looking at
+principal parts at the distinct poles \(t=-a\).
+
+At the stated nodes, \(D\ne0\) and \(t\ne0\pmod q\). Their squares are
+distinct, because the sum of two nodes is at most \(18n<q\). Polynomial
+interpolation therefore shows that the two square evaluation matrices in
+(5) are invertible. Their product is invertible, and hence
+
+\[
+\det M_m(c)\ne0.
+\tag{7}
+\]
+
+The union of the two prime progressions has relative density
+\(2/\varphi(54)=1/9\). Both classes matter: a single class has density
+only \(1/18\).
+
+\section{Denominator and archimedean
+bounds}\label{denominator-and-archimedean-bounds}
+
+Write the nonzero determinant as \(N_m/Q_m\), in lowest terms with
+\(Q_m>0\). Then
+
+\[
+\log Q_m\le\left(\frac{87}{4}+o(1)\right)m^2,
+\qquad
+\log|N_m|\le\left(\frac{87}{4}+o(1)\right)m^2.
+\tag{8}
+\]
+
+Here are the denominator details. The standard partial-fraction
+coefficient at a pole \(-x\), coming from distinct signed shifts
+\(x,y\), is an integer of bounded size times \((y-x)^{-(r+s-k)}\). Every
+base occurring in \(D_{x,k}(-1/6)\) and \(H_{A+x}^{(k)}\) is at most
+\(Y=6m+1\) in absolute value, while \(|y-x|\le2m\). For each prime, row
+scaling of order \(r\lfloor\log Y/\log p\rfloor\) and column scaling of
+order \(s\lfloor\log Y/\log p\rfloor\) suffice. Primes up to \(\sqrt Y\)
+contribute \(o(m^2)\). Those between \(\sqrt Y\) and \(2m\) contribute
+at most \((12+o(1))m^2\).
+
+For \(p>2m\), pole differences are units. A denominator from the pair of
+signed shifts \(\pm a\) can be divisible by \(p\) only if
+
+\[
+a\ge\min\{p-5m/2,(p-1)/6\}.
+\tag{9}
+\]
+
+Scaling row \((a,r)\) by \(p^r\) and column \((a,s)\) by \(p^s\) for all
+such indices clears the matrix. At distinct poles the orders are at most
+the appropriate row or column order; at a common pole the combined
+scaling supplies order \(r+s\). Thus the determinant denominator costs
+at most six times the number of active indices. The prime number theorem
+gives
+
+\[
+\begin{aligned}
+\limsup\frac{\log Q_m}{m^2}
+&\le12+6\int_2^{5/2}1\,dt
++6\int_{5/2}^{3}(7/2-t)\,dt
++\int_3^6(6-t)\,dt\\
+&=12+3+\frac94+\frac92=\frac{87}{4}.
+\end{aligned}
+\tag{10}
+\]
+
+Adding \(-90cC_m\) changes the denominator cost by at most
+\(2m\log\operatorname{den}(90c)=O_c(m)\). Every ordinary absolute entry
+is \(O_c(\log(2m))\), since partial-fraction coefficients are uniformly
+bounded and only harmonic sums of bounded order occur. Hadamard's
+inequality gives \(\log|\det M_m(c)|\le O_c(m\log m)\). This establishes
+both bounds in (8).
+
+\section{The rank weight}\label{the-rank-weight}
+
+Set
+
+\[
+w(t)=
+\begin{cases}
+t/6-1/2,&6<t\le15,\\
+9/2-t/6,&15<t<27,\\
+0,&\text{otherwise}.
+\end{cases}
+\]
+
+At a good prime in \((6m+1,27m)\), the rank defect in (6) is
+\(mw(p/m)+O(1)\). A \(p\)-integral matrix of size \(2m\) and rank
+\(j\pmod p\) has determinant divisible by \(p^{2m-j}\). Consequently,
+
+\[
+\log|N_m|\ge
+\sum_{6m+1<p<27m,\ p\notin B_c}mw(p/m)\log p-O(m\log m),
+\tag{11}
+\]
+
+and
+
+\[
+\int_6^{27}w(t)\,dt=
+\int_6^{15}(t/6-1/2)\,dt+
+\int_{15}^{27}(9/2-t/6)\,dt
+=\frac{93}{4}.
+\tag{12}
+\]
+
+The margin over the denominator estimate is \(93/4-87/4=3/2\).
+
+\section{Exceptional sets of existing
+density}\label{exceptional-sets-of-existing-density}
+
+Suppose \(E\) has density \(\epsilon<2/31\), and \(z_p=c\) outside
+\(E\), apart from finitely many primes. Since \(\epsilon<1/9\),
+infinitely many primes in the seed union lie outside \(E\). Thus (7)
+supplies unbounded even \(m\) with nonzero determinant. Partial
+summation and \(\theta_E(X)=\epsilon X+o(X)\) give, along these \(m\),
+
+\[
+\log|N_m|\ge\left((1-\epsilon)\frac{93}{4}+o(1)\right)m^2.
+\]
+
+But \((1-\epsilon)93/4>87/4\) exactly when \(\epsilon<2/31\),
+contradicting (8). This proves the exceptional-set assertion; taking
+\(E=\varnothing\) proves nonrationality.
+
+\section{Positive lower density without a density
+assumption}\label{positive-lower-density-without-a-density-assumption}
+
+Let \(S\) denote the seed union \(p\equiv1,5\pmod{54}\), so that
+\(\theta_S(X)=X/9+o(X)\). First consider any sufficiently large good
+seed \(q=27m+r\), with \(m\) even and \(r\in\{1,5\}\). Its determinant
+is nonzero by (7). Combining (8), (11), and (12), the bad-prime loss
+
+\[
+L_m:=\sum_{6m+1<p<27m,\ p\in B_c}mw(p/m)\log p
+\]
+
+must satisfy \(L_m\ge(3/2-o(1))m^2\). Set \(\rho=\theta_{B_c}(q)/m\). If
+\(\rho\ge1\), the desired bound below is automatic. Suppose \(\rho<1\).
+
+For \(0\le t\le2\), the support of \(w>t\) is contained in the interval
+\((3+6t,27-6t)\), of length \(24-12t\). The prime number theorem,
+uniformly for endpoints in a fixed compact multiple of \(m\), bounds the
+prime weight on this interval by \(m(24-12t)+o(m)\). The bad-prime
+weight is also at most \(\rho m\). Layer cake therefore gives
+
+\[
+\frac{L_m}{m^2}
+\le\int_0^2\min\{\rho,24-12t\}\,dt+o(1)
+=2\rho-\frac{\rho^2}{24}+o(1).
+\]
+
+The left cutoff at \(6\) only decreases available weight, so it cannot
+invalidate this upper bound. On \(0\le\rho<1\) the final expression is
+increasing. Solving
+
+\[
+2\rho-\frac{\rho^2}{24}=\frac32
+\]
+
+gives the smaller root \(\rho_*=24-6\sqrt{15}\). Consequently every
+sufficiently large good seed satisfies
+
+\[
+\theta_{B_c}(q)\ge\bigl(\lambda-o(1)\bigr)q,
+\qquad
+\lambda=\frac{\rho_*}{27}=\frac{8-2\sqrt{15}}9.
+\tag{13}
+\]
+
+Now let \(X\) be arbitrary. If only finitely many good seeds exist,
+\(B_c\) contains all sufficiently large primes of \(S\), so its lower
+density is at least \(1/9>\lambda\). Otherwise, let \(q=q(X)\) be the
+largest good seed not exceeding \(X\). Then \(q(X)\to\infty\), and every
+seed in \((q,X]\) is bad. Thus
+
+\[
+\begin{aligned}
+\theta_{B_c}(X)
+&\ge\theta_{B_c}(q)+\theta_S(X)-\theta_S(q)\\
+&\ge\lambda q+\frac{X-q}{9}-o(X)\\
+&\ge\lambda X-o(X),
+\end{aligned}
+\]
+
+because \(1/9>\lambda\). The errors are uniform \(o(X)\) since
+\(q\le X\) and \(q\to\infty\); no estimate on gaps between good seeds is
+needed. This proves the lower-density assertion. A simpler argument
+using \(L_m\le2m\theta_{B_c}(q)\), followed by the same last-seed step,
+gives the slightly weaker lower bound \(1/36\).
+
+The equivalence with relative prime density follows from
+\(\theta_B(X)=\pi_B(X)\log X+O(X/\log X)\), uniformly for subsets of
+primes, and the prime number theorem.
+
+\section{A stronger upper-density
+bound}\label{a-stronger-upper-density-bound}
+
+Let
+
+\[
+ \delta=\limsup_{X\to\infty}\frac{\theta_{B_c}(X)}X.
+\]
+
+Suppose \(\delta<\delta_*=(19-5\sqrt{13})/27<0.04\). Since
+\(\delta_*<1/9\), infinitely many seeds of \(S\) are good, and hence
+there is an unbounded sequence of even \(m\) for which the loss
+inequality \(L_m\ge(3/2-o(1))m^2\) holds.
+
+Fix \(D\in(\delta,\delta_*)\). For all sufficiently large \(t\),
+\(\theta_{B_c}(t)\le Dt\). Write \(b_m=\theta_{B_c}(15m)/m\), so
+\(0\le b_m\le15D\). Prime capacity gives, uniformly on the specified
+intervals,
+
+\[
+ \frac{\theta_{B_c}(mx)}m\ge(b_m-15+x)_++o(1),\quad6\le x\le15,
+\]
+
+\[
+ \frac{\theta_{B_c}(mx)}m\le\min\{Dx,b_m+x-15\}+o(1),\quad15\le x\le27.
+\]
+
+These follow respectively by bounding the bad-prime mass in \((mx,15m]\)
+and \((15m,mx]\) by the total prime mass there. Partial summation gives
+
+\[
+ \frac{L_m}{m^2}
+ =-\frac{\theta_{B_c}(6m)}{2m}
+ -\frac16\int_6^{15}\frac{\theta_{B_c}(mx)}m\,dx
+ +\frac16\int_{15}^{27}\frac{\theta_{B_c}(mx)}m\,dx+o(1).
+\]
+
+Since \(D<0.04\), all cutoffs below lie strictly inside their
+integration intervals. Dropping the nonpositive boundary term and
+evaluating the two triangular corrections yields
+
+\[
+ \frac{L_m}{m^2}
+ \le42D-\frac1{12}\left(b_m^2+\frac{(15D-b_m)^2}{1-D}\right)+o(1)
+ \le42D-\frac{75D^2}{4(2-D)}+o(1).
+\]
+
+The last inequality minimizes the quadratic at \(b_m=15D/(2-D)\). The
+function on the right is increasing throughout \([0,0.04]\), and it
+equals \(3/2\) at the smaller root of
+
+\[
+ 81D^2-114D+4=0,
+\]
+
+namely \(D=\delta_*\). Thus \(D<\delta_*\) contradicts that loss
+inequality. Therefore
+
+\[
+ \boxed{\limsup_{X\to\infty}\frac{\theta_{B_c}(X)}X
+ \ge\frac{19-5\sqrt{13}}{27}
+ =0.036009023062224\ldots.}\tag{14}
+\]
+
+\section{Universal sixteenth-power
+obstruction}\label{universal-sixteenth-power-obstruction}
+
+Suppose \((z-c)^{16}+v^{16}=0\) in \(\mathcal A\). For all sufficiently
+large primes, the coordinate equation holds. In the cyclic group
+\(\mathbb F_p^\times\), \(-1\) is a sixteenth power precisely when
+\(p\equiv1\pmod{32}\): writing \(p-1=N\), the equation
+\(16j\equiv N/2\pmod N\) is soluble exactly when \(32\mid N\).
+
+At any other odd prime, a solution \(u^{16}+v^{16}=0\) forces \(u=v=0\).
+Consequently \(z_p=c\) outside
+
+\[
+E=\{p:p\equiv1\pmod{32}\},
+\]
+
+apart from finitely many primes. This set has density
+\(1/\varphi(32)=1/16<2/31\), contradicting the exceptional-set
+assertion. The determinant margin in this particular application is
+small but positive:
+
+\[
+\frac{15}{16}\frac{93}{4}-\frac{87}{4}
+=\frac{1395-1392}{64}=\frac3{64}>0.
+\]
+
+The same argument gives an affine-invariant formulation. If
+\(x=\lambda z\) with \(0\ne\lambda\in\mathbb Q\), \(y\in\mathcal A\),
+and
+
+\[
+\binom UV=A\binom xy+b,
+\qquad A\in\operatorname{GL}_2(\mathbb Q),\quad b\in\mathbb Q^2,
+\]
+
+then \(U^{16}+V^{16}\ne0\). Otherwise, outside the same exceptional
+class both \(U,V\) vanish, forcing \(x\), hence \(z\), to equal a fixed
+rational endpoint there. This includes the screenshot's pair once the
+convention-dependent identity
+\(\zeta_{\mathcal A}(2,1)=\pm3Z_{\mathcal A}(3)\) is fixed.
+
+\section{Why the endpoint was moved}\label{why-the-endpoint-was-moved}
+
+For a rational anchor \(A=\kappa m\) with \(2\le\kappa\le3\) and
+\(\kappa m\in\mathbb Z\), the same denominator and rank computations
+give
+
+\[
+D(\kappa)=18+\frac35\kappa^2,
+\qquad S(\kappa)=24-3(3-\kappa)^2.
+\]
+
+Thus
+
+\[
+S(\kappa)-D(\kappa)
+=-21+18\kappa-\frac{18}{5}\kappa^2
+\]
+
+is maximized at \(\kappa=5/2\), giving the margin \(3/2\). The ratio
+\((S-D)/S\) is maximized at \((-29+\sqrt{1921})/6\), but \(5/2\) has
+particularly simple seed progressions of sufficient total density. No
+claim of globally optimal constants is intended.
+
+\section{Further polynomial exclusions and
+limits}\label{further-polynomial-exclusions-and-limits}
+
+The exceptional-set assertion is more general than the sixteenth-power
+example. Let \(F(X,Y)\in\mathbb Q[X,Y]\). Suppose there is a fixed
+rational \(c\) such that, outside a set of primes of existing relative
+density less than \(2/31\), every solution of \(F(u,v)=0\) over
+\(\mathbb F_p\) has \(u=c\). Then \[
+F\bigl(Z_{\mathcal A}(3),Y\bigr)\ne0
+\qquad\text{for every }Y\in\mathcal A.
+\] Otherwise its coordinate equation would force the forbidden rational
+endpoint at all sufficiently large primes outside that exceptional set.
+
+A concrete one-variable example is \[
+\boxed{(z-c)^{17}+(z-c)\ne0\quad(c\in\mathbb Q).}
+\] Indeed, outside \(p\equiv1\pmod{32}\), the equation \(u(u^{16}+1)=0\)
+forces \(u=0\).
+
+Neither this assertion nor nonrationality establishes transcendence of
+\(z\), algebraic independence of weights three and five, or individual
+nonvanishing of \(Z_{\mathcal A}(5)\). The ring \(\mathcal A\) has zero
+divisors and nonrational algebraic elements. In particular, one cannot
+multiply two nonzero assertions and infer that their product is nonzero.
+A product of determinants for several possible rational endpoints
+multiplies the denominator cost, while a prime is guaranteed to
+contribute to only one matching factor. That simple approach does not
+exclude finite sets of possible values.
+
+The present density threshold also does not justify replacing 16 by 8:
+the corresponding exceptional class \(p\equiv1\pmod{16}\) has density
+\(1/8>2/31\). The parameter calculation above optimizes one part of this
+particular construction; none of the numerical bounds is asserted to be
+globally optimal.
+
+\section{Consequences for the earlier p-adic
+work}\label{consequences-for-the-earlier-p-adic-work}
+
+Under the normalization used in the earlier discussion, \[
+\zeta_p^{\mathrm{KL}}(3)=L_p(3,\omega^{-2})
+\equiv\frac{B_{p-3}}3\pmod p\qquad(p>5),
+\] where \(\omega\) is the Teichmuller character. To check the
+normalization, put \(n_j=(p-1)p^j-2\), for \(j\ge1\). Then \(1-n_j\to3\)
+in \(\mathbb Z_p\), and interpolation and the Kummer congruences give \[
+\begin{split}
+L_p(1-n_j,\omega^{-2})
+&=-(1-p^{n_j-1})\frac{B_{n_j}}{n_j}\\
+&\equiv-\frac{B_{p-3}}{p-3}
+\equiv\frac{B_{p-3}}3\pmod p.
+\end{split}
+\] The character at the interpolation point is trivial because
+\(\omega^{-2}\omega^{-n_j}=1\). Passing to the limit gives the displayed
+congruence. See Kellner's formulation of the Kummer congruences and
+interpolation in Source 4. Consequently, for every fixed
+\(c\in\mathbb Q\), \[
+v_p\bigl(\zeta_p^{\mathrm{KL}}(3)-c\bigr)=0
+\] on a set of primes of lower relative density at least
+\((8-2\sqrt{15})/9\), omitting the finitely many primes where \(c\) is
+not integral. This is a concrete statement about local units as the
+prime varies.
+
+It cannot imply irrationality at a specified prime. Altering one
+coordinate, or any finite set of coordinates, leaves an element of
+\(\mathcal A\) unchanged. More basically, a family can consist entirely
+of rational local values while failing to agree with any one rational
+number at almost all primes. A fixed-prime irrationality argument still
+requires nonzero rational or integral approximants, precise height
+bounds, and enough p-adic decay to beat those heights.
+
+The earlier denominator defect therefore remains relevant. In schematic
+notation, let \(H=A(J+\eta)\), with \(\eta\) constant, and let
+\(\sigma_\ell f(q)=f(q^\ell)\). The valid transported identity is \[
+\begin{split}
+H-\ell^{-s}\frac{A}{\sigma_\ell A}\,\sigma_\ell H
+ -(1-\ell^{-s})A\eta
+ =A\bigl(J-\ell^{-s}\sigma_\ell J\bigr).
+\end{split}
+\] An integrality statement for the expression involving \(J\) does not
+automatically become the same statement for uncorrected depletion of
+\(H\). Any repair must estimate the denominator cost of the exact
+transported scalar or matrix, including the gauge ratio and
+inhomogeneous term. It must also preserve the actual coefficient space
+being used.
+
+Bachmann's construction supplies useful design principles: isolate the
+desired weight by symmetry, insert a hypothetical rational value into
+the actual matrix before estimating it, prove nonvanishing for that same
+matrix by interpolation, and compare explicit global height costs with
+explicit rank gains. Here the correction is a fixed rational block
+matrix, so its extra logarithmic denominator cost is only \(O_c(m)\). A
+nonconstant gauge in the earlier argument needs its own proof of a
+comparable bound; the new paper does not supply that bound. Thus it
+strengthens the finite-zeta part of the research and gives a cleaner
+model for a repair, while leaving the fixed-prime irrationality theorem
+unproved by the earlier argument.
+
+\section{Exact checks and
+reproducibility}\label{exact-checks-and-reproducibility}
+
+The accompanying source archive contains this note's LaTeX source and
+two standalone Python/SymPy certificates. Their assertions use rational
+and finite-field arithmetic, without floating-point matrix decisions.
+
+The original-endpoint certificate checks parity, cubic coefficient
+blocks, reflection, 168 oriented moment identities for \(m=1,2,3\), and
+1,560 modular matrix entries. The modified-endpoint certificate checks
+240 oriented moment identities for \(m=2,4\) and 2,128 modular matrix
+entries. Both check the reciprocal-cube congruence at every prime
+\(7\le p<300\). The modified certificate also verifies the profile
+integrals, the margin \(3/2\), and the algebra for the upper-density
+constant exactly.
+
+For the modified endpoint, concrete full-rank examples are:
+
+\begin{longtable}[]{@{}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedleft
+\(m\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(L\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+seed \(q\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(B_{q-3}/3\bmod q\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+evaluation nodes
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+matrix rank
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+2 & 5 & 59 & 30 & \(6,\ldots,9\) & 4 \\
+4 & 10 & 109 & 56 & \(11,\ldots,18\) & 8 \\
+4 & 10 & 113 & 76 & \(11,\ldots,18\) & 8 \\
+\end{longtable}
+
+The rational endpoint in this table is chosen to match the residue at
+the displayed seed; these examples verify the matrix identity and
+interpolation mechanism. They are not evidence that a fixed rational
+endpoint matches infinitely many primes. That possibility is handled by
+the logical alternatives in the proofs.
+
+Run either certificate with Python 3 and SymPy. The proofs of the
+denominator envelope, prime asymptotics, and density bounds are the
+arguments above, not finite extrapolations from the certificate.
+
+\section{Sources}\label{sources}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Henrik Bachmann, \emph{There are infinitely many non-Wolstenholme
+  primes}, supplied preprint dated November 27, 2026, especially Lemma
+  2.1, Lemmas 3.1--3.2, and Section 4.
+  \href{https://www.henrikbachmann.com/uploads/7/7/6/3/77634444/nonwolstenholmeprimes.pdf}{Author-hosted
+  PDF}.
+\item
+  Toshiki Matsusaka, \emph{One of the numbers \(Z_{\mathcal A}(3)\) and
+  \(Z_{\mathcal A}(5)\) is non-zero}, preprint announced November 27,
+  2026. \href{https://sites.google.com/site/tmatsusaka556/}{Author's
+  page}.
+\item
+  \href{https://www.henrikbachmann.com/publications.html}{Bachmann's
+  publications page}, listing the supplied manuscript under preprints,
+  accessed November 27, 2026.
+\item
+  Bernd C. Kellner, \emph{The structure of Bernoulli numbers},
+  arXiv:math/0411498, especially (1.3) and Definition 2.4.
+  \href{https://arxiv.org/pdf/math/0411498}{Primary manuscript}.
+\end{enumerate}
+
+The rational-shift, endpoint optimization, density bounds, and universal
+sixteenth-power deductions in this note were developed in the present
+analysis. Attribution to the construction is distinct from any claim
+about whether these deductions have previously appeared elsewhere.
+
+\end{document}

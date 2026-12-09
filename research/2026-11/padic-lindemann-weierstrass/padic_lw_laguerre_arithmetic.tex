@@ -1,0 +1,568 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black,citecolor=blue!55!black]{hyperref}
+\hypersetup{pdftitle={Arithmetic of Translated Laguerre Blocks},pdfauthor={Research note prepared for Christopher D. Long}}
+\setlength{\emergencystretch}{3em}
+\setlist{itemsep=3pt,topsep=5pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\OO}{\mathcal O_v}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\hden}{h_{\mathrm{den}}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\den}{\operatorname{den}}
+\title{Arithmetic of Translated Laguerre Blocks\\[3pt]
+\large Exact local invariants and denominator growth\\
+A companion to the $p$-adic Lindemann--Weierstrass approach}
+\author{Research note prepared for Christopher D. Long}
+\date{29 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the arithmetic of the normalized Hankel determinants attached to
+finite mixtures of translated factorial moments. We give an integral
+conjugacy for the Laguerre translation matrix, its exact local integrality
+threshold, and its Smith exponents for a unit translation. At separated
+phases, the factorial divisor is attained on explicit arithmetic
+progressions of matrix sizes; clustering gives a complementary improvement.
+For every fixed algebraic specialization with $s$ distinct phases and
+nonzero weights, the cumulative denominator height is
+$(1-1/s)N^2\log N+O(N^2)$. For two equally weighted phases $0,a$, with
+$a$ odd, we compute the individual $2$-adic valuation at every size:
+$v_2(\Delta_N)=N-\lfloor N^2/2\rfloor$. These results rule out an
+unconditional subquadratic-denominator assertion for the current
+determinants. They do not prove or disprove $p$-adic Lindemann--Weierstrass.
+No historical-priority claim is made.
+\end{abstract}
+
+\section{Moments, normalized determinants, and translation blocks}
+Let $K$ be a number field, let $\alpha_1,\ldots,\alpha_s\in K$ be
+distinct, and let $c_1,\ldots,c_s\in K^\times$. Put
+\[
+ A_n(a)=n!\sum_{k=0}^n\frac{a^k}{k!}
+       =\int_0^\infty(x+a)^ne^{-x}\,dx,\qquad
+ m_n=\sum_i c_iA_n(\alpha_i).
+\]
+The integral is a polynomial factorial functional, so it is meaningful
+algebraically before any complex embedding is chosen. Define
+\begin{equation}\label{eq:det}
+ \HH_N=(m_{a+b})_{0\le a,b<N},\quad H_N=\det\HH_N,\quad
+ D_N=\prod_{j=0}^{N-1}(j!)^2,\quad \Delta_N=H_N/D_N.
+\end{equation}
+Write
+\begin{equation}\label{eq:universal}
+ d_{N,s}=\prod_{j=0}^{N-1}(\lfloor j/s\rfloor!)^2,
+ \qquad U_N=D_N/d_{N,s}.
+\end{equation}
+The companion exact-radius note determines the polynomial content of
+$H_N$ to be $d_{N,s}$. The arguments below reprove the divisibility needed
+here and show that it is attained at many sizes after fixed arithmetic
+specialization.
+
+For the standard Laguerre polynomials,
+\[
+ L_n(x)=\sum_{k=0}^n\binom nk\frac{(-x)^k}{k!},\qquad
+ \int_0^\infty L_a(x)L_b(x)e^{-x}\,dx=\delta_{ab}.
+\]
+Their generating function \cite[18.12.13]{DLMF} gives
+\begin{equation}\label{eq:tau}
+ \sum_{r\ge0}\tau_r(a)t^r=\exp\!\left(-\frac{at}{1-t}\right),\qquad
+ \tau_0(a)=1,\quad
+ \tau_r(a)=\sum_{j=1}^r\binom{r-1}{j-1}\frac{(-a)^j}{j!}.
+\end{equation}
+Let $T_N(a)$ be lower triangular Toeplitz, with entry
+$\tau_{i-j}(a)$ for $i\ge j$. Then
+\[
+ L_n(x+a)=\sum_{k=0}^n\tau_{n-k}(a)L_k(x),\qquad
+ T_N(a+b)=T_N(a)T_N(b),\qquad \det T_N(a)=1.
+\]
+The normalized Gram matrix is
+\begin{equation}\label{eq:Gram}
+ M_N=\sum_i c_iT_N(\alpha_i)T_N(\alpha_i)^{\mathsf T},
+ \qquad \det M_N=\Delta_N.
+\end{equation}
+
+\begin{proposition}[Common translation invariance]\label{prop:shift}
+For every $b\in K$,
+\[
+ M_N(\alpha_1+b,\ldots,\alpha_s+b)
+ =T_N(b)M_N(\boldsymbol\alpha)T_N(b)^{\mathsf T},
+\]
+and therefore $\Delta_N(\boldsymbol\alpha+b)=\Delta_N(\boldsymbol\alpha)$.
+\end{proposition}
+\begin{proof}
+Use the group law in each summand of \eqref{eq:Gram} and take determinants.
+\end{proof}
+Thus the determinant arithmetic depends on phase differences.
+
+\section{Integral conjugacy and the exact integrality threshold}
+Let $J_N$ be the lower shift matrix. On $\mathbb Z[t]/(t^N)$, substitution
+by $t/(1-t)$ has matrix $P_N$ given by
+\[
+ (P_N)_{i,0}=\delta_{i,0},\qquad
+ (P_N)_{i,j}=\binom{i-1}{j-1}\quad(i\ge j\ge1),
+\]
+and zero otherwise. Its inverse is substitution by $t/(1+t)$, with
+entries $(-1)^{i-j}\binom{i-1}{j-1}$ in the same range. Hence
+$P_N\in\GL_N(\mathbb Z)$ and
+\begin{equation}\label{eq:conjugacy}
+ \boxed{T_N(a)=P_N\exp(-aJ_N)P_N^{-1}.}
+\end{equation}
+Indeed, $P_NJ_NP_N^{-1}=J_N/(1-J_N)$, and exponentiation is a finite
+polynomial operation on these nilpotent matrices.
+
+Fix a finite place $v\mid\ell$, and normalize $v(\ell)=1$. All local
+valuation statements below use this normalization, including ramified fields.
+
+\begin{theorem}[Exact threshold]\label{thm:threshold}
+For $N\ge2$, put $k=\lfloor\log_\ell(N-1)\rfloor$. Then
+\[
+ T_N(a)\in\GL_N(\OO)
+ \quad\Longleftrightarrow\quad
+ v(a)\ge\theta_{\ell,N}
+ :=\frac{1-\ell^{-k}}{\ell-1}.
+\]
+In particular,
+\[
+ T_N(a)\in\GL_N(\OO)\text{ for every }N
+ \quad\Longleftrightarrow\quad v(a)\ge\frac1{\ell-1}.
+\]
+Equality is included in these integrality assertions.
+\end{theorem}
+\begin{proof}
+By \eqref{eq:conjugacy}, integrality is equivalent to
+$jv(a)\ge v_\ell(j!)$ for every $1\le j<N$. The inverse has the same
+entry valuations. Legendre's formula gives
+$v_\ell(j!)=(j-s_\ell(j))/(\ell-1)$. If $j<\ell^{k+1}$, then
+$j\le\ell^k s_\ell(j)$, so $v_\ell(j!)/j\le(1-\ell^{-k})/(\ell-1)$.
+Equality occurs at $j=\ell^k$. Taking the supremum over $N$ proves the
+last assertion.
+\end{proof}
+
+\begin{remark}
+At the limiting threshold, every nonconstant term in \eqref{eq:tau}
+has positive valuation, since
+$j/(\ell-1)-v_\ell(j!)=s_\ell(j)/(\ell-1)>0$.
+Thus $T_N(a)$ reduces to the identity modulo the maximal ideal.
+If $a\in\ell\OO$, then $T_N(a)\equiv I\pmod\ell$.
+Formal matrix integrality at the threshold does not assert convergence
+of the numerical exponential at its boundary.
+\end{remark}
+
+For ramified fields, membership in the maximal ideal is not enough.
+For example, in $\mathbb Q_2(\sqrt2)$, $a=\sqrt2$ has valuation $1/2$, but
+$v_2(a^4/4!)=-1$, so $T_5(a)$ is not integral.
+
+\section{Exact Smith exponents for a unit translation}
+For an invertible matrix over $K_v$, its fractional Smith exponents are
+the valuations of its diagonal elementary divisors under left and right
+multiplication by $\GL_N(\OO)$. With uniformizer normalization they are
+integers; with $v(\ell)=1$ they are divided by the ramification index.
+
+\begin{theorem}\label{thm:Smith}
+If $v(a)=0$, the Smith exponents of $T_N(a)$, in nondecreasing order, are
+\begin{equation}\label{eq:Smith}
+ \boxed{e_j=v_\ell(j!)-v_\ell((N-1-j)!),\qquad 0\le j<N.}
+\end{equation}
+They occur in opposite pairs, and
+\[
+ \sum_{e_j<0}(-e_j)
+ =\frac{N^2}{4(\ell-1)}+O_\ell(N\log(N+1)).
+\]
+\end{theorem}
+\begin{proof}
+Integral conjugacy and diagonal conjugation by powers of the unit $-a$
+reduce to $\exp(J_N)$. Transpose, and put $d=N-1$. In the basis
+$x^j/j!$, $0\le j\le d$, the resulting matrix is the operator
+$f(x)\mapsto f(x+1)$.
+
+Use the degree-$d$ polynomial action
+\[
+ \mathcal T_gf(x)=(cx+d_0)^d
+ f\!\left(\frac{ax+b}{cx+d_0}\right),\qquad
+ g=\begin{pmatrix}a&b\\c&d_0\end{pmatrix}\in\mathrm{SL}_2.
+\]
+The identity
+\[
+ \begin{pmatrix}1&1\\0&1\end{pmatrix}
+ =\begin{pmatrix}1&0\\1&1\end{pmatrix}
+  \begin{pmatrix}0&1\\-1&0\end{pmatrix}
+  \begin{pmatrix}1&0\\1&1\end{pmatrix}
+\]
+expresses translation as $AWA$. The action is an antihomomorphism, which
+does not affect this symmetric product. In the divided-power basis,
+\[
+ A_{ij}=\frac{i!}{j!}\binom{d-j}{i-j}\quad(i\ge j),
+ \qquad
+ W\frac{x^j}{j!}
+ =(-1)^{d+j}\frac{(d-j)!}{j!}\frac{x^{d-j}}{(d-j)!}.
+\]
+The matrix $A$ and its inverse are integral lower unitriangular. Thus the
+Smith exponents are those of the displayed antidiagonal matrix $W$.
+Reversing the index gives \eqref{eq:Smith}. These numbers are ordered
+because $e_{j+1}-e_j=v_\ell(j+1)+v_\ell(d-j)\ge0$.
+Symmetry is immediate, and summing Legendre's formula over the negative
+half gives the asymptotic assertion.
+\end{proof}
+
+A translation has determinant $1$ but can still create a quadratic
+discrepancy between integral lattices. The positive Smith exponents
+balance the negative ones; determinant $1$ alone does not give integrality.
+
+\section{Separated phases: exact valuations and Smith invariants}
+Define the integer lower unitriangular matrices
+\[
+ B_{a,k}=\frac{a!}{k!}\binom ak,\qquad
+ V_N(\alpha)_{a,k}=\binom ak\alpha^{a-k},
+\]
+and concatenate $C=[V_N(\alpha_1)B\mid\cdots\mid V_N(\alpha_s)B]$.
+The Euler moment factorization gives
+\begin{equation}\label{eq:factor}
+ \HH_N=C\,\diag\bigl(c_i(k!)^2\bigr)_{i,k}\,C^{\mathsf T},
+ \qquad
+ H_N=\sum_{|I|=N}(\det C_I)^2
+             \prod_{(i,k)\in I}c_i(k!)^2.
+\end{equation}
+This follows, for example, by expanding $x^a$ in the monic Laguerre basis
+$(-1)^k k!L_k(x)$, whose squared norms are $(k!)^2$.
+
+If all parameters are integral at $v$, sorting selected column levels gives
+$k_j\ge\lfloor j/s\rfloor$. Consequently
+\begin{equation}\label{eq:bound}
+ v(H_N)\ge v_\ell(d_{N,s}),\qquad
+ |\Delta_N|_v\le\ell^{E_\ell(N)},\qquad
+ E_\ell(N):=v_\ell(U_N).
+\end{equation}
+The function $E_\ell(N)$ is nondecreasing because
+$U_{N+1}/U_N=(N!/\lfloor N/s\rfloor!)^2$ is an integer.
+
+\begin{theorem}[Sharpness at separated phases]\label{thm:good}
+Assume every $\alpha_i$ is integral at $v$, every $c_i$ is a unit, and
+every $\alpha_i-\alpha_j$, $i\ne j$, is a unit. If $N=sm$ and $\ell\mid m$,
+then
+\begin{equation}\label{eq:good}
+ \boxed{v(H_N)=2s\sum_{k=0}^{m-1}v_\ell(k!),\qquad
+         v(\Delta_N)=-E_\ell(N).}
+\end{equation}
+The Smith exponents of $\HH_N$ are exactly $s$ copies of
+$2v_\ell(k!)$, $0\le k<m$.
+\end{theorem}
+\begin{proof}
+The unique least-valued selection in \eqref{eq:factor} uses every column
+$k<m$ at every phase. Uniqueness follows from the strict jump
+$v_\ell(m!)>v_\ell((m-1)!)$.
+
+Let $C_0$ be this square selected matrix. For $a\ge m$ and $k<m$,
+$B_{a,k}$ is divisible by $\ell$, since $a!/k!$ contains $m$.
+Modulo the maximal ideal, each selected block therefore equals the
+first $m$ columns of $V_N(\alpha_i)$ times $B_m$. These concatenated
+columns are the Hasse-derivative confluent Vandermonde matrix, with
+determinant
+\[
+ \prod_{i<j}(\alpha_j-\alpha_i)^{m^2}.
+\]
+It is a unit, and $\det B_m=1$. Thus $C_0\in\GL_N(\OO)$, and the unique
+least-valued term in \eqref{eq:factor} cannot cancel. This proves
+\eqref{eq:good}.
+
+For the Smith assertion, conjugate the full matrix by $C_0^{-1}$ and
+its transpose. The result is $D_0+E$, where $D_0$ is the selected
+diagonal matrix and every entry of $E$ has valuation at least
+$2v_\ell(m!)$, strictly larger than every diagonal valuation of $D_0$.
+Hence $I+D_0^{-1}E$ is unimodular, and $D_0+E$ is equivalent to $D_0$.
+\end{proof}
+
+The argument works over ramified local fields and arbitrary residue-field
+extensions. It uses unit differences, not a choice of residue representatives
+in $\mathbb F_\ell$. For fixed separated nonzero coefficients of valuations
+$h_i$, the same determinant proof applies when
+$2v_\ell(m)>\max h_i-\min h_i$, giving
+$v(H_{sm})=m\sum_i h_i+2s\sum_{k<m}v_\ell(k!)$.
+
+\section{Clustering: fewer effective factorial blocks}
+\begin{theorem}\label{thm:clusters}
+Suppose the integral phases and weights at $v$ are partitioned into $r$
+clusters, with integral centers $\beta_j$, such that every displacement
+$\delta_i=\alpha_i-\beta_j$ in its cluster satisfies
+$v(\delta_i)\ge1/(\ell-1)$. Then
+\[
+ \boxed{v(H_N)\ge v_\ell(d_{N,r})\quad\text{for every }N.}
+\]
+If the centers have pairwise unit differences and every cluster weight
+$C_j=\sum_{i\text{ in cluster }j}c_i$ is a unit, equality holds at
+$N=rm$ whenever $\ell\mid m$:
+\[
+ v(H_{rm})=2r\sum_{k<m}v_\ell(k!).
+\]
+For a single cluster, $\Delta_N$ is integral for every $N$, and is a unit
+for every $N$ if its total weight is a unit.
+\end{theorem}
+\begin{proof}
+The normalized Gram matrix of the displacements in a cluster is integral
+by Theorem~\ref{thm:threshold}. It reduces to $C_jI$ modulo the maximal
+ideal. In the monomial basis, the full moment matrix can therefore be
+written
+\[
+ \HH_N=C_r Z\mathcal S Z C_r^{\mathsf T},
+ \qquad C_r=[V_N(\beta_1)B\mid\cdots\mid V_N(\beta_r)B],
+\]
+where $Z$ has $r$ copies of the diagonal $(k!)$, and $\mathcal S$ is
+block diagonal and integral. Diagonal signs from the Laguerre basis are
+absorbed in $\mathcal S$.
+
+Two applications of Cauchy--Binet give terms indexed by two $N$-column
+sets $I,J$. Each of their factorial products is divisible by
+$\prod_{a<N}\lfloor a/r\rfloor!$. This proves the lower bound.
+At $N=rm$ with $\ell\mid m$, the unique least-valued pair is
+$I=J=I_0$, consisting of $k<m$ at every center. Its two $C_r$ minors
+are units by Theorem~\ref{thm:good}'s Vandermonde argument, and its
+$\mathcal S$ minor is a unit because the cluster weights are units.
+Every other pair has larger valuation. This proves equality.
+For $r=1$, common translation puts the normalized Gram matrix itself
+in $M_N(\OO)$, with reduction $C_1I$, proving the final assertion.
+\end{proof}
+
+For integer parameters or unramified local fields, ordinary residue
+classes satisfy the displacement condition. In ramified fields the
+explicit critical-radius condition must be retained. Since fixed distinct
+algebraic phases collide at only finitely many places, these gains alone
+cannot remove the cumulative leading term proved next.
+
+\section{The exact leading growth of cumulative denominators}
+Normalize $|\ell|_v=\ell^{-1}$ and
+$n_v=[K_v:\mathbb Q_\ell]/[K:\mathbb Q]$. Define
+\begin{equation}\label{eq:cumulative}
+ \DD_N=\sum_{v\nmid\infty}n_v
+ \log\max\{1,|\Delta_1|_v,\ldots,|\Delta_N|_v\}.
+\end{equation}
+For $K=\mathbb Q$, this is the logarithm of the least common multiple
+of the reduced denominators of $\Delta_1,\ldots,\Delta_N$. Zero
+determinants cause no difficulty in this definition.
+For a single number, write
+$\hden(x)=\sum_{v\nmid\infty}n_v\log\max\{1,|x|_v\}$.
+
+\begin{theorem}[Cumulative denominator asymptotic]\label{thm:cumulative}
+For every fixed algebraic specialization with distinct phases and nonzero
+weights,
+\begin{equation}\label{eq:cumasymp}
+ \boxed{\DD_N=\left(1-\frac1s\right)N^2\log N
+                 +O_{K,\boldsymbol\alpha,\mathbf c,s}(N^2).}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Let $S$ be a finite set of rational primes containing all primes below
+places where a phase is nonintegral, a weight is not a unit, or a phase
+difference is not a unit. For $\ell\notin S$, every $v\mid\ell$ meets
+Theorem~\ref{thm:good}'s hypotheses.
+
+For a good prime $\ell\le N/s$, choose
+\[
+ n_\ell=s\ell\left\lfloor\frac{N}{s\ell}\right\rfloor.
+\]
+Then $n_\ell\le N$, $\ell\mid n_\ell/s$, and
+$0\le N-n_\ell<s\ell$. Sharpness gives the local lower bound
+$E_\ell(n_\ell)\log\ell$ in \eqref{eq:cumulative}. The loss relative to
+$E_\ell(N)$ is bounded uniformly by
+\[
+ 0\le E_\ell(N)-E_\ell(n_\ell)
+ \le2(N-n_\ell)v_\ell(N!)\le4sN.
+\]
+The elementary Chebyshev estimate
+$\vartheta(x)=\sum_{\ell\le x}\log\ell=O(x)$ gives
+\[
+ \sum_{\substack{\ell\le N/s\\\ell\notin S}}
+ (E_\ell(N)-E_\ell(n_\ell))\log\ell=O_s(N^2).
+\]
+For $N/s<\ell\le N$, use
+$E_\ell(N)\le N(N-1)/(\ell-1)\le2N^2/\ell$; summing over this fixed-ratio
+interval gives $O_s(N^2)$, again by the Chebyshev estimate. The excluded
+finite set contributes $O_S(N^2)$ to $\sum E_\ell(N)\log\ell$.
+Because $\sum_{v\mid\ell}n_v=1$, we conclude
+\[
+ \DD_N\ge\log U_N-O(N^2).
+\]
+
+For the reverse bound, \eqref{eq:bound} and monotonicity of $E_\ell$
+bound every good-prime contribution by $E_\ell(N)\log\ell$.
+At a fixed bad place, \eqref{eq:tau} gives
+\[
+ |\tau_d(\alpha_i)|_v\le A_v^d,\qquad
+ A_v=\ell^{1/(\ell-1)}\max_i\max\{1,|\alpha_i|_v\}.
+\]
+With $C_v=\max_i\max\{1,|c_i|_v\}$, \eqref{eq:Gram} implies
+$|(M_n)_{ab}|_v\le C_vA_v^{a+b}$. Therefore
+$|\Delta_n|_v\le C_v^nA_v^{n(n-1)}$, giving an $O_v(N^2)$ cumulative
+contribution. There are only finitely many bad places, so
+\[
+ \DD_N\le\log U_N+O(N^2).
+\]
+Finally, summing Stirling's formula gives
+\[
+ \log D_N=N^2\log N+O(N^2),\qquad
+ \log d_{N,s}=s^{-1}N^2\log N+O_s(N^2).
+\]
+This proves \eqref{eq:cumasymp}.
+\end{proof}
+
+\begin{remark}[Cumulative versus individual]
+The maximizing index $n_\ell$ is allowed to differ between primes.
+Theorem~\ref{thm:cumulative} therefore does not assert the same
+asymptotic for $\hden(\Delta_N)$ at every individual $N$.
+It does prove that the cumulative factorial cost survives every fixed
+algebraic specialization satisfying the stated hypotheses.
+\end{remark}
+
+\section{An exact individual denominator obstruction at every size}
+\begin{theorem}[Two equally weighted odd-separated phases]\label{thm:two}
+Let $a$ be an odd integer, let the phases be $0,a$, and let both weights
+be $1$. For every $N\ge1$,
+\begin{equation}\label{eq:two}
+ \boxed{v_2(H_N)=v_2(d_{N,2})+(N\bmod2),\qquad
+ v_2(\Delta_N)=N-\left\lfloor\frac{N^2}{2}\right\rfloor.}
+\end{equation}
+In particular every $H_N$ is nonzero, and for $N\ge2$ the exponent of
+$2$ in the reduced denominator of $\Delta_N$ is
+$\lfloor N^2/2\rfloor-N$.
+\end{theorem}
+\begin{proof}
+In \eqref{eq:factor}, take $C=[B\mid V_N(a)B]$. For each selected column
+set, the quotient
+\[
+ w_I=\frac{\prod_{(i,k)\in I}k!}
+           {\prod_{j=0}^{N-1}\lfloor j/2\rfloor!}
+\]
+is an integer, by sorting column levels. Thus
+\begin{equation}\label{eq:squares}
+ H_N/d_{N,2}=\sum_{|I|=N}w_I^2(\det C_I)^2.
+\end{equation}
+Modulo $4$, each term is $1$ exactly when both factors are odd.
+
+Write $N=4q+r$, $0\le r<4$, and put $m=2q$. The function $v_2(k!)$
+is constant on each pair $k=2j,2j+1$ and strictly increases between
+pairs. Consequently $w_I$ is odd precisely when $I$ contains every
+column $k<m$ at both phases and $r$ of the four boundary columns
+\[
+ (0,m),\quad(0,m+1),\quad(a,m),\quad(a,m+1).
+\]
+Zero columns may be adjoined for the smallest sizes, so this description
+also covers $N=1$.
+
+Put $Q(x)=x^m(x-a)^m$ and replace the last $r$ monomials in the row
+basis by $Q,xQ,x^2Q$ as needed. This is lower unitriangular over
+$\mathbb Z$. The mandatory $4q$ columns form a unit block modulo $2$,
+by the confluent Vandermonde argument. The bottom-left block is zero:
+the relevant low Hasse derivatives of $x^jQ$ vanish at both phases,
+and $B_{b,k}$ is even for $b\ge m$, $k<m$.
+
+For the boundary columns, only derivative orders $m,m+1$ remain modulo
+$2$. Indeed, $B_{m+1,m}=(m+1)^2\equiv1\pmod2$, and terms with
+$b\ge m+2$ are even. The resulting four columns, in the rows
+$Q,xQ,x^2Q$, are
+\begin{equation}\label{eq:boundary}
+ \begin{pmatrix}1\\1\\0\end{pmatrix},\quad
+ \begin{pmatrix}0\\1\\0\end{pmatrix},\quad
+ \begin{pmatrix}1\\0\\1\end{pmatrix},\quad
+ \begin{pmatrix}0\\1\\0\end{pmatrix}
+ \qquad\text{over }\mathbb F_2.
+\end{equation}
+For example, at $0$ the order-$m$ and order-$(m+1)$ Hasse-derivative
+vectors are $(1,0,0)$ and $(0,1,0)$; at $a\equiv1$ they are $(1,1,1)$
+and $(0,1,0)$. Applying the $B$ coefficients gives \eqref{eq:boundary}.
+For the first $r$ rows, the counts of nonzero $r$-column minors are
+\[
+ \begin{array}{c|rrrr}
+ r&0&1&2&3\\\hline
+ \text{nonzero minors}&1&2&5&2.
+ \end{array}
+\]
+Equation~\eqref{eq:squares} therefore gives
+$H_N/d_{N,2}\equiv1\pmod4$ for even $N$ and $2\pmod4$ for odd $N$.
+This proves the first valuation formula, including nonvanishing.
+
+To simplify the result, put $T(m)=\sum_{k<m}v_2(k!)$ and
+$S(m)=\sum_{k<m}s_2(k)$. Then
+$T(m)=m(m-1)/2-S(m)$ and $S(2m)=2S(m)+m$.
+For $N=2m$,
+$v_2(D_N)-v_2(d_{N,2})=2T(2m)-4T(m)=2m(m-1)$.
+For $N=2m+1$, the extra valuation $1$ from the first part gives
+$v_2(D_N)-v_2(H_N)=2m^2-1$.
+These are exactly the second formula in \eqref{eq:two}.
+\end{proof}
+
+For the original admissible example with target prime $p=3$ and phases
+$0,3$, this proves
+\begin{equation}\label{eq:individual-lower}
+ \hden(\Delta_N)\ge
+ \left(\left\lfloor N^2/2\right\rfloor-N\right)\log2\qquad(N\ge2).
+\end{equation}
+There is no unbounded subsequence of these determinants with
+subquadratic denominator height. This example has
+$1+\exp_3(3)\equiv2\pmod3$, so it is not a putative exponential relation.
+
+\section{Consequences for the exact-radius program}
+For $F(t)=\sum_i c_i e^{\alpha_i t}$ with
+$|\alpha_i|_p<p^{-1/(p-1)}$, the companion note shows that a hypothetical
+zero $F_p(1)=0$ implies
+\[
+ \log|\Delta_N|_p\le-\delta N^2+O(N\log N),\qquad \delta>0,
+\]
+while at every infinite place
+$\log^+|\Delta_N|=O(N^{3/2}+N\log N)=o(N^2)$.
+The product formula would exclude the zero if individual denominator
+height were $o(N^2)$ along infinitely many nonzero determinants.
+
+The present results establish the limits of an unconditional arithmetic
+claim for these determinants. The cumulative denominator height always
+has factorial scale when $s\ge2$, and Theorem~\ref{thm:two} gives a fixed
+admissible input where even the individual subsequence condition fails.
+Thus a successful continuation must use arithmetic consequences of the
+hypothetical relation or change the auxiliary construction. These results
+do not rule out such a relation-dependent argument, and do not decide
+$p$-adic Lindemann--Weierstrass.
+
+Generalized-factorial and $p$-ordering theory provides a useful framework
+for optimal interpolation lattices \cite{LY}. Here the determinant sums
+also require control of cancellation between minimizing column selections.
+Theorem~\ref{thm:good} handles a unique minimum; Theorem~\ref{thm:two}
+handles tied minima through an explicit finite-field calculation.
+No general cancellation theorem is assumed.
+
+\paragraph{Verification.}
+The accompanying standard-library Python script checks the translation
+and conjugacy identities, Gram/Hankel agreement, Smith exponents through
+exact determinantal divisors, separated-prime and clustered examples,
+and \eqref{eq:two} for four odd phases through $N=32$.
+For phases $0,3$ and weights $1,1$, it returns
+\[
+\begin{array}{c|rrrrrrrrr}
+N&1&2&3&4&8&12&16&20&32\\\hline
+v_2(\Delta_N)&1&0&-1&-4&-24&-60&-112&-180&-480.
+\end{array}
+\]
+These checks are supplementary; the general conclusions follow from the
+proofs above, not extrapolation from finite computations.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions,
+\S18.12, equation 18.12.13 (Laguerre generating function).
+\url{https://dlmf.nist.gov/18.12.E13}.
+\bibitem{LY} J. C. Lagarias and W. Yangjit,
+\emph{The factorial function and generalizations, extended},
+J. Number Theory \textbf{259} (2024), 131--170.
+\url{https://arxiv.org/abs/2310.12949}.
+\bibitem{companion} \emph{An Exact-Radius Approach to $p$-adic
+Lindemann--Weierstrass: Local dichotomy, Laguerre determinants, and the
+arithmetic obstruction}, companion research note, 29 November 2026.
+\end{thebibliography}
+\end{document}

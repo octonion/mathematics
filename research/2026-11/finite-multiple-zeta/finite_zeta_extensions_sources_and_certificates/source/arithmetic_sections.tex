@@ -1,0 +1,383 @@
+\section{A stronger arithmetic bound for the unshifted determinant}
+\label{sec:arithmetic-certificate}
+
+This section retains the unshifted determinant $K_m$ of Matsusaka,
+with $m=4\cdot17^r$, row indices $(i,u)$ in
+$\{0,\ldots,2m-1\}\times I_3$, and column indices $(j,v)$ in
+$\{0,\ldots,m-1\}\times I_4$.
+We use his nonvanishing lemma and the comparison with the matrix $G_{p,m}$
+as the base framework.  All additional denominator estimates below are
+proved here and checked by finite integer certificates.
+Write $(V_p)$ for the vanishing modulo $p$ of all positive-weight finite
+multiple zeta values of weight at most six.
+
+The improvements in this section concern the endpoint $(0,0)$.
+The cancellation of every internal gap used below has not been transferred
+to the rational-endpoint deformation.  Accordingly, the sixteenth-power
+theorem below is an unshifted assertion.
+
+\subsection{The analytic bound and the rank contribution}
+
+\begin{proposition}\label{prop:unshifted-asymmetric-analytic}
+Along $m=4\cdot17^r$,
+\[
+ \limsup_{r\to\infty}\frac{\log|\det K_m|}{m^2}\leq -A,
+ \qquad
+ A=16\log(16/3)+8\log(8/3)
+   =34.63025696124055\ldots.
+\]
+\end{proposition}
+\begin{proof}
+For $R>0$ set
+\[
+ g_R(z)=\frac R2\log\frac{1+z/R}{1-z/R}.
+\]
+This map has derivative one at zero and maps $|z|<R$ into
+$|\operatorname{Im}g_R(z)|<\pi R/4$.
+Use $g_R$ in the row change of polynomial basis and $g_S$ in the column
+change, with $R+S=8$.  As in Matsusaka's analytic argument, the sum of
+their images lies in the holomorphy strip
+$|\operatorname{Im}t|<2\pi$ of the moment generating functions.
+The row degree sum is $16m^2+O(m)$, and the column degree sum is
+$8m^2+O(m)$.  Cauchy's estimate and Hadamard's inequality, first on
+strictly smaller disks, give the limiting exponent
+$-16\log R-8\log S$.
+The maximum of $16\log R+8\log S$ subject to $R+S=8$ occurs at
+$R=16/3$, $S=8/3$.
+\end{proof}
+
+For a good prime $p>m$, suppose the scaling exponents are nonnegative and
+the row exponent is zero whenever $i<p-m$.
+The original rank argument then gives
+\[
+ v_p(\det K_m^{(p)})\geq
+ \max\{0,(16m-p)_+-8(3m-p)_+\}.
+\]
+Thus its normalized contribution is the integral of
+\[
+ g(t)=
+ \begin{cases}
+  (7t-8)_+,&1<t\leq3,\\
+  (16-t)_+,&t\geq3,\\
+  0,&0<t\leq1.
+ \end{cases}
+\]
+In particular,
+\begin{equation}\label{eq:rank-S}
+ S:=\int_0^\infty g(t)\,dt=\frac{676}{7}.
+\end{equation}
+This improves $193/2$ by $1/14$, by discarding a negative lower bound
+on the interval $1<t<8/7$.
+
+\subsection{Cancellation in every complete gap}
+
+\begin{lemma}[Complete-gap cancellation]\label{lem:all-gap}
+Assume $p^2>3m$ and $(V_p)$.  Let
+$\gamma=(\gamma_1,\ldots,\gamma_d)$ have weight at most seven, and
+let $H_J$ be the part of the defining moment sum in which precisely the
+positions $J\subseteq\{1,\ldots,d\}$ have denominators divisible by $p$.
+Then
+\[
+ v_p(H_J)\geq-\sum_{a\in J}\gamma_a+G(J),
+ \qquad
+ G(J)=\#\{\text{contiguous runs of }J\}-\mathbf1_{1\in J}.
+\]
+For $J=\varnothing$ set $G(J)=0$.  Without $(V_p)$ the same assertion
+holds with the term $G(J)$ omitted.
+\end{lemma}
+\begin{proof}
+Condition on the actual multiples $n_a$ at all selected positions
+$a\in J$.  The remaining variables factor into sums over gaps between
+successive selected multiples, including the initial gap between zero
+and the first selected multiple.  Every nonempty gap preceding a selected
+multiple is a union of complete residue blocks modulo $p$.
+
+Reducing its sum modulo $p$ and distributing its variables among these
+blocks expresses it as a sum of products of finite multiple zeta values.
+Each product has a factor of positive weight at most six: the gap is
+nonempty and the total weight is at most seven, with at least one selected
+position outside it.  This factor vanishes by $(V_p)$.  The gap sum
+therefore has valuation at least one.
+
+After fixing the multiples these gap sums are independent factors, so
+their valuation gains add.  The number of nonempty gaps preceding
+selected positions is exactly $G(J)$.  Each selected denominator has
+valuation one because it is less than $p^2$, giving the displayed bound.
+The unconditional assertion follows by counting denominator powers only.
+\end{proof}
+
+\subsection{A finite table of entrywise pole orders}
+
+For each $u\in I_3$ and $v\in I_4$, consider all indices $s$ occurring in
+the stuffle $u*v$, and put $\gamma=s^\vee$.
+Define $I_h(u,v)$ as the maximum of
+\[
+ \sum_{a\in J}\gamma_a-G(J)
+\]
+over these indices and all subsets $J$ of at most $h$ positions that do
+not contain the last position $d$.  Include the empty subset with value
+zero.  Define $E_h(u,v)$ by instead requiring $d\in J$, with the maximum
+of an empty family understood as minus infinity.
+These tables stabilize for $h\geq7$.
+There are two versions: the good-prime tables use $G(J)$, and the
+unconditional tables replace it by zero.
+Only the support of the stuffle is needed, since its coefficients are
+integers.
+
+\begin{lemma}\label{lem:local-pole-table}
+Put
+\[
+ a=\lfloor i/p\rfloor,\qquad b=\lfloor j/p\rfloor,\qquad
+ c=\left\lfloor\frac{(i\bmod p)+(j\bmod p)+1}{p}\right\rfloor.
+\]
+An upper bound for the pole order of the corresponding entry of $K_m$ is
+\begin{equation}\label{eq:Dabc}
+ D_{a,b,c}(u,v)=\max\left\{
+ \begin{array}{l}
+ I_{a+b}(u,v),\\
+ I_{a+b+1}(u,v)-1\quad\text{if }c=1,\\
+ E_{a+b+c}(u,v)\quad\text{if }\min(a,b)+c\geq1.
+ \end{array}\right.
+\end{equation}
+Use the good-prime tables when $(V_p)$ holds and the unconditional
+tables otherwise.
+\end{lemma}
+\begin{proof}
+In Matsusaka's binomial-basis expansion, a term has coefficient
+$C^l_{ij}$ and a moment with last summation variable $l+1$.
+The binomial valuation estimate gives
+\[
+ v_p(C^l_{ij})\geq\max\{0,\lfloor l/p\rfloor-a-b\}.
+\]
+If $p\nmid l+1$, there are at most
+$h=\lfloor(l+1)/p\rfloor=\lfloor l/p\rfloor$ selected multiples, and
+the last position is unselected.  Terms with $h\leq a+b$ are bounded
+by $I_{a+b}$.  The only other possible value is $h=a+b+1$, when the
+binomial coefficient supplies one factor $p$.
+
+If $l+1=hp$, the inequality $l\geq\max(i,j)$ implies
+$h\geq\max(a,b)+1$, whereas $l+1\leq i+j+1$ implies $h\leq a+b+c$.
+This case is possible only if $\min(a,b)+c\geq1$, and is bounded by
+$E_{a+b+c}$.  The $+1$ in the definition of $c$ includes the endpoint
+$i+j=p-1$ and its translates correctly.
+\end{proof}
+
+Nonnegative integers $r_{i,u},t_{j,v}$ satisfying
+\begin{equation}\label{eq:cover-ineq}
+ r_{i,u}+t_{j,v}\geq D_{a,b,c}(u,v)
+\end{equation}
+therefore clear every denominator at $p$.
+The computation below supplies feasible integer covers of these
+inequalities.  It does not require or claim that a numerical optimizer
+found a globally optimal cover.
+
+\subsection{The finite certificate}
+
+For $p\leq2m/5$, use the original unconditional scaling by
+$h\wt(u)$ and $h\wt(v)$, where $h=\lfloor\log_p(3m)\rfloor$.
+Its contribution to the prime sum is
+\[
+ \frac{166}{5}m^2+o(m^2).
+\]
+For $2m/5<p\leq m$, partition $i/p$ and $j/p$ into bins of width
+$1/q_0$, with $q_0=64$.
+For row bin $k$ and column bin $l$ use
+\[
+ a=\lfloor k/q_0\rfloor,\quad b=\lfloor l/q_0\rfloor,\quad
+ c_{\max}=\mathbf1_{(k\bmod q_0+1)+(l\bmod q_0+1)\geq q_0}.
+\]
+This conservative carry includes all integer rounding and endpoint cases.
+The certificate assigns an integer exponent to each index in each bin
+and verifies \eqref{eq:cover-ineq}.
+
+On each interval
+\[
+ \frac{2q_0}{k+1}<t=\frac pm<\frac{2q_0}{k},
+ \qquad 2q_0\leq k<5q_0,
+\]
+the occupied bins are fixed.  Their lengths are affine functions of $t$,
+so the cost of a fixed cover is a rational affine function of $t$.
+The certificate integrates this function exactly, or uses the
+unconditional cost $83$ where that is smaller.
+Actual bin cardinalities differ from their real lengths times $p$ by
+$O(1)$; the number of bins and all exponents are bounded independently
+of $m$.  Thus this changes the total weighted prime sum by $o(m^2)$.
+
+For $p>m$, the covers preserve the rank hypothesis by assigning exponent
+zero to every row $i<p-m$.  Write $M_1=D_{0,0,1}$,
+$N_1=D_{1,0,0}$ and $M_2=D_{1,0,1}$.
+The remaining rectangles are as follows.
+\begin{itemize}
+\item If $1<t<3/2$, divide active rows at $p-m,p,2p-m,2m$ and
+columns at $0,2p-2m,m$.  Low active rows use $M_1$; middle rows use
+$N_1$; top rows use $N_1$ on the left columns and $M_2$ on the right.
+\item If $3/2\leq t<2$, low active rows $[p-m,p)$ use $M_1$ and
+high rows $[p,2m)$ use $N_1$.
+\item If $2\leq t<3$, only rows $[p-m,2m)$ and columns $[p-2m,m)$
+can have poles; use $M_1$ on that rectangle.
+\end{itemize}
+These rectangles include $i+j=2p-1$ exactly, since this endpoint requires
+$i\geq2p-m$ and $j\geq2p-2m$.
+
+The explicit integer vectors yield the following cost functions.
+\[
+\begin{array}{c|c|c}
+ t\text{ range}&f_{\rm good}(t)&f_{\rm bad}(t)\\ \hline
+ [1,3/2]&86-34t&\min(94-31t,103-39t)\\
+ {}[3/2,2]&\min(59-16t,72-24t)&85-27t\\
+ {}[2,3]&72-24t&93-31t
+\end{array}
+\]
+Their integrals on $[1,3]$ are respectively $779/16$ and $983/16$.
+The good-prime profile alone saves $53/16$ compared with the earlier
+elementary cutoff refinement.
+
+\begin{proposition}[Verified denominator constants]
+\label{prop:verified-costs}
+The supplied integer certificate gives normalized total denominator
+costs satisfying
+\begin{align*}
+ D_{\rm good}
+   &=124.0986491293866\ldots
+     <\frac{2481973}{20000}=124.098650,\\
+ D_{\rm bad}
+   &=138.9620533391207\ldots
+     <\frac{69481027}{500000}=138.962054.
+\end{align*}
+The unrounded constants are exact rational numbers in
+\texttt{certificates\_q64.json}.
+\end{proposition}
+\begin{proof}
+The certificate contains the nonnegative integer vectors for every
+low-prime interval and every high-prime rectangle.  The verifier
+reconstructs all stuffles and Hoffman duals, computes the two versions
+of $I_h,E_h$, checks the cover inequalities, and recomputes every affine
+cost and integral with exact rational arithmetic.
+
+One verifier checks within-period monotonicity and a complete collection
+of boundary inequalities; this implies every cover inequality because
+the only dependence on the fractional parts is the carry threshold.
+Its optional \texttt{--full} mode checks every bin pair directly.
+A second, independently written verifier also checked every bin pair.
+Neither verifier imports or calls an optimization solver.
+\end{proof}
+
+\subsection{A prime-support theorem and the sixteenth-power consequence}
+
+\begin{theorem}\label{thm:prime-support}
+Let $B$ be a set of primes such that
+\[
+ \vartheta_B(X):=\sum_{\substack{p\leq X\\p\in B}}\log p
+       \sim\varepsilon X.
+\]
+If
+\begin{equation}\label{eq:epsilon-criterion}
+ A+(1-\varepsilon)S-(1-\varepsilon)D_{\rm good}
+                    -\varepsilon D_{\rm bad}>0,
+\end{equation}
+then $(V_p)$ cannot hold for every sufficiently large prime outside $B$.
+In particular, the conclusion holds whenever
+\[
+ \varepsilon<\frac{24860621}{390021914}
+              =0.063741600427\ldots.
+\]
+\end{theorem}
+\begin{proof}
+Use good covers outside $B$ and unconditional covers on $B$.
+The weighted prime number theorem, applied to the finitely many
+piecewise affine cost functions, bounds the denominator sum by
+\[
+ \big((1-\varepsilon)D_{\rm good}
+             +\varepsilon D_{\rm bad}+o(1)\big)m^2.
+\]
+At good primes the unchanged rank argument contributes
+$(1-\varepsilon)Sm^2+o(m^2)$; at bad primes integrality gives a
+nonnegative contribution.  The product formula therefore yields
+\[
+ \liminf\frac{\log|\det K_m|}{m^2}
+ \geq (1-\varepsilon)S-(1-\varepsilon)D_{\rm good}
+                           -\varepsilon D_{\rm bad}.
+\]
+This contradicts Proposition~\ref{prop:unshifted-asymmetric-analytic} under
+\eqref{eq:epsilon-criterion}.
+
+For the explicit rational threshold, use the two rational upper bounds
+in Proposition~\ref{prop:verified-costs} and the rational lower bound
+$A>2164391/62500=34.630256$.
+The latter follows by truncating the positive series
+\[
+ \log x=2\sum_{j\geq0}\frac{z^{2j+1}}{2j+1},
+ \qquad z=\frac{x-1}{x+1},
+\]
+at $100$ terms for $x=16/3$ and $x=8/3$.
+Solving the resulting rational inequality gives the stated threshold.
+\end{proof}
+
+\begin{corollary}[Unshifted binary forms]
+Let \(F(U,V)\in\Q[U,V]\) be homogeneous, and suppose that the primes
+where \(F\) has a nonzero zero over \(\F_p\) have Chebyshev density
+less than \(24860621/390021914\). Then
+\[
+ F(ax+by,cx+dy)\ne0
+\]
+for every \(\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)
+\in\operatorname{GL}_2(\Q)\).
+In particular this holds for the homogeneous cyclotomic polynomial
+\(\Phi_M\) whenever \(\varphi(M)\ge16\).
+\end{corollary}
+\begin{proof}
+If the evaluation vanished, outside the specified exceptional primes
+both linear forms would be zero. Invertibility would give
+\(x_p=y_p=0\), hence \((V_p)\), contradicting
+Theorem~\ref{thm:prime-support}. For \(\Phi_M\) the exceptional primes,
+apart from finitely many, are \(p\equiv1\pmod M\), of density
+\(1/\varphi(M)\le1/16\).
+\end{proof}
+
+\begin{corollary}\label{cor:sixteenth-power}
+Use $x=\zeta_{\A}(1,2)$ and $y=\zeta_{\A}(1,4)$ as above.
+For every matrix $\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)
+\in\operatorname{GL}_2(\Q)$,
+\[
+ \boxed{(ax+by)^{16}+(cx+dy)^{16}\ne0\quad\text{in }\A.}
+\]
+In particular, $x^{16}+y^{16}\ne0$.
+\end{corollary}
+\begin{proof}
+Suppose the displayed element were zero.  For every sufficiently large
+prime outside the class $1\pmod{32}$, the element $-1$ is not a
+sixteenth power in $\F_p^\times$.  Hence the two linear forms vanish
+simultaneously modulo $p$.  The matrix is invertible modulo every
+sufficiently large prime, so $x_p=y_p=0$ there.
+The low-weight relations used by Matsusaka imply $(V_p)$.
+
+The exceptional class has weighted prime density $1/16$, by the prime
+number theorem in arithmetic progressions.  Theorem~\ref{thm:prime-support}
+applies.  More explicitly, the rational bounds above give
+\[
+ \liminf\frac{\log|\det K_m|}{m^2}
+ \geq-\frac{965773157}{28000000}
+       =-34.4918984642857\ldots,
+\]
+whereas the analytic upper bound is less than $-34.630256$.
+The contradiction has the fully rational certified margin
+\[
+ \frac{3874011}{28000000}=0.138357535714\ldots>0.138.
+\]
+Using the unrounded certificate constants gives margin
+$0.1383593544598\ldots$.
+\end{proof}
+
+\paragraph{Reproducing the certificate check.}
+The proof files are \texttt{certificates\_q64.json} and
+\texttt{verify\_certificates.py}.  The latter uses only the Python standard
+library.  Run
+\begin{verbatim}
+python verify_certificates.py certificates_q64.json
+python verify_certificates.py certificates_q64.json --full
+\end{verbatim}
+An independent implementation is
+\texttt{verify\_lp\_certificate\_independent.py}.
+The optional generation scripts \texttt{denominator\_lp.py} and
+\texttt{integrate\_certificates.py} use SciPy to find covers; they are
+not needed to verify the mathematical certificate.

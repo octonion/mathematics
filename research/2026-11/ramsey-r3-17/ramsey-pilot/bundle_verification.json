@@ -1,0 +1,50 @@
+{
+  "fresh_archive_extraction": true,
+  "fresh_generator_compilation": true,
+  "checks": [
+    {
+      "certificate": "copt_m8_n108_r16_98_gpu0_beta_eigen.dual",
+      "m": 8,
+      "n": 108,
+      "predecessor_R3_16_upper": 98,
+      "strengthened": false,
+      "exact_model_regenerated": true,
+      "rows_bounds_and_contractions_match": true,
+      "arithmetic": {
+        "thm_id": "CERT_R317_le_108_m8",
+        "file": "copt_m8_n108_r16_98_gpu0_beta_eigen.dual",
+        "n_vars": 902,
+        "n_eq": 56,
+        "n_le": 220,
+        "n_blk": 117,
+        "gap_num": 827499618499884790994790308994169243429102723,
+        "gap_den": 827502807663567489814733178556907520000000000,
+        "gap_float": 0.9999961460388374,
+        "elapsed_s": 0.18448877334594727
+      },
+      "elapsed_seconds": 3.0671658360006404
+    },
+    {
+      "certificate": "mosek_m8_n108_r16_98_gpu0_beta.dual",
+      "m": 8,
+      "n": 108,
+      "predecessor_R3_16_upper": 98,
+      "strengthened": false,
+      "exact_model_regenerated": true,
+      "rows_bounds_and_contractions_match": true,
+      "arithmetic": {
+        "thm_id": "CERT_R317_le_108_m8",
+        "file": "mosek_m8_n108_r16_98_gpu0_beta.dual",
+        "n_vars": 902,
+        "n_eq": 57,
+        "n_le": 420,
+        "n_blk": 117,
+        "gap_num": 169290367028383288596775754303744076675334795021361,
+        "gap_den": 166153090031747269055966431150080000000000000000000,
+        "gap_float": 1.0188818456282491,
+        "elapsed_s": 0.19997763633728027
+      },
+      "elapsed_seconds": 3.2964728709994233
+    }
+  ]
+}

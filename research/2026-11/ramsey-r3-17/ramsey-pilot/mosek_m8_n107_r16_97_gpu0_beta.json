@@ -1,0 +1,14 @@
+{
+  "solver": "mosek",
+  "m": 8,
+  "n": 107,
+  "predecessor": 97,
+  "status": "solsta.unknown",
+  "objective": -0.3338904707472904,
+  "elapsed_seconds": 16.544612774996494,
+  "gpu": 0,
+  "objective_scale": 1.0,
+  "normalization": "beta",
+  "recomputed_float_gap": -0.3336489482065301,
+  "min_psd_eigenvalue": 3.768511892916387e-07
+}
