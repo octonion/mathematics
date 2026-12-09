@@ -60,7 +60,7 @@ On the two sides of OpenAI’s gluing segment,
 $$
 f_X=
 \begin{cases}
-\mathcal C_X,&\Re z<0,\$$2mm]
+\mathcal C_X,&\Re z<0,\\[2mm]
 \mathcal C_X+6F_X,&\Re z>0,
 \end{cases}
 \qquad

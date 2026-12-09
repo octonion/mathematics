@@ -556,7 +556,7 @@ So the decisive test has produced a very clean diagnosis:
 $$
 \boxed{
 \begin{array}{c}
-m=1:\ \text{arithmetic conjugate noncancellation can be made exact};\$$1mm]
+m=1:\ \text{arithmetic conjugate noncancellation can be made exact};\\[1mm]
 m\gg1:\ \text{the simple $Y$-Hermite flattening is too expensive}.
 \end{array}}
 $$

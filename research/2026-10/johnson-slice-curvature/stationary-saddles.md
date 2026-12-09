@@ -331,7 +331,7 @@ So we have the exact phenomenon
 $$
 \boxed{
 \begin{array}{c}
-\text{collective minimum-block curvature}=0,\$$1mm]
+\text{collective minimum-block curvature}=0,\\[1mm]
 \text{within-maximum-block curvature}<0.
 \end{array}}
 \tag{16}
@@ -471,7 +471,7 @@ The correct form should be a **curvature alternative**:
 $$
 \boxed{
 \begin{array}{l}
-\text{At every nonuniform stationary point, either}\$$1mm]
+\text{At every nonuniform stationary point, either}\\[1mm]
 \quad\text{(A) the collective minimum-block direction has negative curvature,}\\
 \text{or}\\
 \quad\text{(B) some equal-weight block admits a negative splitting direction.}
