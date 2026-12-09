@@ -1,0 +1,284 @@
+[
+  {
+    "n": 1,
+    "p": 5,
+    "lower_bound": -13,
+    "exact_Gauss_valuation": -13
+  },
+  {
+    "n": 1,
+    "p": 7,
+    "lower_bound": -4,
+    "exact_Gauss_valuation": -4
+  },
+  {
+    "n": 2,
+    "p": 5,
+    "lower_bound": -15,
+    "exact_Gauss_valuation": -15
+  },
+  {
+    "n": 2,
+    "p": 7,
+    "lower_bound": -24,
+    "exact_Gauss_valuation": -24
+  },
+  {
+    "n": 2,
+    "p": 11,
+    "lower_bound": -16,
+    "exact_Gauss_valuation": -16
+  },
+  {
+    "n": 2,
+    "p": 13,
+    "lower_bound": -8,
+    "exact_Gauss_valuation": -8
+  },
+  {
+    "n": 3,
+    "p": 5,
+    "lower_bound": -41,
+    "exact_Gauss_valuation": -39
+  },
+  {
+    "n": 3,
+    "p": 7,
+    "lower_bound": -21,
+    "exact_Gauss_valuation": -18
+  },
+  {
+    "n": 3,
+    "p": 11,
+    "lower_bound": -37,
+    "exact_Gauss_valuation": -37
+  },
+  {
+    "n": 3,
+    "p": 13,
+    "lower_bound": -39,
+    "exact_Gauss_valuation": -39
+  },
+  {
+    "n": 3,
+    "p": 17,
+    "lower_bound": -16,
+    "exact_Gauss_valuation": -16
+  },
+  {
+    "n": 3,
+    "p": 19,
+    "lower_bound": -12,
+    "exact_Gauss_valuation": -12
+  },
+  {
+    "n": 3,
+    "p": 23,
+    "lower_bound": -4,
+    "exact_Gauss_valuation": -4
+  },
+  {
+    "n": 4,
+    "p": 7,
+    "lower_bound": -50,
+    "exact_Gauss_valuation": -50
+  },
+  {
+    "n": 4,
+    "p": 11,
+    "lower_bound": -29,
+    "exact_Gauss_valuation": -26
+  },
+  {
+    "n": 4,
+    "p": 13,
+    "lower_bound": -44,
+    "exact_Gauss_valuation": -40
+  },
+  {
+    "n": 4,
+    "p": 17,
+    "lower_bound": -52,
+    "exact_Gauss_valuation": -52
+  },
+  {
+    "n": 4,
+    "p": 19,
+    "lower_bound": -48,
+    "exact_Gauss_valuation": -48
+  },
+  {
+    "n": 4,
+    "p": 23,
+    "lower_bound": -16,
+    "exact_Gauss_valuation": -16
+  },
+  {
+    "n": 4,
+    "p": 29,
+    "lower_bound": -8,
+    "exact_Gauss_valuation": -8
+  },
+  {
+    "n": 4,
+    "p": 31,
+    "lower_bound": -4,
+    "exact_Gauss_valuation": -4
+  },
+  {
+    "n": 6,
+    "p": 7,
+    "lower_bound": -36,
+    "exact_Gauss_valuation": -36
+  },
+  {
+    "n": 6,
+    "p": 11,
+    "lower_bound": -68,
+    "exact_Gauss_valuation": -68
+  },
+  {
+    "n": 6,
+    "p": 13,
+    "lower_bound": -39,
+    "exact_Gauss_valuation": -34
+  },
+  {
+    "n": 6,
+    "p": 17,
+    "lower_bound": -37,
+    "exact_Gauss_valuation": -32
+  },
+  {
+    "n": 6,
+    "p": 19,
+    "lower_bound": -64,
+    "exact_Gauss_valuation": -60
+  },
+  {
+    "n": 6,
+    "p": 23,
+    "lower_bound": -76,
+    "exact_Gauss_valuation": -76
+  },
+  {
+    "n": 6,
+    "p": 29,
+    "lower_bound": -64,
+    "exact_Gauss_valuation": -64
+  },
+  {
+    "n": 6,
+    "p": 31,
+    "lower_bound": -48,
+    "exact_Gauss_valuation": -48
+  },
+  {
+    "n": 6,
+    "p": 37,
+    "lower_bound": -24,
+    "exact_Gauss_valuation": -24
+  },
+  {
+    "n": 6,
+    "p": 41,
+    "lower_bound": -16,
+    "exact_Gauss_valuation": -16
+  },
+  {
+    "n": 6,
+    "p": 43,
+    "lower_bound": -12,
+    "exact_Gauss_valuation": -12
+  },
+  {
+    "n": 6,
+    "p": 47,
+    "lower_bound": -4,
+    "exact_Gauss_valuation": -4
+  },
+  {
+    "n": 8,
+    "p": 11,
+    "lower_bound": -77,
+    "exact_Gauss_valuation": -76
+  },
+  {
+    "n": 8,
+    "p": 13,
+    "lower_bound": -106,
+    "exact_Gauss_valuation": -98
+  },
+  {
+    "n": 8,
+    "p": 17,
+    "lower_bound": -51,
+    "exact_Gauss_valuation": -38
+  },
+  {
+    "n": 8,
+    "p": 19,
+    "lower_bound": -53,
+    "exact_Gauss_valuation": -53
+  },
+  {
+    "n": 8,
+    "p": 23,
+    "lower_bound": -45,
+    "exact_Gauss_valuation": -34
+  },
+  {
+    "n": 8,
+    "p": 29,
+    "lower_bound": -98,
+    "exact_Gauss_valuation": -98
+  },
+  {
+    "n": 8,
+    "p": 31,
+    "lower_bound": -102,
+    "exact_Gauss_valuation": -102
+  },
+  {
+    "n": 8,
+    "p": 37,
+    "lower_bound": -96,
+    "exact_Gauss_valuation": -96
+  },
+  {
+    "n": 8,
+    "p": 41,
+    "lower_bound": -64,
+    "exact_Gauss_valuation": -64
+  },
+  {
+    "n": 8,
+    "p": 43,
+    "lower_bound": -48,
+    "exact_Gauss_valuation": -48
+  },
+  {
+    "n": 8,
+    "p": 47,
+    "lower_bound": -8,
+    "exact_Gauss_valuation": -8
+  },
+  {
+    "n": 8,
+    "p": 53,
+    "lower_bound": -24,
+    "exact_Gauss_valuation": -24
+  },
+  {
+    "n": 8,
+    "p": 59,
+    "lower_bound": -12,
+    "exact_Gauss_valuation": -12
+  },
+  {
+    "n": 8,
+    "p": 61,
+    "lower_bound": -8,
+    "exact_Gauss_valuation": -8
+  }
+]

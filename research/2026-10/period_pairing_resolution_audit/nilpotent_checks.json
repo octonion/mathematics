@@ -1,0 +1,14 @@
+{
+  "commutator_pairs": 6,
+  "local_series_coefficients_checked": 144,
+  "exact_weight_obstruction": {
+    "v": [
+      1,
+      2,
+      10,
+      30
+    ],
+    "cutoff": 6
+  },
+  "status": "Finite checks supplement the algebraic proofs; no global interpolation theorem is claimed."
+}

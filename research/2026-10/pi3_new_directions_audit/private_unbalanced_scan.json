@@ -1,0 +1,142 @@
+[
+  {
+    "h": 4,
+    "B": 1,
+    "A": 5,
+    "multiplicity": 1,
+    "log_primitive": 74.3952087780781,
+    "log_height": 133.17015392850067,
+    "sign": 1,
+    "seconds": 0.00698089599609375
+  },
+  {
+    "h": 4,
+    "B": 1,
+    "A": 5,
+    "multiplicity": 2,
+    "log_primitive": 76.3608028376589,
+    "log_height": 135.87820432665163,
+    "sign": 1,
+    "seconds": 0.0027010440826416016
+  },
+  {
+    "h": 6,
+    "B": 1,
+    "A": 7,
+    "multiplicity": 1,
+    "log_primitive": 151.99184297560615,
+    "log_height": 279.2008684435309,
+    "sign": -1,
+    "seconds": 0.005921602249145508
+  },
+  {
+    "h": 6,
+    "B": 1,
+    "A": 7,
+    "multiplicity": 2,
+    "log_primitive": 158.12887308957187,
+    "log_height": 287.15066596408735,
+    "sign": -1,
+    "seconds": 0.00390625
+  },
+  {
+    "h": 8,
+    "B": 2,
+    "A": 11,
+    "multiplicity": 1,
+    "log_primitive": 377.2972127323184,
+    "log_height": 637.1608724595582,
+    "sign": 1,
+    "seconds": 0.012146234512329102
+  },
+  {
+    "h": 8,
+    "B": 2,
+    "A": 11,
+    "multiplicity": 2,
+    "log_primitive": 389.0274302942142,
+    "log_height": 657.9232947063771,
+    "sign": 1,
+    "seconds": 0.008638620376586914
+  },
+  {
+    "h": 12,
+    "B": 2,
+    "A": 15,
+    "multiplicity": 1,
+    "log_primitive": 743.8971666811049,
+    "log_height": 1289.4544741692432,
+    "sign": 1,
+    "seconds": 0.021665573120117188
+  },
+  {
+    "h": 12,
+    "B": 2,
+    "A": 15,
+    "multiplicity": 2,
+    "log_primitive": 759.3530778285037,
+    "log_height": 1316.208874437813,
+    "sign": 1,
+    "seconds": 0.01748061180114746
+  },
+  {
+    "h": 18,
+    "B": 2,
+    "A": 21,
+    "multiplicity": 1,
+    "log_primitive": 1538.0247066964073,
+    "log_height": 2694.8340915281083,
+    "sign": -1,
+    "seconds": 0.06230616569519043
+  },
+  {
+    "h": 18,
+    "B": 2,
+    "A": 21,
+    "multiplicity": 2,
+    "log_primitive": 1573.0807145616945,
+    "log_height": 2747.315391848108,
+    "sign": -1,
+    "seconds": 0.09288692474365234
+  },
+  {
+    "h": 18,
+    "B": 4,
+    "A": 25,
+    "multiplicity": 1,
+    "log_primitive": 2031.0910905446392,
+    "log_height": 3379.214046201497,
+    "sign": -1,
+    "seconds": 0.09496378898620605
+  },
+  {
+    "h": 18,
+    "B": 4,
+    "A": 25,
+    "multiplicity": 2,
+    "log_primitive": 2099.1144570810334,
+    "log_height": 3487.113850787532,
+    "sign": -1,
+    "seconds": 0.10508489608764648
+  },
+  {
+    "h": 24,
+    "B": 3,
+    "A": 29,
+    "multiplicity": 1,
+    "log_primitive": 2888.23957767909,
+    "log_height": 5016.455156707675,
+    "sign": 1,
+    "seconds": 0.24789142608642578
+  },
+  {
+    "h": 24,
+    "B": 3,
+    "A": 29,
+    "multiplicity": 2,
+    "log_primitive": 2975.3257623756135,
+    "log_height": 5140.600116519638,
+    "sign": 1,
+    "seconds": 0.32845139503479004
+  }
+]

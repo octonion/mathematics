@@ -1,0 +1,592 @@
+TWO RIGOROUS RESULTS FOR ALTERNATIVE ZETA(7) DETERMINANTS
+=======================================================
+
+Status: Neither result proves that zeta(7) is irrational. Part I gives a
+necessary coefficient-normalization cost for a basic periodic determinant.
+Part II proves exact isolation, full degree, and an infinite nonvanishing
+sequence for a different, signed fifth-derivative family. The numerical
+experiments in Part III are separate from the asymptotic theorems.
+
+All logarithms below are natural logarithms.
+
+
+I. A COEFFICIENT-DENOMINATOR BARRIER OF 21/4
+------------------------------------------
+
+Define H_i^(s) = sum_{m=1}^i m^(-s), with H_0^(s)=0. For N >= 1, let A_N
+be the symmetric rational matrix with indices 0 <= i,j < N given by
+
+    (A_N)_{ii} = -6 H_i^(7),
+    (A_N)_{ij} = (H_j^(6)-H_i^(6))/(j-i),  i != j.
+
+Set
+
+    P_N(X) = det(X I_N + A_N/6),
+
+and let c_N be the least positive integer such that c_N P_N belongs to Z[X].
+Since P_N is monic, c_N P_N is the primitive integer polynomial with
+positive leading coefficient in its rational scalar class.
+
+THEOREM I.1.
+
+    liminf_{N -> infinity} log(c_N)/N^2 >= 21/4.
+
+This is a lower bound on clearing the coefficients of this particular
+formal polynomial. It is not an assertion about the exact denominator
+after an arbitrary rational number has been substituted for X, and it
+does not by itself prove an asymptotic impossibility theorem for the family.
+
+Step 1: Nonsingularity of every finite block A_L, L >= 2.
+
+Write
+
+    A_L = [ 0   v^T ]
+          [ v    B  ],
+
+where B has indices 1,...,L-1. Its diagonal entries are at most -6. If
+1 <= i < j, its off-diagonal entry a_ij satisfies
+
+    0 < a_ij
+      = (sum_{m=i+1}^j m^(-6))/(j-i)
+      <= (sum_{m=i+1}^infinity m^(-6))/(j-i)
+      <= 1/[5 i^5 (j-i)].
+
+Here the last inequality follows by comparison with the integral of x^(-6)
+over [i,infinity). Let E be the matrix with the same off-diagonal entries
+as B and zero diagonal. Its Frobenius norm satisfies
+
+    ||E||_F^2
+      = 2 sum_{1 <= i < j < L} a_ij^2
+      <= (2/25) sum_{i>=1} i^(-10) sum_{d>=1} d^(-2)
+      = (2/25) zeta(10) zeta(2)
+      < 1.
+
+For the last strict inequality, even the elementary estimates
+zeta(10)<2 and zeta(2)<2 suffice. Consequently,
+
+    x^T B x <= (-6 + ||E||_op) ||x||^2 < -5 ||x||^2
+
+for every nonzero real vector x. Thus B is negative definite. The vector
+v is nonzero, because v_1=1. The Schur complement of B in A_L is
+
+    -v^T B^(-1) v > 0.
+
+It follows that A_L is nonsingular. More precisely, it has one positive
+eigenvalue and L-1 negative eigenvalues. In particular, each of the
+finitely many rational numbers det(A_L/6), 2 <= L <= K+1, is nonzero for
+every fixed positive integer K.
+
+Step 2: Reduction modulo a prime.
+
+Fix K >= 2. Consider a prime p in
+
+    N/(K+1) < p < N.
+
+For all sufficiently large N, this guarantees p^2>N and p>K+1. We exclude
+also the fixed finite set of primes dividing a numerator or denominator
+of one of det(A_L/6), 2 <= L <= K+1. All entries of p^7 A_N are p-integral.
+
+Group the indices i in {0,...,N-1} according to i modulo p. In the
+residue class r, the indices are
+
+    r, r+p, ..., r+(L_r-1)p.
+
+Here 1 <= L_r <= K+1. For i=r+ap and j=r+bp, the contribution to
+H_i^(s) or H_j^(s) of multiples of p is p^(-s) H_a^(s) or
+p^(-s) H_b^(s), respectively. Since i,j<N<p^2, all other terms are
+p-integral. Therefore:
+
+  * the diagonal entry of p^7 A_N at i=r+ap reduces to -6 H_a^(7);
+  * if a != b, the corresponding same-residue entry reduces to
+        (H_b^(6)-H_a^(6))/(b-a);
+  * entries connecting different residue classes vanish modulo p,
+    since their harmonic denominators have valuation at least -6,
+    and j-i is then a p-adic unit.
+
+Thus, after a simultaneous permutation of rows and columns,
+
+    p^7 A_N mod p  = direct sum_r A_{L_r} mod p.
+
+The condition p>K+1 ensures that the small integers appearing in these
+block formulas are p-adic units. The same statement with A_N/6 instead
+of A_N holds because p>3.
+
+Step 3: Primes at most N/2.
+
+If
+
+    N/(K+1) < p <= N/2,
+
+then every residue class has at least two representatives in
+{0,...,N-1}; hence every L_r >= 2. The blocks in Step 2 are all invertible
+modulo p outside the fixed finite exceptional set. Consequently,
+
+    v_p(det(A_N/6)) = -7N.
+
+This determinant is the constant coefficient of P_N, so
+
+    v_p(c_N) >= 7N.
+
+Step 4: Primes between N/2 and N.
+
+If N/2 < p < N, then N-p residue classes have two representatives and
+2p-N residue classes have one representative. In this case the reduction
+of p^7 A_N/6 consists of N-p copies of
+
+    A_2/6 = [  0    1/6 ]
+            [ 1/6   -1 ],
+
+whose determinant is -1/36, together with 2p-N zero singleton blocks.
+Put
+
+    r = 2(N-p).
+
+The reduction therefore has rank r, and the coefficient of
+X^(N-r)=X^(2p-N) in det(X I_N + p^7 A_N/6) is a p-adic unit: it is,
+up to sign, the product of the determinants of the invertible 2-by-2
+blocks.
+
+Write P_N(X)=sum_{j=0}^N a_j X^j. Then
+
+    det(X I_N + p^7 A_N/6)
+       = sum_{j=0}^N p^[7(N-j)] a_j X^j.
+
+Taking j=N-r gives
+
+    v_p(a_{N-r}) = -7r = -14(N-p).
+
+It follows that
+
+    v_p(c_N) >= 14(N-p).
+
+Step 5: Sum over primes.
+
+The prime number theorem, applied to the two preceding ranges, gives
+
+    log c_N
+      >= 7N sum_{N/(K+1)<p<=N/2} log p
+          +14 sum_{N/2<p<N} (N-p) log p
+      = [7(1/2-1/(K+1)) + 14/8 + o(1)] N^2
+      = [21/4 - 7/(K+1) + o(1)] N^2.
+
+The finitely many exceptional primes do not affect these asymptotics.
+This holds for every fixed K>=2. First taking liminf as N tends to
+infinity and then letting K tend to infinity proves Theorem I.1.
+
+The theorem was independently checked by the analysis subagent. The
+factor 21/4 is 7/2 from the first prime range plus 7/4 from the second.
+
+
+II. SIGNED FIFTH-DERIVATIVE DETERMINANTS
+--------------------------------------
+
+This construction adapts the rational function and Hermite interpolation
+method in Li Lai, "The linear independence of 1, zeta(3), and zeta(4)",
+arXiv:2610.06838v1, Sections 2 and 3. That source inspires the family and
+method; the fifth-derivative formulas and the nonvanishing calculation
+below are derived here.
+
+For n>=1, define
+
+    R_n(t) = [(6n)!^2/(2n)!^3]
+             [(t-2n)_{2n}^3/(t)_{6n+1}^2],
+
+where (t)_m=t(t+1)...(t+m-1). Let N=3n. For polynomials P of degree at
+most 6n-2, define
+
+    L_n(P) = -(1/720) sum_{m=1}^infinity (R_n P)^(5)(m).
+
+All series converge absolutely, since deg(R_n P)<=-4. We apply L_n to
+products of polynomials of degree less than N. Define
+
+    G_n = [ L_n(t^(i+j)) ]_{0<=i,j<N},
+    J_n = det(G_n) / product_{i=0}^{N-1} (i!)^2.
+
+The factorial normalization has no effect on nonvanishing.
+
+Step 1: Exact isolation of zeta(7).
+
+For 0<=j<=6n, put
+
+    w_j = binom(6n,j)^2 binom(2n+j,j)^3,
+    g_j = 5 H_j - 3 H_{2n+j} - 2 H_{6n-j}.
+
+The partial fraction expansion is
+
+    R_n(t)P(t)
+       = sum_{j=0}^{6n} [ A_{1,j}(P)/(t+j)
+                          + A_{2,j}(P)/(t+j)^2 ],
+
+where
+
+    A_{2,j}(P) = w_j P(-j),
+    A_{1,j}(P) = w_j [P'(-j)+g_j P(-j)].
+
+These identities follow by evaluating (t+j)^2 R_n(t)P(t) and its
+derivative at t=-j. The degree condition implies
+
+    sum_j A_{1,j}(P)=0.
+
+Differentiating the simple and double poles five times gives
+
+    (d/dt)^5 (t+j)^(-1) = -120 (t+j)^(-6),
+    (d/dt)^5 (t+j)^(-2) = -720 (t+j)^(-7).
+
+Consequently,
+
+    L_n(P)
+      = sum_j [ (A_{1,j}(P)/6)(zeta(6)-H_j^(6))
+                + A_{2,j}(P)(zeta(7)-H_j^(7)) ]
+      = sum_j w_j [
+            -(H_j^(6)/6) P'(-j)
+            + (zeta(7)-H_j^(7)-g_j H_j^(6)/6) P(-j)
+          ].
+
+Thus the unwanted zeta(6) term cancels identically.
+
+For a formal variable X, define
+
+    u_j = -H_j^(6)/6,
+    v_j(X) = X-H_j^(7)+g_j u_j,
+
+and
+
+    L_{n,X}(P)
+      = sum_j w_j [u_j P'(-j)+v_j(X)P(-j)].
+
+The matrix
+
+    G_n(X) = [L_{n,X}(t^(i+j))]_{0<=i,j<N}
+
+has rational polynomial entries and satisfies
+
+    G_n(zeta(7))=G_n.
+
+The coefficient of X is the discrete Gram matrix
+
+    S_n = [sum_{ell=0}^{6n} w_ell (-ell)^(i+j)]_{0<=i,j<N}.
+
+Since every w_j>0 and there are 6n+1 distinct nodes -j, this matrix is
+positive definite: a nonzero polynomial of degree less than N cannot
+vanish at all those nodes. In particular,
+
+    deg det G_n(X)=N.
+
+Exact isolation and full dependence on the target are therefore proved.
+This positivity of S_n does not imply positivity of the signed matrix
+G_n(zeta(7)).
+
+THEOREM II.1 (infinite nonvanishing under a rational specialization).
+
+Fix r in Q. For every sufficiently large prime q congruent to 1 modulo 9
+which does not divide the denominator of r, put
+
+    m=(q-1)/9,  n=2m,  N=6m.
+
+Then
+
+    v_q(det G_{2m}(r)) = -36m = -6N,
+    v_q(J_{2m}(r)) = -36m.
+
+In particular, if zeta(7)=r, the actual signed determinant is nonzero
+for infinitely many n.
+
+Proof.
+
+We now use the parameters
+
+    K=12m,  M=4m,  N=6m,  q=9m+1.
+
+Let B_r(P,Q)=L_{2m,r}(PQ). It decomposes into local forms
+
+    B_r(P,Q)=sum_{j=0}^{12m} B_r^(j)(P,Q),
+
+where
+
+    B_r^(j)(P,Q)
+      = w_j [
+          u_j (P'(-j)Q(-j)+P(-j)Q'(-j))
+          + v_j(r)P(-j)Q(-j)
+        ].
+
+All O-terms in the rest of the proof are q-adic. For instance,
+O(q^a Z_q) means an element of q^a Z_q.
+
+For 0<=j<q, H_j^(6) and H_j^(7) are q-integral. The other harmonic
+indices in g_j are at most 16m<2q, so g_j has valuation at least -1.
+Since r is q-integral and w_j is an integer,
+
+    u_j in Z_q,  v_j(r) in q^(-1) Z_q,  w_j in Z_q.
+
+For the remaining indices, write
+
+    j=q+ell,  0<=ell<=3m-1.
+
+Lucas's theorem, or a direct factorial valuation calculation, shows
+
+    w_{q+ell}
+      = binom(12m,q+ell)^2 binom(4m+q+ell,q+ell)^3
+      in Z_q^times.
+
+Indeed, the low base-q digits in the first binomial coefficient are
+3m-1 and ell, and those in the second are 4m+ell and ell; all relevant
+digits lie below q. There is no carry producing a q-factor.
+
+The harmonic expansions are
+
+    H_j^(6) = q^(-6)+O(Z_q),
+    H_j^(7) = q^(-7)+O(Z_q),
+    H_j = q^(-1)+O(Z_q),
+    H_{4m+j} = q^(-1)+O(Z_q),
+    H_{12m-j} in Z_q.
+
+Therefore
+
+    g_j = 2q^(-1)+O(Z_q),
+    u_j = -(1/6)q^(-6)+O(Z_q),
+    v_j(r) = -(4/3)q^(-7)+O(q^(-6) Z_q).
+
+Construct Hermite interpolation polynomials at the 3m nodes
+0,-1,...,-(3m-1). For 0<=k<3m, let
+
+    F_k(t) = product_{0<=ell<3m, ell!=k} (t+ell)/(ell-k),
+    c_k = F_k'(-k),
+    h_k(t) = (1-2c_k(t+k)) F_k(t)^2,
+    e_k(t) = (t+k)F_k(t)^2.
+
+They satisfy
+
+    h_k(-ell)=delta_{k,ell},  h_k'(-ell)=0,
+    e_k(-ell)=0,             e_k'(-ell)=delta_{k,ell}.
+
+All coefficients are in Z_q, since the differences between interpolation
+nodes are nonzero integers of absolute value below q. Their degrees are
+less than 6m, and they form a basis of Q[t]_{<6m}.
+
+Now rescale this basis by setting
+
+    P_k=q^3 h_k,  Q_k=q^2 e_k.
+
+All their coefficients are divisible by q^2. Hence, for j<q, every
+contribution to the matrix of q B_r in this basis vanishes modulo q.
+This follows immediately from the lower-node bounds
+v_q(u_j)>=0 and v_q(v_j)>=-1.
+
+At an upper node -j=-q-ell, Taylor expansion at -ell gives
+
+    P_k(-q-ell)=q^3 delta_{k,ell}+O(q^5 Z_q),
+    P_k'(-q-ell)=O(q^4 Z_q),
+    Q_k(-q-ell)=-q^3 delta_{k,ell}+O(q^4 Z_q),
+    Q_k'(-q-ell)=q^2 delta_{k,ell}+O(q^3 Z_q).
+
+Together with the leading terms of u_j and v_j, these expansions imply
+that, modulo q, the matrix of q B_r is block diagonal, with one block
+for each k in {0,...,3m-1}. The block for (P_k,Q_k) is
+
+    w_{q+k} [ -4/3    7/6 ]
+            [  7/6     -1 ].
+
+For completeness, its entries are obtained as follows:
+
+  * P_k,P_k: the u_j contribution vanishes and the v_j term is -4/3;
+  * P_k,Q_k: the u_j term is -1/6 and the v_j term is +4/3,
+    for a total of 7/6;
+  * Q_k,Q_k: the u_j terms total +1/3 and the v_j term is -4/3,
+    for a total of -1.
+
+All cross-block entries vanish. For example, an off-label Q_k has value
+in q^4 Z_q and derivative in q^3 Z_q at the relevant upper node, which
+forces an extra q-factor after multiplying the local form by q.
+
+The determinant of the displayed 2-by-2 block is
+
+    -w_{q+k}^2/36,
+
+a q-adic unit. Thus the entire matrix of q B_r in this basis has unit
+determinant.
+
+Let T be the change-of-basis matrix from monomials to the ordered basis
+P_0,Q_0,...,P_{3m-1},Q_{3m-1}. The unscaled Hermite interpolation basis
+has q-adic unit determinant; this follows either from the confluent
+Vandermonde determinant or from invertibility of the jet-evaluation map
+over Z_q. The explicit powers of q give
+
+    v_q(det T)=3m(3+2)=15m.
+
+Since B_r has dimension N=6m and the determinant of q T^T G T is a unit,
+
+    0 = 6m + 2(15m) + v_q(det G_{2m}(r)).
+
+This proves
+
+    v_q(det G_{2m}(r))=-36m.
+
+All integers i<6m are below q, so every factorial i! in the normalization
+of J_{2m} is a q-adic unit. Therefore J_{2m} has the same valuation.
+Dirichlet's theorem supplies infinitely many primes q congruent to 1
+modulo 9, and only finitely many are excluded by the denominator of r.
+This completes the proof.
+
+Exact-arithmetic verification of the local valuation.
+
+The determinant formula above was independently evaluated over Q for:
+
+    q=19, m=2, n=4, N=12, r=1,2,1/7:
+        v_q(det G_n(r))=-72 in all three cases;
+    q=37, m=4, n=8, N=24, r=1,2,1/7:
+        v_q(det G_n(r))=-144 in all three cases.
+
+These finite checks agree with Theorem II.1; the theorem itself rests on
+the general block argument.
+
+
+III. NUMERICAL EXPERIMENTS: DO NOT CONFUSE WITH ASYMPTOTIC THEOREMS
+----------------------------------------------------------------
+
+The script zeta7_derivative_scan.py computes all rational matrix entries
+exactly using FLINT rational arithmetic, forms the monic determinant
+polynomial det(X I + S^(-1) A), and obtains its exact least coefficient
+denominator c. It then evaluates the primitive integer polynomial using
+Arb ball arithmetic. Nonzero intervals were required before reporting
+logarithms.
+
+For the signed family in Part II, set K=6n, M=2n, N=3n, numerator
+multiplicity d=3, and start the derivative sum at m=1. The following
+are rounded values, with raw referring to the monic polynomial:
+
+    n    N      log|P(zeta7)|       log c          log|c P(zeta7)|
+    1    3       -66.925540        118.801558          51.876018
+    2    6      -287.341036        502.886325         215.545289
+    3    9      -667.761762       1147.460586         479.698823
+    4   12     -1207.601470       2093.042580         885.441109
+    6   18     -2761.710992       4737.566405        1975.855412
+    8   24     -4950.954582       8386.776288        3435.821706
+
+These were certified with Arb at 3000 decimal digits. The positive
+normalized values indicate a substantial arithmetic shortfall in these
+finite examples. They do not establish an asymptotic impossibility result.
+
+A broader scan included 160 choices with d in {3,4,6}, M in {1,2,3},
+K in {6,9,12,15,18}, dimension near one half or the maximum allowed by
+the degree condition, and initial summation point m=1 or m=M+1. Every
+reported primitive value had absolute value greater than 1. The smallest
+reported log|Q(zeta7)|/N^2 was approximately 2.37025, at
+
+    K=18, M=1, N=17, d=3, initial summation point 1.
+
+Skipping the first M derivative terms is permitted: those terms are
+rational. The exact isolation formula then uses H_{j+M}^(6) and
+H_{j+M}^(7), while g_j and w_j remain unchanged. In the trials at Lai's
+ratios this further shift increased the arithmetic cost more than it
+improved the real smallness.
+
+For comparison, the basic periodic family of Part I gave:
+
+    N      log|P_N(zeta7)|        log c_N         log|c_N P_N(zeta7)|
+    4        -25.976428           41.955731             15.979303
+    8       -138.555820          248.327983            109.772163
+   12       -349.040158          617.395671            268.355512
+   16       -657.259807         1159.462036            502.202229
+
+The periodic coefficients were computed exactly. These displayed
+evaluations were first obtained using 400-digit decimal arithmetic with
+an Euler--Maclaurin evaluation of zeta(7), and were then independently
+certified with Arb at 1000 decimal digits. All four table entries agree
+to every displayed digit. Theorem I.1 is fully independent of these
+numbers.
+
+
+IV. AUDITED IMPROVEMENT TO THE POSITIVE WEIGHT COMPARISON
+-------------------------------------------------------
+
+This section records an independent audit and a constant improvement
+to the comparison obtained by the analysis subagent.
+
+Let k>=2 and
+
+    w_k(y)=2(2pi)^(k-1)y^k/(k-1)!
+            * sum_{ell>=1} ell^(k-1) exp(-2pi ell y),  y>0.
+
+Let W(t)=A(t)/D(t), where A and D are positive constant multiples of
+products of factors t+c with c>=0, and put alpha=deg A. Assume the
+moments needed below are finite. Let Delta_k be the h-by-h monomial
+Gram determinant for the positive measure W(y^2)w_k(y)dy:
+
+    Delta_k = det[ integral_0^infinity
+                       y^[2(i+j)] W(y^2) w_k(y) dy ]_{0<=i,j<h}.
+
+Then, for h>=1,
+
+    [k(k+1)]^(-h)
+       <= Delta_{k+2}/Delta_k
+       <= [4(h+alpha+k)^2]^h.
+
+The same result holds after any common fixed basis normalization.
+
+To verify the lower bound, write x=2pi y, u=exp(-x), and
+S_m(u)=sum_{ell>=1} ell^m u^ell. Coefficient comparison gives
+
+    S_m(u)/(1-u)^2 <= S_{m+2}(u),  m>=0.
+
+Indeed, the coefficient on the left at u^n is
+sum_{ell=1}^n (n-ell+1)ell^m, at most n^(m+2). Hence
+
+    w_{k+2}/w_k
+       = x^2 S_{k+1}(u)/[k(k+1)S_{k-1}(u)]
+       >= x^2/[k(k+1)(1-exp(-x))^2]
+       >= 1/[k(k+1)].
+
+For the upper bound, coefficient comparison also gives
+
+    (1-u)S_{m+1}(u) <= (m+1)S_m(u).
+
+Applying this twice shows
+
+    w_{k+2}(y)/w_k(y)
+       <= [x/(1-exp(-x))]^2
+       <= (1+x)^2.
+
+For 0<epsilon<1 and a=1-epsilon, termwise comparison in the exponential
+series yields
+
+    w_k(ay) >= a^k exp(epsilon x) w_k(y).
+
+Furthermore,
+
+    sup_{x>=0} (1+x)^2 exp(-epsilon x)
+      = 4 epsilon^(-2) exp(-2+epsilon).
+
+Apply Andreief's identity to express Delta as an h-fold integral with
+the squared Vandermonde in y_1^2,...,y_h^2. After the change of variables
+z_i=a y_i, the Vandermonde contributes a^[-2h(h-1)], the Jacobian
+contributes a^(-h), and
+
+    W(z_i^2/a^2) <= a^(-2alpha) W(z_i^2).
+
+Together with the density factor a^(-k) this gives
+
+    Delta_{k+2}/Delta_k
+       <= [4 epsilon^(-2) exp(-2+epsilon)
+             a^[-(2h+2alpha+k-1)]]^h.
+
+Set L=h+alpha+k, epsilon=1/L, so that
+b=2h+2alpha+k-1=2L-k-1. Since
+
+    -log(1-1/L) <= 1/(L-1),
+
+we get
+
+    exp(-2+1/L) a^(-b)
+      <= exp(1/L-(k-1)/(L-1))
+      <= 1
+
+for k>=2. This proves the stated upper bound with constant 4, improving
+the provisional bound with 4e^4.
+
+In particular, for fixed k with h and alpha of order O(n),
+
+    log Delta_{k+2} - log Delta_k = O(n log n).
+
+Thus their leading n^2-scale analytic determinant energies agree. This
+comparison says nothing by itself about the arithmetic denominator cost,
+which must still be computed for the target weight.

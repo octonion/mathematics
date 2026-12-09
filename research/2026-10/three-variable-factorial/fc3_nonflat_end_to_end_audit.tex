@@ -1,0 +1,856 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1.02in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{xcolor}
+\usepackage{booktabs,array,enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=green!35!black,urlcolor=blue!55!black]{hyperref}
+\hypersetup{
+  pdftitle={Audit of the Nonflat FC(3) Thimble Program},
+  pdfauthor={Christopher D. Long},
+  pdfsubject={Factorial Conjecture, relative thimbles, exponential periods, audit},
+  pdfkeywords={Factorial Conjecture, FC(3), Picard-Lefschetz, exponential periods, thimbles}
+}
+\usepackage[capitalize,noabbrev]{cleveref}
+
+\setlength{\emergencystretch}{3em}
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{warning}[theorem]{Warning}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Qbar}{\overline{\mathbb Q}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Aone}{\mathbb A^1}
+\newcommand{\Atwo}{\mathbb A^2}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Crit}{\operatorname{Crit}}
+\newcommand{\dd}{\,d}
+\newcommand{\Lfac}{\mathcal L_3}
+\newcommand{\HH}{\widehat G}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cC}{\mathcal C}
+
+\title{Audit of the Nonflat \(\mathrm{FC}(3)\) Thimble Program:\\
+Exact Finite-Level Transport, Face Descent, and the Remaining Visibility Obstruction}
+\author{Christopher D. Long\\\small\texttt{galizur@gmail.com}}
+\date{7 October 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We audit an attempted proof of the nonflat three-variable Factorial
+Conjecture based on radial Mittag--Leffler transport, relative thimbles,
+face descent, and puncture observability.  Four pieces survive in a rigorous
+form: an exact two-variable local kernel; a corrected thimble-leaf identity;
+a resolved softness theorem for the moving terminal history; and a positive
+simplex-minimax theorem which rules out a zero first critical modulus for every
+nonzero projective leading polynomial.  A restricted simplex
+normal-function/face-descent statement also survives when the compact
+variation is already zero.
+
+The end-to-end proof does not survive.  The retained fixed history is
+holomorphic and can cancel holomorphic terminal coefficients of the pole
+period after continuation.  Thus transport isolates the negative principal
+part, and in some cases non-holomorphic Nilsson terms, but it does not by
+itself prove visibility of every compact vanishing-cycle factor.  The proposed
+global puncture theorem also uses auxiliary moving divisors outside the actual
+face boundary category and suppresses a normal-function obstruction.  We
+state the exact remaining cyclicity/trace-descent theorem and record a local
+\(A_3\) model showing that universal one-form visibility is false.  Accordingly,
+this note proves a package of partial theorems and an obstruction theorem; it
+does not claim unrestricted nonflat \(\mathrm{FC}(3)\).
+\end{abstract}
+
+\tableofcontents
+
+\section{Statement of the problem and audit verdict}
+
+For a polynomial \(f\in\C[x,y,z]\), define
+\[
+ \Lfac(x^ay^bz^c)=a!b!c!.
+\]
+The three-variable Factorial Conjecture asserts that
+\[
+ \Lfac(f^n)=0\quad(n\ge1)
+ \qquad\Longrightarrow\qquad
+ f=0.
+\]
+Write \(f=f_D+f_{D-1}+\cdots+f_0\), with \(f_j\) homogeneous of degree
+\(j\).  On the affine simplex chart put
+\[
+ \Delta=\{(u,v)\in\R^2:u\ge0,\ v\ge0,\ u+v\le1\},
+ \qquad t_3=1-u-v,
+\]
+\[
+ A_j(u,v)=f_{D-j}(u,v,t_3),
+ \qquad A=A_0.
+\]
+The leading form is called \emph{flat} when \(A\) is constant.
+
+The audited argument had the following intended chain:
+\[
+\begin{aligned}
+ \text{vanishing moments}
+ &\Longrightarrow \text{rational radial transform}
+ \Longrightarrow \text{transported thimble identities},\\
+ &\Longrightarrow \text{simplex visibility}
+ \Longrightarrow \text{nonflat contradiction}.
+\end{aligned}
+\]
+The first two arrows survive.  The third survives only for the portion of the
+terminal expansion which cannot be canceled by a holomorphic retained
+history.  The fourth is not presently proved in the required generality.
+
+\begin{center}
+\begin{tabular}{@{}p{0.34\textwidth}p{0.18\textwidth}p{0.38\textwidth}@{}}
+\toprule
+Component & Verdict & Exact scope after audit \\
+\midrule
+Exact radial kernel & survives & Pole residue and logarithmic coefficient are explicit on the root cover. \\
+Corrected local leaf identity & survives & For an isolated thimble arm, rationality forces the aggregate corrected leaf germ to vanish. \\
+Resolved terminal history & survives & The moving terminal history has no negative Nilsson exponents. \\
+Full transported visibility & fails as stated & A fixed accumulated history is holomorphic and may cancel holomorphic coefficients of the pole period. \\
+Positive simplex minimax & survives & The first supporting modulus is positive for every nonzero \(A\), including \(uv(1-u-v)\mid A\). \\
+SNF face descent & survives under a hypothesis & It applies once the compact variation of the traced class is already zero; it does not prove that variation is zero. \\
+Global puncture observability & does not survive & The proof introduces uncontrolled moving divisors and suppresses an infinity normal-function problem. \\
+All nonflat \(\mathrm{FC}(3)\) & not proved & A compact cyclicity/trace-descent theorem at the first positive critical level remains. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Radial transform and the exact local kernel}
+
+Put
+\[
+ P(t,r)=f(ru,rv,rt_3)=\sum_{j=0}^{D}A_j(t)r^{D-j},
+ \qquad t=(u,v),
+ \qquad \Omega=\dd u\wedge\dd v.
+\]
+The radial change of variables has Jacobian \(r^2\).  Define
+\[
+ M_n=\frac{\Lfac(f^n)}{\Gamma(Dn+3)},
+ \qquad
+ \HH(w)=\sum_{n\ge0}M_nw^{-n-1}.
+\]
+For sufficiently large \(|w|\), normal convergence gives
+\begin{equation}\label{eq:transform}
+ \HH(w)=\int_\Delta \mathcal C(w,t)\Omega,
+ \qquad
+ \mathcal C(w,t)=\frac1w\int_0^\infty
+ e^{-r}r^2E_{D,3}\!\left(\frac{P(t,r)}w\right)\dd r,
+\end{equation}
+where
+\[
+ E_{D,3}(z)=\sum_{n\ge0}\frac{z^n}{\Gamma(Dn+3)}.
+\]
+If all positive moments vanish, then
+\begin{equation}\label{eq:rational-transform}
+ \HH(w)=\frac1{2w}
+\end{equation}
+near infinity and hence on every analytic continuation.
+
+\subsection{The root filter}
+
+Let \(\omega=e^{2\pi i/D}\).  Direct coefficient extraction gives
+\begin{equation}\label{eq:root-filter}
+ E_{D,3}(X^D)
+ =\frac1{DX^2}\sum_{k=0}^{D-1}\omega^{-2k}e^{\omega^kX}
+ -C_{D,2}(X),
+\end{equation}
+where
+\[
+ C_{1,2}(X)=\frac{1+X}{X^2},
+ \qquad
+ C_{2,2}(X)=\frac1{X^2},
+ \qquad
+ C_{D,2}=0\quad(D\ge3).
+\]
+Indeed, the root average retains precisely the Taylor powers congruent to
+\(2\pmod D\); division by \(X^2\) produces the series defining
+\(E_{D,3}(X^D)\), with the displayed exceptional negative powers for
+\(D=1,2\).
+
+Let \(V=\{t:A(t)\ne0\}\).  On a simply connected open subset of \(V\), choose
+\[
+ \Phi_t(r)=\left(\frac{P(t,r)}{A(t)}\right)^{1/D}
+ =r+\frac{A_1(t)}{DA(t)}+O(r^{-1})
+\]
+and let \(r=\chi(t,Y)\) be its exterior inverse.  Put
+\begin{equation}\label{eq:F-series}
+ F(t,Y)=e^{Y-\chi(t,Y)}
+ \frac{\chi(t,Y)^2\chi_Y(t,Y)}{Y^2}
+ =\sum_{m\ge0}F_m(t)Y^{-m}.
+\end{equation}
+Then
+\begin{equation}\label{eq:F0}
+ F_0(t)=E(t):=\exp\!\left(\frac{A_1(t)}{DA(t)}\right).
+\end{equation}
+
+\begin{theorem}[Exact local kernel]\label{thm:local-kernel}
+Let
+\[
+ \mathscr X=\{(w,t,\rho):w\ne0,\ A(t)\ne0,\ \rho^D=A(t)/w\}.
+\]
+Near every nonzero diagonal \(w=A(t)\), the continued kernel has the exact
+form
+\begin{equation}\label{eq:kernel-expansion}
+ \mathcal C(w,t)
+ =\frac{E(t)}{w-A(t)}
+ +\mathscr B(w,t,\rho)\log(w-A(t))
+ +H(w,t,\rho),
+\end{equation}
+where \(H\) is locally holomorphic and
+\begin{equation}\label{eq:B-formula}
+ \mathscr B(w,t,\rho)
+ =\frac{\rho^{D-2}}{DA(t)}
+ \sum_{m\ge1}\frac{(-1)^mF_m(t)}{(m-1)!}(1-\rho)^{m-1}.
+\end{equation}
+The series in \eqref{eq:B-formula} is normally convergent on compact subsets
+of \(\mathscr X\), so \(\mathscr B\) is holomorphic there.  The residue in
+\eqref{eq:kernel-expansion} is exactly \(E(t)\).
+\end{theorem}
+
+\begin{proof}
+Apply \eqref{eq:root-filter} only to an exterior radial tail.  The compact
+radial part and the correction \(C_{D,2}\) are holomorphic at every nonzero
+diagonal.  For the root summand singular at \(\rho=1\), the change of variable
+\(Y=\Phi_t(r)\) gives
+\[
+ \frac{\rho^{D-2}}{DA(t)}
+ \int e^{-(1-\rho)Y}F(t,Y)\dd Y.
+\]
+For a fixed starting point \(R_1\), write
+\[
+ J_m(\eta)=\int_{R_1}^\infty e^{-\eta Y}Y^{-m}\dd Y.
+\]
+One has a simple pole for \(m=0\), while for \(m\ge1\) the logarithmic
+coefficient is
+\[
+ \frac{(-1)^m}{(m-1)!}\eta^{m-1}.
+\]
+The exterior Laurent coefficients \(F_m\) have locally uniform geometric
+bounds.  The factorial denominator therefore gives normal convergence of the
+logarithmic series and of the holomorphic remainder.  Finally,
+\[
+ 1-\rho=\frac{w-A(t)}{DA(t)}+O((w-A(t))^2),
+\]
+so the pole coefficient is \(F_0=E\).  The remaining root summands are
+holomorphic at the selected diagonal.  This proves the theorem.
+\end{proof}
+
+\begin{remark}
+The proof is the two-dimensional radial-weight analogue of the exact FC(2)
+kernel calculation.  It retains every lower homogeneous layer through the
+coefficients \(F_m(t)\); no asymptotic truncation is used.
+\end{remark}
+
+\section{Positive simplex minimax}
+
+Let
+\[
+ L=L_1\cup L_2\cup L_3\subset\C^2,
+ \quad
+ L_1=\{u=0\},\quad L_2=\{v=0\},\quad L_3=\{1-u-v=0\}.
+\]
+For a nonzero polynomial \(A\in\C[u,v]\), define
+\begin{equation}\label{eq:minimax}
+ m(A)=\inf_{[\Gamma]=[\Delta]}
+ \sup_{x\in\operatorname{supp}\Gamma}|A(x)|,
+\end{equation}
+where the infimum is over compact relative singular two-cycles
+\(\Gamma\) representing \([\Delta]\in H_2(\C^2,L;\Q)\).
+
+\begin{theorem}[Positive simplex minimax]\label{thm:positive-minimax}
+For every nonzero polynomial \(A\),
+\[
+ \boxed{m(A)>0.}
+\]
+In particular, no separate zero-minimax exception occurs when
+\(uv(1-u-v)\mid A\).
+\end{theorem}
+
+\begin{proof}
+Because \(\C^2\) is contractible, the boundary map gives
+\[
+ H_2(\C^2,L;\Q)\simeq H_1(L;\Q).
+\]
+The incidence graph of the three contractible lines is a triangle, so
+\(H_1(L;\Q)\simeq\Q\), generated by
+\(\delta=[\partial\Delta]\).
+
+Assume first that \(A\) is nonconstant.  Resolve the projective pencil
+\([A^h:Z^d]\) to obtain a proper morphism
+\[
+ \pi:X\longrightarrow\mathbb P^1
+\]
+from a smooth projective surface which is unchanged over \(\C^2\).  Let
+\(B_i\) be the strict transform of the projective closure of \(L_i\), let
+\(B=B_1\cup B_2\cup B_3\), and let
+\[
+ F_0=\pi^{-1}(0)_{\mathrm{red}}.
+\]
+The three finite vertices are untouched, and the class \(\delta\) remains the
+generator of \(H_1(B;\Q)\).
+
+Suppose \(m(A)=0\).  For every \(\epsilon>0\) there is a representative
+\(\Gamma_\epsilon\) supported in \(\{|A|\le\epsilon\}\).  Set
+\[
+ K_\epsilon=\pi^{-1}(\{|w|\le\epsilon\}).
+\]
+If \(U\) is any neighborhood of \(F_0\) in \(X\), properness and compactness
+imply \(K_\epsilon\subset U\) for all sufficiently small \(\epsilon\).
+Let \(T=B\cap F_0\), and choose \(U\) so that \(U\cap B\) retracts onto
+\(T\).  Then \(\partial\Gamma_\epsilon\subset U\cap B\), so
+\[
+ \delta\in\im\bigl(H_1(T;\Q)\to H_1(B;\Q)\bigr).
+\]
+If fewer than all three \(B_i\) are contained in \(F_0\), the set \(T\) is a
+union of at most two projective lines meeting in finitely many points, together
+with finitely many additional points.  Hence \(H_1(T;\Q)=0\), a contradiction.
+Therefore \(B\subset F_0\).
+
+Write the remaining irreducible components of \(F_0\) as
+\(C_1,\ldots,C_s\), and attach them to \(B\) one at a time.  Distinct
+irreducible curves on a smooth surface meet in a finite set.  Mayer--Vietoris
+therefore gives injections
+\[
+ H_1(B;\Q)\hookrightarrow H_1(B\cup C_1;\Q)
+ \hookrightarrow\cdots\hookrightarrow H_1(F_0;\Q).
+\]
+Thus \(\delta\ne0\) in \(H_1(F_0;\Q)\).
+
+A sufficiently small regular neighborhood \(W\) of the compact algebraic
+curve \(F_0\) deformation retracts onto \(F_0\).  For small \(\epsilon\),
+\(K_\epsilon\subset W\), while \(\Gamma_\epsilon\subset K_\epsilon\) has
+boundary \(\delta\).  Hence \(\delta=0\) in \(H_1(W;\Q)\), contradicting the
+preceding injection.  Therefore \(m(A)>0\).  The constant case is immediate.
+\end{proof}
+
+\begin{remark}
+The theorem rules out a zero first supporting modulus.  It does not rule out a
+first critical phenomenon at infinity with a nonzero finite phase value, and
+it does not prove that the canonical Gelfand--Leray class detects every
+compact factor attached at the first level.
+\end{remark}
+
+\section{Corrected thimble leaves and resolved history}
+
+The following statements concern a fixed embedded arm in the phase line.  They
+are local analytic results; the global application requires a relative
+thimble presentation of the simplex class for which the remaining summands are
+holomorphic across the interior of the selected arm.
+
+Let \(\gamma_v\) be an oriented arm from a finite nonzero value \(v\) to a
+regular base value.  Let \(\Theta_v\) be a relative two-thimble over
+\(\gamma_v\), and for regular \(u\in\gamma_v\) let
+\[
+ \sigma_u=\Theta_v\cap\{A=u\}
+ \in H_1(A^{-1}(u),A^{-1}(u)\cap L).
+\]
+Choose a Gelfand--Leray form \(\eta\) with
+\[
+ \dd A\wedge\eta=\Omega.
+\]
+Define
+\begin{equation}\label{eq:p-b}
+ p_v(u)=\int_{\sigma_u}E(t)\eta_u,
+ \qquad
+ b_v(w,u)=\int_{\sigma_u}\mathscr B(w,t,\rho)\eta_u.
+\end{equation}
+
+\begin{proposition}[Corrected leaf identity]\label{prop:corrected-leaf}
+Assume that, near the interior of the final segment of \(\gamma_v\), the
+continued transform is the sum of the contribution of \(\Theta_v\) and terms
+holomorphic across that segment.  If \(\HH\) is rational, then the corrected
+leaf germ
+\begin{equation}\label{eq:leaf}
+ \Lambda_v(w)
+ =p_v(w)+\int_v^w b_v(w,u)\dd u
+\end{equation}
+vanishes identically on the continued branch.
+\end{proposition}
+
+\begin{proof}
+Near the final segment, the singular part of the thimble contribution is
+\[
+ \int_{\gamma_v}\frac{p_v(u)}{w-u}\dd u
+ +\int_{\gamma_v}b_v(w,u)\log(w-u)\dd u.
+\]
+Put
+\[
+ q_v(w,u)=\int_v^u b_v(w,s)\dd s.
+\]
+Integration by parts changes the second integral, modulo a holomorphic boundary
+term, into
+\[
+ \int_{\gamma_v}\frac{q_v(w,u)}{w-u}\dd u.
+\]
+The jump across the arm is therefore
+\[
+ 2\pi i\bigl(p_v(w)+q_v(w,w)\bigr)=2\pi i\Lambda_v(w).
+\]
+A rational function has no such jump.  Hence \(\Lambda_v\) vanishes on an open
+subsegment, and analytic continuation proves the result.
+\end{proof}
+
+\begin{remark}[Aggregation at a tied critical value]
+If several local thimbles have the same critical value and use the same arm,
+\cref{prop:corrected-leaf} applies to their signed aggregate.  It does not
+separate the individual critical points.
+\end{remark}
+
+\subsection{Resolution of the moving terminal history}
+
+Let \(\lambda\ne0\) be a finite terminal value and set \(s=w-\lambda\).
+Resolve simultaneously the divisor \(A^{-1}(\lambda)\), the face divisor, and
+the terminal relative chain.  After a finite ramified base change, every local
+chart has the form
+\begin{equation}\label{eq:monomial-A}
+ A\circ\pi-\lambda=\varepsilon(x,y)x^ay^b,
+\end{equation}
+where \(\varepsilon\) is a unit and \(a,b\ge0\), not both zero.  Since
+\(\lambda\ne0\), the form
+\[
+ \pi^*(\mathscr B(w,t,\rho)\Omega)
+\]
+is holomorphic.  Under a composition of point blowups,
+\begin{equation}\label{eq:pullback-volume}
+ \pi^*\Omega=x^cy^d h_0(x,y)\dd x\wedge\dd y,
+ \qquad c,d\ge0,
+\end{equation}
+with \(h_0\) holomorphic.
+
+\begin{lemma}[Monomial chamber integral]\label{lem:monomial}
+For \(a,b,p,q>0\), set
+\[
+ I_{p,q}(s)=
+ \int_{\substack{0<x,y<\epsilon\\x^ay^b<s}}
+ x^{p-1}y^{q-1}\dd x\dd y.
+\]
+If \(p/a\ne q/b\), then \(I_{p,q}\) is a linear combination of
+\(s^{p/a}\) and \(s^{q/b}\).  If \(p/a=q/b\), then
+\[
+ I_{p,q}(s)=s^{p/a}(C_0+C_1\log s).
+\]
+Every occurring exponent is strictly positive.  The one-variable boundary
+cases \(a=0\) or \(b=0\) give a single strictly positive power.
+\end{lemma}
+
+\begin{proof}
+Split the \(x\)-integral at
+\(x_0=(s/\epsilon^b)^{1/a}\).  The region below \(x_0\) contains the full
+\(y\)-interval, while above \(x_0\) one has
+\(0<y<(s/x^a)^{1/b}\).  Direct integration gives
+\[
+ I_{p,q}(s)=\frac{\epsilon^q}{q}\int_0^{x_0}x^{p-1}\dd x
+ +\frac{s^{q/b}}q\int_{x_0}^{\epsilon}
+ x^{p-1-aq/b}\dd x.
+\]
+The displayed alternatives follow immediately.
+\end{proof}
+
+\begin{proposition}[Resolved softness of the moving history]
+\label{prop:history-softness}
+On a finite sectorial cover, the moving terminal-history contribution has an
+expansion
+\begin{equation}\label{eq:history-expansion}
+ Q_{\mathrm{mov}}(\lambda+s)
+ =\sum_{\alpha>0}\sum_{k=0}^{N_\alpha}
+ s^\alpha(\log s)^k h_{\alpha,k}(s^{1/N}),
+\end{equation}
+where the \(h_{\alpha,k}\) are holomorphic.  In particular, it has no negative
+Nilsson exponent and no exponent-zero logarithm.
+\end{proposition}
+
+\begin{proof}
+Expand the holomorphic coefficient in each chart of
+\eqref{eq:monomial-A}--\eqref{eq:pullback-volume}.  Termwise integration
+reduces to \cref{lem:monomial}; normal convergence follows after shrinking the
+charts.  The finitely many charts and angular sectors give
+\eqref{eq:history-expansion}.
+\end{proof}
+
+\subsection{What transport actually yields}
+
+An accumulated history naturally splits as
+\[
+ Q_{\mathrm{hist}}(s)=H(s)+Q_{\mathrm{mov}}(s),
+\]
+where \(H\) is holomorphic and records the fixed compact part of the retained
+history, while \(Q_{\mathrm{mov}}\) satisfies
+\cref{prop:history-softness}.
+
+\begin{corollary}[Negative principal-part transport]\label{cor:negative-transport}
+Under the hypotheses of \cref{prop:corrected-leaf}, after arbitrary analytic
+continuation to a finite nonzero terminal value, every negative Nilsson
+coefficient of the pole period
+\[
+ \int_{\sigma_w}E(t)\frac{\Omega}{\dd A}
+\]
+vanishes on every continued aggregate simplex slice.  An exponent-zero
+logarithmic coefficient also vanishes.
+\end{corollary}
+
+\begin{proof}
+The corrected identity is
+\[
+ 0=p(w)+H(w)+Q_{\mathrm{mov}}(w).
+\]
+The last two terms have no negative Nilsson exponent, and neither has an
+exponent-zero logarithm.  Coefficient comparison proves the assertion.
+\end{proof}
+
+\begin{warning}[Holomorphic coefficients are not transported]
+The holomorphic function \(H\) can cancel the holomorphic part of the pole
+period.  Thus \cref{cor:negative-transport} does not imply that the constant
+or positive integral-power coefficients of the continued pole period vanish.
+This is the exact point at which the proposed end-to-end proof overreached.
+At the original, uncontinued leaf the moving history shrinks to zero, but
+monodromy continuation used to separate tied cycles creates the fixed
+holomorphic history \(H\).
+\end{warning}
+
+\section{A local silent block}
+
+Universal visibility of one canonical differential is false even in a simple
+isolated singularity model.  Consider
+\[
+ \phi(u,v)=u^4+v^2,
+ \qquad \zeta=i.
+\]
+Let \(\Theta_j\) be the product thimble whose \(u\)-factor joins two adjacent
+rapid-decay sectors indexed by \(j\) and \(j+1\).  For the constant amplitude,
+separation of variables gives
+\begin{equation}\label{eq:A3-period}
+ \int_{\Theta_j}e^{-\tau\phi}\dd u\wedge\dd v
+ =C\tau^{-3/4}(\zeta^{j+1}-\zeta^j),
+ \qquad C\ne0.
+\end{equation}
+Therefore
+\[
+ \int_{\Theta_0+\Theta_2}e^{-\tau\phi}\dd u\wedge\dd v=0,
+\]
+while \(\Theta_0+\Theta_2\) is a nonzero integral vanishing class.  Local
+monodromy sends it to its negative, so its one-dimensional span is
+monodromy-stable.
+
+\begin{proposition}[No universal local visibility]\label{prop:silent-A3}
+A nonzero vanishing-cycle submodule can be annihilated by the cyclic period
+of the canonical constant amplitude.  Consequently, nonzero thimble
+incidence does not by itself imply visibility, and a fixed-part theorem cannot
+replace a cyclicity or trace-descent theorem.
+\end{proposition}
+
+\section{Audit of simplex normal-function/face descent}
+
+Let \(\bar\pi:\bar{\mathcal C}\to S\) be a smooth proper family of connected
+curves.  Let \(B\subset\bar{\mathcal C}\) be the finite etale divisor formed by
+the moving intersections with the three face lines, and let \(P\) denote the
+puncture divisor at infinity.  There is an exact sequence
+\begin{equation}\label{eq:relative-sequence}
+ 0\longrightarrow R_1\bar\pi_*\Q
+ \longrightarrow R_1\bar\pi_*(\bar{\mathcal C},B;\Q)
+ \xrightarrow{\partial}
+ \ker(\Q[B]\xrightarrow{\deg}\Q)
+ \longrightarrow0.
+\end{equation}
+The quotient is the balanced face lattice; dually it is the character lattice
+of the torus in the generalized Jacobian.
+
+The following restricted statement survives the audit.
+
+\begin{theorem}[Face descent under zero compact variation]
+\label{thm:restricted-SNF}
+Assume the curve family is obtained from a resolved plane pencil on a smooth
+projective rational surface.  Let \(W\) be a simple compact weight-one factor,
+and let \(\tau\) be a rational combination of monodromy translates of the
+simplex slice.  Average \(\tau\) over the finite permutation monodromy of the
+face points, obtaining \(\tau_0\).  Suppose that
+\begin{equation}\label{eq:zero-W-variation}
+ q(g\tau_0-\tau_0)=0
+ \qquad(g\in\pi_1(S))
+\end{equation}
+for the projection \(q\) to \(W\).
+
+Then, after a finite base change, the image of \(\tau_0\) in the pushout by
+\(q\) is represented by complete edge-trace classes and principal
+coordinate-ratio classes, modulo the puncture lattice at infinity.
+\end{theorem}
+
+\begin{proof}
+After boundary averaging, the boundary \(b=\partial\tau_0\) is invariant in
+the permutation module of each edge cover.  Each nonconstant edge restriction
+is a connected finite cover over the regular base, so its invariant subspace
+is generated by the complete trace divisor.  Thus
+\[
+ b=\sum_{i=1}^3c_iT_i,
+ \qquad \sum_i c_i\deg(T_i)=0.
+\]
+After clearing denominators, the rational function
+\[
+ h=\ell_1^{m_1}\ell_2^{m_2}\ell_3^{m_3}Z^{-s}
+\]
+on the resolved total surface has, on each generic fibre, finite divisor equal
+to the indicated edge traces, with the remaining divisor supported at
+infinity.  The associated divisor normal function is zero because this
+divisor is principal.  Equivalently, the pullback of
+\eqref{eq:relative-sequence} along \(b\) splits after quotienting the puncture
+lattice.  Choose a flat principal lift \(\eta_b\).
+
+The difference \(q(\tau_0-\eta_b)\) lies in \(W\).  By
+\eqref{eq:zero-W-variation} it is monodromy invariant.  The global invariant
+cycle theorem identifies the invariant part of the compact fibre homology
+with the image of the first homology of the total space.  The resolved total
+surface is rational, hence has zero first homology.  Therefore \(W^{\pi_1(S)}=0\)
+and \(q(\tau_0-\eta_b)=0\).
+\end{proof}
+
+\begin{remark}[What the theorem does not prove]
+The hypothesis \eqref{eq:zero-W-variation} is load-bearing.  If the factorial
+covector vanishes on a nontrivial compact factor while the simplex variation
+in that factor is nonzero, \cref{thm:restricted-SNF} does not apply.  This is
+precisely the silent-block situation exhibited locally in
+\cref{prop:silent-A3}.
+\end{remark}
+
+\section{Audit of the puncture step}
+
+Let \(P_1,\ldots,P_r\) be the places at infinity after a finite base change.
+The puncture lattice is
+\[
+ \cP=\ker\!\left(\Q[P_1,\ldots,P_r]\xrightarrow{\deg}\Q\right).
+\]
+The following local conclusions are valid.
+
+\begin{proposition}[Local puncture alternatives]\label{prop:local-puncture}
+Fix a complete formal puncture block of the exponential Gelfand--Leray
+connection.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Distinct formal exponential factors, distinct fractional powers, and
+distinct logarithmic degrees cannot cancel in the full formal/Stokes
+signature.
+\item If the cyclic de Rham class has nonzero projection to a simple local
+block, its differential orbit spans the dual block and the perfect
+rapid-decay pairing detects every nonzero vector in that block.
+\item If the twisted one-form extends holomorphically across a puncture, a
+small puncture loop is a capping class.
+\item If the local twisted de Rham class is zero and all Stokes gluing
+constants vanish, the form is locally twisted exact and its periods reduce to
+boundary terms.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The first statement is formal Levelt--Turrittin separation.  The second uses
+simplicity and the nondegenerate rapid-decay/de Rham pairing.  The last two
+are the ordinary and irregular local Poincare lemmas, respectively.
+\end{proof}
+
+The proposed global puncture theorem asserted that the kernel of the full
+puncture signature consisted only of capping, twisted-exact, and finite trace
+classes.  The audit finds two unresolved steps.
+
+\begin{warning}[Infinity normal functions]
+A degree-zero combination of labelled puncture sections can define a
+nontrivial normal function in the compact Jacobian.  Finite permutation
+monodromy of the labels does not make that normal function principal or
+constant.  The argument used for the three face traces relies on explicit
+coordinate-ratio divisors and does not extend to arbitrary puncture sections.
+\end{warning}
+
+\begin{warning}[Auxiliary moving divisors are not the actual boundary]
+The ample-divisor construction
+\[
+ ND_\infty+E_1-E_0=\operatorname{div}(h)
+\]
+introduces new moving divisors \(E_0\cap\bar C_w\) and
+\(E_1\cap\bar C_w\).  Their exponential periods are not among the three actual
+face systems, and the compact polynomial-line theorems do not classify periods
+at arbitrary moving points on the compactified level curve.  Therefore this
+construction does not close the FC(3) boundary problem.
+\end{warning}
+
+\begin{proposition}[Audit verdict for punctures]\label{prop:puncture-verdict}
+Local puncture observability modulo capping and twisted exactness survives.
+The claimed global equality
+\[
+ \ker\Sigma_\infty
+ =\cC_{\mathrm{cap}}+\cC_{\mathrm{tex}}+\cC_{\mathrm{tr}}
+\]
+has not been proved for the actual simplex boundary category.  In particular,
+the puncture step cannot presently be used to deduce unrestricted nonflat
+\(\mathrm{FC}(3)\).
+\end{proposition}
+
+\section{End-to-end consequence}
+
+Combining the audited statements gives the following rigorous package.
+
+\begin{theorem}[Surviving nonflat package]\label{thm:surviving-package}
+Let \(A=f_D|_{x+y+z=1}\ne0\).
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The simplex minimax is positive.
+\item At every finite nonzero diagonal, the radial kernel has the exact
+pole-plus-log form of \cref{thm:local-kernel}.
+\item On an isolated thimble arm, rationality of the factorial transform
+forces the aggregate corrected leaf germ to vanish.
+\item After continuation to a finite nonzero terminal fibre, the moving
+terminal history has no negative Nilsson exponent.  Hence every negative
+principal-part coefficient of the pole period annihilates the continued
+aggregate simplex module.
+\item If a boundary-averaged simplex class has zero compact variation in a
+simple factor, then that factor descends to explicit face-principal data
+modulo punctures.
+\end{enumerate}
+\end{theorem}
+
+These conclusions do not imply that every nonzero first-level attachment is
+visible.  The exact remaining statement is the following.
+
+\begin{claim}[Actual cyclicity/trace-descent at the first positive level]
+\label{claim:remaining}
+Let \(\lambda\ne0\) have first critical modulus, and let \(M_\Delta\) be the
+compact Gauss--Manin module generated by the simplex attachment over
+\(\lambda\), after quotienting the actual face, principal, and puncture
+classes.  Let \(\alpha\) be the factorial exponential Gelfand--Leray class.
+Then every simple factor \(W\subset M_\Delta\) satisfies one of the following:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item the projection of the differential cyclic module
+\(\mathscr D\cdot\alpha\) to \(W^\vee\) is nonzero; or
+\item \(W\), together with the simplex extension class and the actual
+polynomial representative, is induced by a proper algebraic pullback/trace
+from a lower-degree pencil.
+\end{enumerate}
+The corresponding assertion must also be proved for the infinity
+\(1\)-motive without enlarging the boundary field beyond the actual faces.
+\end{claim}
+
+On an absolutely irreducible factor, alternative (i) makes
+\(\mathscr D\cdot\alpha\) equal to the whole dual factor.  The exact rooted
+Picard--Lefschetz orbit theorem then turns one nonzero simplex incidence into
+the reachable Betti factor.  Alternative (ii) supplies an inductive descent.
+This would close the nonflat case, but it is not established by the fixed-part
+theorem, by SNF, or by the puncture argument audited above.
+
+\begin{corollary}[No end-to-end nonflat theorem from the audited chain]
+The statement
+\[
+ A\text{ nonconstant}
+ \quad\Longrightarrow\quad
+ \Lfac(f^n)\ne0\text{ for infinitely many }n
+\]
+does not follow from the currently audited arguments.  A manuscript claiming
+that theorem would contain an unsupported visibility step.
+\end{corollary}
+
+\section{Dependency boundaries and recommended next target}
+
+The EIT/relative-period machinery remains highly relevant, but its valid role
+must be kept precise.
+
+\begin{itemize}[leftmargin=2em]
+\item The relative exponential fixed-part theorem identifies trivial
+differential submodules with constant exponential-motivic objects.  It does
+not turn an arbitrary invisible nontrivial simple factor into a trivial one.
+\item The rooted Picard--Lefschetz theorem identifies the orbit generated by
+the simplex once a nonzero incidence in a factor is known.  It does not prove
+that the canonical factorial covector is nonzero on that factor.
+\item The polynomial-representative boundary system keeps all forcing terms
+on the actual faces.  Any trace-descent proof used here must preserve that
+actual boundary field.
+\item The compact polynomial-line theorems finish genuine face periods, but
+not arbitrary moving divisors on a compact level curve.
+\end{itemize}
+
+The next decisive target is therefore \cref{claim:remaining}, preferably in
+the following concrete form:
+\[
+ \boxed{
+ (\mathscr D\cdot\alpha)^\perp\cap M_\Delta
+ =\text{proper trace/pullback submodule}
+ }
+\]
+with an explicit realization of the trace relation in the actual
+polynomial-representative boundary system.  More local saddle calculations do
+not address this issue.
+
+\section*{Audit conclusion}
+
+The exact kernel, positive minimax theorem, corrected local leaf identity,
+resolved softness of the moving history, and restricted face descent are
+sound and worth retaining.  The full finite-nonzero visibility theorem and
+the global puncture observability theorem do not survive the audit in their
+previous form.  Consequently, the flat case is not yet the sole remaining
+part of \(\mathrm{FC}(3)\); the compact cyclicity/trace-descent statement at
+the first positive critical level remains open.
+
+\begin{thebibliography}{99}
+
+\bibitem{FC2}
+C.~D.~Long,
+\emph{Factorial Moments in Two Variables: Exact Leaf Transport and Trace Orthogonality},
+working manuscript, 7 October 2026.
+
+\bibitem{Flag}
+C.~D.~Long,
+\emph{Relative Exponential Periods on Polynomial Flags: Face Lattices, Stokes Generation, and Endpoint-Complete Relations},
+working manuscript, August 2026.
+
+\bibitem{Boundary}
+C.~D.~Long and A.-A.~Le Blanc,
+\emph{Relative Exponential Periods on Polynomial Flags: Polynomial Boundary Systems and an Elliptic Comparison Theorem},
+revised working manuscript, 5 October 2026.
+
+\bibitem{ExpNori}
+C.~D.~Long and A.-A.~Le Blanc,
+\emph{Relative Exponential Fixed Parts and Functional Periods: An Exponential Nori--Ayoub Theorem},
+working manuscript, August 2026.
+
+\bibitem{Dimca}
+A.~Dimca,
+\emph{Singularities and Topology of Hypersurfaces},
+Universitext, Springer, 1992.
+
+\bibitem{SGA7}
+P.~Deligne and N.~Katz,
+\emph{Groupes de monodromie en geometrie algebrique II},
+Lecture Notes in Mathematics, vol.~340, Springer, 1973.
+
+\bibitem{HienRankOne}
+M.~Hien,
+\emph{Periods for rank one irregular singular connections on surfaces},
+preprint, arXiv:math/0505474.
+
+\bibitem{HienSurfaces}
+M.~Hien,
+\emph{Periods for irregular singular connections on surfaces},
+preprint, arXiv:math/0609439.
+
+\end{thebibliography}
+
+\end{document}

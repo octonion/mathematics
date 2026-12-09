@@ -1,0 +1,1052 @@
+[
+  {
+    "A": 2,
+    "p": 5,
+    "kind": "identity",
+    "negative_smith": [
+      -3,
+      -1
+    ]
+  },
+  {
+    "A": 2,
+    "p": 5,
+    "kind": "reverse",
+    "negative_smith": [
+      -3,
+      -1
+    ]
+  },
+  {
+    "A": 2,
+    "p": 5,
+    "kind": "alternating",
+    "negative_smith": [
+      -3,
+      -1
+    ]
+  },
+  {
+    "A": 2,
+    "p": 7,
+    "kind": "identity",
+    "negative_smith": [
+      -3,
+      -1
+    ]
+  },
+  {
+    "A": 2,
+    "p": 7,
+    "kind": "reverse",
+    "negative_smith": [
+      -3,
+      -1
+    ]
+  },
+  {
+    "A": 2,
+    "p": 7,
+    "kind": "alternating",
+    "negative_smith": [
+      -3,
+      -1
+    ]
+  },
+  {
+    "A": 3,
+    "p": 7,
+    "kind": "identity",
+    "negative_smith": [
+      -3,
+      -3,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 3,
+    "p": 7,
+    "kind": "reverse",
+    "negative_smith": [
+      -3,
+      -3,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 3,
+    "p": 7,
+    "kind": "alternating",
+    "negative_smith": [
+      -3,
+      -3,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 3,
+    "p": 11,
+    "kind": "identity",
+    "negative_smith": [
+      -3,
+      -1
+    ]
+  },
+  {
+    "A": 3,
+    "p": 11,
+    "kind": "reverse",
+    "negative_smith": [
+      -3,
+      -1
+    ]
+  },
+  {
+    "A": 3,
+    "p": 11,
+    "kind": "alternating",
+    "negative_smith": [
+      -3,
+      -1
+    ]
+  },
+  {
+    "A": 4,
+    "p": 11,
+    "kind": "identity",
+    "negative_smith": [
+      -3,
+      -3,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 4,
+    "p": 11,
+    "kind": "reverse",
+    "negative_smith": [
+      -3,
+      -3,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 4,
+    "p": 11,
+    "kind": "alternating",
+    "negative_smith": [
+      -3,
+      -3,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 4,
+    "p": 13,
+    "kind": "identity",
+    "negative_smith": [
+      -3,
+      -1
+    ]
+  },
+  {
+    "A": 4,
+    "p": 13,
+    "kind": "reverse",
+    "negative_smith": [
+      -3,
+      -1
+    ]
+  },
+  {
+    "A": 4,
+    "p": 13,
+    "kind": "alternating",
+    "negative_smith": [
+      -3,
+      -1
+    ]
+  },
+  {
+    "A": 6,
+    "p": 13,
+    "kind": "identity",
+    "negative_smith": [
+      -3,
+      -3,
+      -3,
+      -1,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 6,
+    "p": 13,
+    "kind": "reverse",
+    "negative_smith": [
+      -3,
+      -3,
+      -3,
+      -1,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 6,
+    "p": 13,
+    "kind": "alternating",
+    "negative_smith": [
+      -3,
+      -3,
+      -3,
+      -1,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 6,
+    "p": 17,
+    "kind": "identity",
+    "negative_smith": [
+      -3,
+      -3,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 6,
+    "p": 17,
+    "kind": "reverse",
+    "negative_smith": [
+      -3,
+      -3,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 6,
+    "p": 17,
+    "kind": "alternating",
+    "negative_smith": [
+      -3,
+      -3,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 6,
+    "p": 19,
+    "kind": "identity",
+    "negative_smith": [
+      -3,
+      -3,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 6,
+    "p": 19,
+    "kind": "reverse",
+    "negative_smith": [
+      -3,
+      -3,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 6,
+    "p": 19,
+    "kind": "alternating",
+    "negative_smith": [
+      -3,
+      -3,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 6,
+    "p": 23,
+    "kind": "identity",
+    "negative_smith": [
+      -3,
+      -1
+    ]
+  },
+  {
+    "A": 6,
+    "p": 23,
+    "kind": "reverse",
+    "negative_smith": [
+      -3,
+      -1
+    ]
+  },
+  {
+    "A": 6,
+    "p": 23,
+    "kind": "alternating",
+    "negative_smith": [
+      -3,
+      -1
+    ]
+  },
+  {
+    "A": 8,
+    "p": 17,
+    "kind": "identity",
+    "negative_smith": [
+      -3,
+      -3,
+      -3,
+      -3,
+      -1,
+      -1,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 8,
+    "p": 17,
+    "kind": "reverse",
+    "negative_smith": [
+      -3,
+      -3,
+      -3,
+      -3,
+      -1,
+      -1,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 8,
+    "p": 17,
+    "kind": "alternating",
+    "negative_smith": [
+      -3,
+      -3,
+      -3,
+      -3,
+      -1,
+      -1,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 8,
+    "p": 19,
+    "kind": "identity",
+    "negative_smith": [
+      -3,
+      -3,
+      -3,
+      -3,
+      -1,
+      -1,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 8,
+    "p": 19,
+    "kind": "reverse",
+    "negative_smith": [
+      -3,
+      -3,
+      -3,
+      -3,
+      -1,
+      -1,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 8,
+    "p": 19,
+    "kind": "alternating",
+    "negative_smith": [
+      -3,
+      -3,
+      -3,
+      -3,
+      -1,
+      -1,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 8,
+    "p": 23,
+    "kind": "identity",
+    "negative_smith": [
+      -3,
+      -3,
+      -3,
+      -1,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 8,
+    "p": 23,
+    "kind": "reverse",
+    "negative_smith": [
+      -3,
+      -3,
+      -3,
+      -1,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 8,
+    "p": 23,
+    "kind": "alternating",
+    "negative_smith": [
+      -3,
+      -3,
+      -3,
+      -1,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 8,
+    "p": 29,
+    "kind": "identity",
+    "negative_smith": [
+      -3,
+      -1
+    ]
+  },
+  {
+    "A": 8,
+    "p": 29,
+    "kind": "reverse",
+    "negative_smith": [
+      -3,
+      -1
+    ]
+  },
+  {
+    "A": 8,
+    "p": 29,
+    "kind": "alternating",
+    "negative_smith": [
+      -3,
+      -1
+    ]
+  },
+  {
+    "A": 8,
+    "p": 31,
+    "kind": "identity",
+    "negative_smith": [
+      -3,
+      -1
+    ]
+  },
+  {
+    "A": 8,
+    "p": 31,
+    "kind": "reverse",
+    "negative_smith": [
+      -3,
+      -1
+    ]
+  },
+  {
+    "A": 8,
+    "p": 31,
+    "kind": "alternating",
+    "negative_smith": [
+      -3,
+      -1
+    ]
+  },
+  {
+    "A": 12,
+    "p": 29,
+    "kind": "identity",
+    "negative_smith": [
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 12,
+    "p": 29,
+    "kind": "reverse",
+    "negative_smith": [
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 12,
+    "p": 29,
+    "kind": "alternating",
+    "negative_smith": [
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 12,
+    "p": 31,
+    "kind": "identity",
+    "negative_smith": [
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 12,
+    "p": 31,
+    "kind": "reverse",
+    "negative_smith": [
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 12,
+    "p": 31,
+    "kind": "alternating",
+    "negative_smith": [
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 12,
+    "p": 37,
+    "kind": "identity",
+    "negative_smith": [
+      -3,
+      -3,
+      -3,
+      -1,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 12,
+    "p": 37,
+    "kind": "reverse",
+    "negative_smith": [
+      -3,
+      -3,
+      -3,
+      -1,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 12,
+    "p": 37,
+    "kind": "alternating",
+    "negative_smith": [
+      -3,
+      -3,
+      -3,
+      -1,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 12,
+    "p": 41,
+    "kind": "identity",
+    "negative_smith": [
+      -3,
+      -3,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 12,
+    "p": 41,
+    "kind": "reverse",
+    "negative_smith": [
+      -3,
+      -3,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 12,
+    "p": 41,
+    "kind": "alternating",
+    "negative_smith": [
+      -3,
+      -3,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 12,
+    "p": 43,
+    "kind": "identity",
+    "negative_smith": [
+      -3,
+      -3,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 12,
+    "p": 43,
+    "kind": "reverse",
+    "negative_smith": [
+      -3,
+      -3,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 12,
+    "p": 43,
+    "kind": "alternating",
+    "negative_smith": [
+      -3,
+      -3,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 12,
+    "p": 47,
+    "kind": "identity",
+    "negative_smith": [
+      -3,
+      -1
+    ]
+  },
+  {
+    "A": 12,
+    "p": 47,
+    "kind": "reverse",
+    "negative_smith": [
+      -3,
+      -1
+    ]
+  },
+  {
+    "A": 12,
+    "p": 47,
+    "kind": "alternating",
+    "negative_smith": [
+      -3,
+      -1
+    ]
+  },
+  {
+    "A": 16,
+    "p": 37,
+    "kind": "identity",
+    "negative_smith": [
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 16,
+    "p": 37,
+    "kind": "reverse",
+    "negative_smith": [
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 16,
+    "p": 37,
+    "kind": "alternating",
+    "negative_smith": [
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 16,
+    "p": 41,
+    "kind": "identity",
+    "negative_smith": [
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 16,
+    "p": 41,
+    "kind": "reverse",
+    "negative_smith": [
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 16,
+    "p": 41,
+    "kind": "alternating",
+    "negative_smith": [
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 16,
+    "p": 43,
+    "kind": "identity",
+    "negative_smith": [
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 16,
+    "p": 43,
+    "kind": "reverse",
+    "negative_smith": [
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 16,
+    "p": 43,
+    "kind": "alternating",
+    "negative_smith": [
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 16,
+    "p": 47,
+    "kind": "identity",
+    "negative_smith": [
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 16,
+    "p": 47,
+    "kind": "reverse",
+    "negative_smith": [
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 16,
+    "p": 47,
+    "kind": "alternating",
+    "negative_smith": [
+      -3,
+      -3,
+      -3,
+      -3,
+      -3,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 16,
+    "p": 53,
+    "kind": "identity",
+    "negative_smith": [
+      -3,
+      -3,
+      -3,
+      -1,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 16,
+    "p": 53,
+    "kind": "reverse",
+    "negative_smith": [
+      -3,
+      -3,
+      -3,
+      -1,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 16,
+    "p": 53,
+    "kind": "alternating",
+    "negative_smith": [
+      -3,
+      -3,
+      -3,
+      -1,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 16,
+    "p": 59,
+    "kind": "identity",
+    "negative_smith": [
+      -3,
+      -3,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 16,
+    "p": 59,
+    "kind": "reverse",
+    "negative_smith": [
+      -3,
+      -3,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 16,
+    "p": 59,
+    "kind": "alternating",
+    "negative_smith": [
+      -3,
+      -3,
+      -1,
+      -1
+    ]
+  },
+  {
+    "A": 16,
+    "p": 61,
+    "kind": "identity",
+    "negative_smith": [
+      -3,
+      -1
+    ]
+  },
+  {
+    "A": 16,
+    "p": 61,
+    "kind": "reverse",
+    "negative_smith": [
+      -3,
+      -1
+    ]
+  },
+  {
+    "A": 16,
+    "p": 61,
+    "kind": "alternating",
+    "negative_smith": [
+      -3,
+      -1
+    ]
+  }
+]

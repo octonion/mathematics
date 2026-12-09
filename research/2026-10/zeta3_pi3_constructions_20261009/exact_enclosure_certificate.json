@@ -1,0 +1,192 @@
+{
+  "description": "Exact rational enclosures for nine selected primitive values; no parameter search.",
+  "decision_arithmetic": "integers and fractions.Fraction only",
+  "display_arithmetic": "decimal.Decimal is used only for labelled logarithm displays",
+  "target_definitions": {
+    "h": "28*zeta(3)/pi^3",
+    "tau": "3*zeta(3)/pi^3 = 3*h/28"
+  },
+  "constant_certificate": {
+    "alternating_next_term_threshold": "10^(-324)",
+    "arctan_1_over_5": {
+      "terms": 230,
+      "first_omitted_index_zero_based": 230,
+      "first_omitted_absolute_term": "1/((2*N+1)*5^(2*N+1))"
+    },
+    "arctan_1_over_239": {
+      "terms": 68,
+      "first_omitted_index_zero_based": 68,
+      "first_omitted_absolute_term": "1/((2*N+1)*239^(2*N+1))"
+    },
+    "apery_zeta3": {
+      "terms": 527,
+      "first_omitted_index_one_based": 528,
+      "first_omitted_absolute_term_before_factor_5_over_2": "1/((N+1)^3*binom(2*N+2,N+1))"
+    },
+    "outward_rounding": {
+      "decimal_places": 300,
+      "lower_rule": "floor(10^places * exact_lower)/10^places",
+      "upper_rule": "ceil(10^places * exact_upper)/10^places",
+      "stages": [
+        "pi and zeta3 after exact series enclosure",
+        "h and tau after monotone rational division"
+      ]
+    },
+    "exact_decimal_enclosures": {
+      "pi": {
+        "lower": "3.141592653589793238462643383279502884197169399375105820974944592307816406286208998628034825342117067982148086513282306647093844609550582231725359408128481117450284102701938521105559644622948954930381964428810975665933446128475648233786783165271201909145648566923460348610454326648213393607260249141273",
+        "upper": "3.141592653589793238462643383279502884197169399375105820974944592307816406286208998628034825342117067982148086513282306647093844609550582231725359408128481117450284102701938521105559644622948954930381964428810975665933446128475648233786783165271201909145648566923460348610454326648213393607260249141274"
+      },
+      "zeta3": {
+        "lower": "1.202056903159594285399738161511449990764986292340498881792271555341838205786313090186455873609335258146199157795260719418491995998673283213776396837207900161453941782949360066719191575522242494243961563909664103291159095780965514651279918405105715255988015437109781102039827532566787603522336984941661",
+        "upper": "1.202056903159594285399738161511449990764986292340498881792271555341838205786313090186455873609335258146199157795260719418491995998673283213776396837207900161453941782949360066719191575522242494243961563909664103291159095780965514651279918405105715255988015437109781102039827532566787603522336984941662"
+      },
+      "h": {
+        "lower": "1.085509028881670370351356928924192194574567905107472218247549339465759836344031947611836366229384159852786040092545713430130705899142422630659809761288190700813703387008609245399821929355420433003787031332124682824557029908535782405816081105095299295039600564641737605038435150274295158081689382784997",
+        "upper": "1.085509028881670370351356928924192194574567905107472218247549339465759836344031947611836366229384159852786040092545713430130705899142422630659809761288190700813703387008609245399821929355420433003787031332124682824557029908535782405816081105095299295039600564641737605038435150274295158081689382785000"
+      },
+      "tau": {
+        "lower": "0.116304538808750396823359670956163449418703704118657737669380286371331411036860565815553896381719731412798504295629897867514004203479545281856408188709449003658611077179493847721409492430937903536120039071299073159773967490200262400623151546974496353039957203354471886254118051815103052651609576726963",
+        "upper": "0.116304538808750396823359670956163449418703704118657737669380286371331411036860565815553896381719731412798504295629897867514004203479545281856408188709449003658611077179493847721409492430937903536120039071299073159773967490200262400623151546974496353039957203354471886254118051815103052651609576726965"
+      }
+    }
+  },
+  "input_files": [
+    {
+      "path": "binet_filter_8_baseline.json",
+      "sha256": "757f961b118a17cbac42ffe45a4ca87001be7f8d185db2290ab5d2b30a9c9a21"
+    },
+    {
+      "path": "binet_filter_12_baseline.json",
+      "sha256": "7016d1f01a0902afc8a201b8ddcc2a7dfc45a260dee43273b4d911830dc56d6a"
+    },
+    {
+      "path": "binet_filter_8_central_half.json",
+      "sha256": "80cd880eefda97f471b0f57e1b5aee110df5b4dd34952b5b4f03deb8b622a2e9"
+    },
+    {
+      "path": "wilson_results.json",
+      "sha256": "d41e3aca3f3d0a6f39073203b76110e8dbcea358c2e4de0e295b379ef406d05b"
+    }
+  ],
+  "certificates": [
+    {
+      "id": "binet_N8_S1",
+      "variable": "h",
+      "primitive_degree": 8,
+      "polynomial_coefficients_sha256": "6a3ed09655ebcb54155f2ae6a6664d2698ca4a5ca7526dafd9ddc4b693c52a68",
+      "source": "binet_filter_8_baseline.json",
+      "certified_sign": 1,
+      "certified_strict_absolute_lower_bound": "10^201",
+      "certified_absolute_value_greater_than_one": true,
+      "certified_relative_interval_width_less_than": "10^-80",
+      "normalizer": 64,
+      "log_absolute_value_divided_by_normalizer_display_only": "7.250085516947152366"
+    },
+    {
+      "id": "binet_N12_S1",
+      "variable": "h",
+      "primitive_degree": 12,
+      "polynomial_coefficients_sha256": "5b4548845c242a6359235800dcee322069ea46c72db740e98d61749985a9b896",
+      "source": "binet_filter_12_baseline.json",
+      "certified_sign": 1,
+      "certified_strict_absolute_lower_bound": "10^435",
+      "certified_absolute_value_greater_than_one": true,
+      "certified_relative_interval_width_less_than": "10^-80",
+      "normalizer": 144,
+      "log_absolute_value_divided_by_normalizer_display_only": "6.968103902329965696"
+    },
+    {
+      "id": "binet_N8_central_degree4",
+      "variable": "h",
+      "primitive_degree": 8,
+      "polynomial_coefficients_sha256": "10ccd0d9ff59964ec34f2eb558fc7804f5a3e3626c630d22ffca60b3e0acf652",
+      "source": "binet_filter_8_central_half.json",
+      "certified_sign": 1,
+      "certified_strict_absolute_lower_bound": "10^353",
+      "certified_absolute_value_greater_than_one": true,
+      "certified_relative_interval_width_less_than": "10^-80",
+      "normalizer": 64,
+      "log_absolute_value_divided_by_normalizer_display_only": "12.717296645217713225"
+    },
+    {
+      "id": "coupled_wilson_alpha2_n4",
+      "variable": "tau",
+      "primitive_degree": 1,
+      "polynomial_coefficients_sha256": "9d4d77b5ea0dc1c5dbdbe6aa6fbe396cf87f95c558ef764e4d05e493f3844a0d",
+      "source": "wilson_results.json",
+      "certified_sign": 1,
+      "certified_strict_absolute_lower_bound": "10^20",
+      "certified_absolute_value_greater_than_one": true,
+      "certified_relative_interval_width_less_than": "10^-80",
+      "normalizer": 4,
+      "log_absolute_value_divided_by_normalizer_display_only": "11.615783723699239697"
+    },
+    {
+      "id": "coupled_wilson_alpha2_n8",
+      "variable": "tau",
+      "primitive_degree": 1,
+      "polynomial_coefficients_sha256": "ece4fce284b059e3d9b6adaf1932d3a38780d06eccd937caddfc11ae67973e50",
+      "source": "wilson_results.json",
+      "certified_sign": 1,
+      "certified_strict_absolute_lower_bound": "10^42",
+      "certified_absolute_value_greater_than_one": true,
+      "certified_relative_interval_width_less_than": "10^-80",
+      "normalizer": 8,
+      "log_absolute_value_divided_by_normalizer_display_only": "12.154745675295718874"
+    },
+    {
+      "id": "coupled_wilson_alpha2_n12",
+      "variable": "tau",
+      "primitive_degree": 1,
+      "polynomial_coefficients_sha256": "574673c10f812f0dce63e2934d7f38e68be71b7f994931ec110f5b8cf23f5ccd",
+      "source": "wilson_results.json",
+      "certified_sign": 1,
+      "certified_strict_absolute_lower_bound": "10^67",
+      "certified_absolute_value_greater_than_one": true,
+      "certified_relative_interval_width_less_than": "10^-80",
+      "normalizer": 12,
+      "log_absolute_value_divided_by_normalizer_display_only": "12.942652361531085742"
+    },
+    {
+      "id": "coupled_wilson_alpha0_n4",
+      "variable": "tau",
+      "primitive_degree": 1,
+      "polynomial_coefficients_sha256": "e97e058f59773f3df92ec72ccd1a299d0da3290d479dddeec805be282a2e7477",
+      "source": "wilson_results.json",
+      "certified_sign": 1,
+      "certified_strict_absolute_lower_bound": "10^19",
+      "certified_absolute_value_greater_than_one": true,
+      "certified_relative_interval_width_less_than": "10^-80",
+      "normalizer": 4,
+      "log_absolute_value_divided_by_normalizer_display_only": "11.508073282482062542"
+    },
+    {
+      "id": "coupled_wilson_alpha0_n8",
+      "variable": "tau",
+      "primitive_degree": 1,
+      "polynomial_coefficients_sha256": "1d37a45ac14743a1396db627fb9cbc91b5012748ccd79dfb32f62084ba287854",
+      "source": "wilson_results.json",
+      "certified_sign": 1,
+      "certified_strict_absolute_lower_bound": "10^45",
+      "certified_absolute_value_greater_than_one": true,
+      "certified_relative_interval_width_less_than": "10^-80",
+      "normalizer": 8,
+      "log_absolute_value_divided_by_normalizer_display_only": "13.039205938212579120"
+    },
+    {
+      "id": "coupled_wilson_alpha0_n12",
+      "variable": "tau",
+      "primitive_degree": 1,
+      "polynomial_coefficients_sha256": "93d502b4926a2ccd09ab6931cc7feeedb18e68a461c0e1a478155f46143bfa08",
+      "source": "wilson_results.json",
+      "certified_sign": 1,
+      "certified_strict_absolute_lower_bound": "10^71",
+      "certified_absolute_value_greater_than_one": true,
+      "certified_relative_interval_width_less_than": "10^-80",
+      "normalizer": 12,
+      "log_absolute_value_divided_by_normalizer_display_only": "13.791610098391047582"
+    }
+  ],
+  "all_absolute_values_certified_greater_than_one": true
+}

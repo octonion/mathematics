@@ -1,0 +1,20 @@
+{
+  "README.txt": "889a0daaccd5a9cb56a84bda828de9fc6a9ad39064e97f372a548decd8e5fbc6",
+  "alternative_proofs.txt": "ff9cd68fccda71786cf7596922920f9aeaa81d812bbc0ce84bf3c0231573929a",
+  "analytic_proofs.txt": "2251666e29f4b10444a9760ec0b004e8619887de33dbea48fec90d03ce3c501b",
+  "arithmetic_lemmas.txt": "32f6c8b8cfe34b3b8deec4efc9a681e5a9cd71d56d0a61f403392fe57ffc42c3",
+  "broader_free_h.py": "c353980441cf8a8268b8e35d4310352d4931a1c816e8842d113e27cdab6ccdd6",
+  "broader_free_h_results.jsonl": "439300dc063e663abb3f9c23ee1de465fc09341505414b8821a34882e6d5bf23",
+  "derivative_scan.py": "274374579d475ab48b3fff555e76187fd0f2b2b0f6a98a0755c675404419e383",
+  "derivative_scan_results.jsonl": "66d0209f1d8f390d8277485901ed03494601d89ac965525b908a5f206e3c276e",
+  "fractional_pairing.py": "1d032e2ed9468b49ba72977be8977825c8f5c65bc580082145b9f94ee2fd70f7",
+  "free_h.py": "1ffd466289779f0a76c25c00a7a598d8787d1ecb4d1b97dcd0e91d1aed8b79d2",
+  "free_h_results.jsonl": "6dbd331169908b12188738d409b1c167fab821c647e571023151d53d4b81b952",
+  "independent_engine.py": "b6736b3cc49b00fbe55f307fef2483bd90834f693b88112aea7303a24ea6ed56",
+  "inner_general.py": "8d709d2665bcd1dea8daab61d6d06818cde4feffe26d6ccb38ea676a37636114",
+  "outer_general.py": "9f2450fe5c24466b852aa08bfbf29531628b13d322db5080a71423cea0670e56",
+  "requirements.txt": "fe3c529e0b09ab1426504e95fa612469105f9c745647283a07040775a35dcc87",
+  "scan_free_h.py": "ef64175d2e0e445484959bfc05417277d1e0b2af7877d2fdabeab278ad24ac8d",
+  "verify_free_h.py": "4d757ecc490026b0c5ac9037e7feefca298140aeba52783339e5efba598bbef4",
+  "verify_selected.py": "e1177bc9c8571c6273d4bb28d2b258759f8ff9fcb00ae733a0a27249d8b01081"
+}
