@@ -2,7 +2,7 @@
 
 | Topic | Proofs and verification |
 |---|---|
-| Base-restricted approximation | [Extensions of Yu’s argument](base-b-irrationality/yu_extensions_research_note.pdf), [editable TeX and two exact checks](base-b-irrationality/). The PDF was rebuilt from the recovered source. |
+| Base-restricted approximation | [Extensions of Yu’s argument](base-b-irrationality/yu_extensions_research_note.pdf), [editable TeX and two exact checks](base-b-irrationality/). The original 22-page PDF and its editable source were recovered. |
 | Beal’s conjecture | [Conditional audit, reconstructed exhaustive search and exact hits](beal/README.md). The numerical abc hypothesis is required. |
 | Ehrhart canonical line | [K₆,ₙ and K₇,ₙ manuscripts, sources and exact verifiers](ehrhart-canonical-line/). |
 | Interpolation determinants | [Collision estimate with row multiplicities](interpolation-determinants/collision-bound.md). |
