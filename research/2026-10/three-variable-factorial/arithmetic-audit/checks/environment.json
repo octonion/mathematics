@@ -1,0 +1,6 @@
+{
+  "python": "3.13.5",
+  "sympy": "1.14.0",
+  "seed": 20261008,
+  "arithmetic": "exact integers, rational numbers, and modular arithmetic"
+}
