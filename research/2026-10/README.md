@@ -2,15 +2,20 @@
 
 Recovered research sources and associated verification programs. Each entry links to its working notes or original package.
 
-- [Green–Hankel estimates for Catalan’s constant](catalan-periods/).
+- [Catalan period and determinant calculations](catalan-periods/).
 - [Bounded-degree approximation for CM elliptic periods](cm-periods/).
-- [conjugate fibres rigidity revision package](conjugate-fibres-rigidity-revision-package/).
+- [A protection-count law in conditioned Galton–Watson trees](conditioned-tree-protection/).
+- [Conjugate-fibres rigidity revision](conjugate-fibres-rigidity-revision-package/).
 - [The cubic simplex Gram calculation](diophantine-approximation/).
 - [A short analytic boundary-rigidity proof for Dittert's conjecture](dittert-boundary/).
+- [Denominator obstructions in two constructions for Euler’s constant](euler-constant-denominators/).
 - [Sharp bounds for expected extremes](extreme-statistics/).
 - [Frobenius coefficients on a maximal face](frobenius-faces/) — replayed `fc3_hernandez_extension_checks.py`.
+- [Degree profiles at the Hamiltonicity hitting time](hamiltonicity-degree-profiles/).
 - [Absorption-time audit package](hathcock_strogatz_audit_package/) — replayed `verify_absorption.py`.
 - [Hathcock–Strogatz resolution package](hathcock_strogatz_new_resolutions/) — replayed `check_neutral_truncation.py`, `exact_counterexample.py`, `verify_core.py`, `check_star_amplifier_symbolic.py`, `check_graphs.py`, `check_complete.py`, `check_star.py` and additional checks.
+- [Periodic forcing for perturbations of the Hofstadter Q recurrence](hofstadter-q-perturbations/).
+- [Multiplicative localization and a remaining graph estimate](multiplicative-prime-localization/).
 - [Separate-pole global estimates and nilpotent local extension](period_pairing_resolution_audit/) — replayed `audit_local_bounds.py`, `audit_nilpotent.py`.
 - [Private-pole and collision refinements: audit package](pi3_new_directions_audit/) — replayed `audit_private_nonvanishing.py`.
 - [Density of the Poisson giant](poisson-giant/).

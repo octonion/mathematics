@@ -1,0 +1,274 @@
+[
+  {
+    "n": 10,
+    "j": 1,
+    "denominator_digits": 17,
+    "log_integer_form": 30.487916407765546,
+    "rate_n": 3.0487916407765545,
+    "log_rational_error": -8.201454993885035
+  },
+  {
+    "n": 10,
+    "j": 2,
+    "denominator_digits": 18,
+    "log_integer_form": 24.918461351706263,
+    "rate_n": 2.4918461351706265,
+    "log_rational_error": -14.752241459608003
+  },
+  {
+    "n": 10,
+    "j": 5,
+    "denominator_digits": 21,
+    "log_integer_form": 16.92226509455666,
+    "rate_n": 1.6922265094556659,
+    "log_rational_error": -29.80538832392396
+  },
+  {
+    "n": 10,
+    "j": 10,
+    "denominator_digits": 35,
+    "log_integer_form": 31.113361237950976,
+    "rate_n": 3.111336123795098,
+    "log_rational_error": -47.50942230358763
+  },
+  {
+    "n": 10,
+    "j": 20,
+    "denominator_digits": 53,
+    "log_integer_form": 49.977343795403385,
+    "rate_n": 4.997734379540338,
+    "log_rational_error": -70.6720062116223
+  },
+  {
+    "n": 10,
+    "j": 40,
+    "denominator_digits": 93,
+    "log_integer_form": 114.85050005641531,
+    "rate_n": 11.485050005641531,
+    "log_rational_error": -97.51118922045488
+  },
+  {
+    "n": 20,
+    "j": 1,
+    "denominator_digits": 39,
+    "log_integer_form": 78.69245827483566,
+    "rate_n": 3.9346229137417827,
+    "log_rational_error": -9.538493865979396
+  },
+  {
+    "n": 20,
+    "j": 2,
+    "denominator_digits": 39,
+    "log_integer_form": 71.45811710703424,
+    "rate_n": 3.5729058553517117,
+    "log_rational_error": -17.424329275434935
+  },
+  {
+    "n": 20,
+    "j": 5,
+    "denominator_digits": 44,
+    "log_integer_form": 63.326322373381544,
+    "rate_n": 3.1663161186690774,
+    "log_rational_error": -36.45710007051523
+  },
+  {
+    "n": 20,
+    "j": 10,
+    "denominator_digits": 48,
+    "log_integer_form": 48.322210680153454,
+    "rate_n": 2.4161105340076725,
+    "log_rational_error": -60.62078581847016
+  },
+  {
+    "n": 20,
+    "j": 20,
+    "denominator_digits": 71,
+    "log_integer_form": 66.61238846685805,
+    "rate_n": 3.3306194233429025,
+    "log_rational_error": -95.61959942661065
+  },
+  {
+    "n": 20,
+    "j": 40,
+    "denominator_digits": 115,
+    "log_integer_form": 121.82541419443673,
+    "rate_n": 6.091270709721837,
+    "log_rational_error": -141.18402556618986
+  },
+  {
+    "n": 20,
+    "j": 80,
+    "denominator_digits": 195,
+    "log_integer_form": 254.7829630155471,
+    "rate_n": 12.739148150777355,
+    "log_rational_error": -193.76456430363154
+  },
+  {
+    "n": 40,
+    "j": 1,
+    "denominator_digits": 74,
+    "log_integer_form": 158.54716206856682,
+    "rate_n": 3.9636790517141702,
+    "log_rational_error": -10.89997567188312
+  },
+  {
+    "n": 40,
+    "j": 4,
+    "denominator_digits": 78,
+    "log_integer_form": 141.23105546161943,
+    "rate_n": 3.5307763865404858,
+    "log_rational_error": -36.099180372828776
+  },
+  {
+    "n": 40,
+    "j": 10,
+    "denominator_digits": 88,
+    "log_integer_form": 126.98720356690161,
+    "rate_n": 3.1746800891725404,
+    "log_rational_error": -74.16341966661457
+  },
+  {
+    "n": 40,
+    "j": 20,
+    "denominator_digits": 99,
+    "log_integer_form": 104.53175703620907,
+    "rate_n": 2.613293925905227,
+    "log_rational_error": -122.29707576585511
+  },
+  {
+    "n": 40,
+    "j": 40,
+    "denominator_digits": 152,
+    "log_integer_form": 156.42529415391937,
+    "rate_n": 3.9106323538479844,
+    "log_rational_error": -191.85641713929468
+  },
+  {
+    "n": 40,
+    "j": 80,
+    "denominator_digits": 234,
+    "log_integer_form": 256.0978486902466,
+    "rate_n": 6.402446217256165,
+    "log_rational_error": -282.2048843700769
+  },
+  {
+    "n": 40,
+    "j": 160,
+    "denominator_digits": 401,
+    "log_integer_form": 536.7535111461967,
+    "rate_n": 13.41883777865492,
+    "log_rational_error": -386.254842256734
+  },
+  {
+    "n": 80,
+    "j": 1,
+    "denominator_digits": 161,
+    "log_integer_form": 357.4860679816824,
+    "rate_n": 4.46857584977103,
+    "log_rational_error": -12.273818367106735
+  },
+  {
+    "n": 80,
+    "j": 8,
+    "denominator_digits": 173,
+    "log_integer_form": 322.66188157788406,
+    "rate_n": 4.033273519723551,
+    "log_rational_error": -73.5705540329681
+  },
+  {
+    "n": 80,
+    "j": 20,
+    "denominator_digits": 190,
+    "log_integer_form": 286.94786935683305,
+    "rate_n": 3.586848366960413,
+    "log_rational_error": -149.62482609353685
+  },
+  {
+    "n": 80,
+    "j": 40,
+    "denominator_digits": 209,
+    "log_integer_form": 234.27333881223373,
+    "rate_n": 2.9284167351529216,
+    "log_rational_error": -245.67255617240656
+  },
+  {
+    "n": 80,
+    "j": 80,
+    "denominator_digits": 309,
+    "log_integer_form": 325.50484354071136,
+    "rate_n": 4.068810544258892,
+    "log_rational_error": -384.33836268034565
+  },
+  {
+    "n": 80,
+    "j": 160,
+    "denominator_digits": 490,
+    "log_integer_form": 562.0682795625205,
+    "rate_n": 7.025853494531506,
+    "log_rational_error": -564.2449795605842
+  },
+  {
+    "n": 80,
+    "j": 320,
+    "denominator_digits": 794,
+    "log_integer_form": 1055.2075237480558,
+    "rate_n": 13.190094046850698,
+    "log_rational_error": -771.227086868979
+  },
+  {
+    "n": 160,
+    "j": 1,
+    "denominator_digits": 324,
+    "log_integer_form": 731.9903942843744,
+    "rate_n": 4.574939964277339,
+    "log_rational_error": -13.653875320901873
+  },
+  {
+    "n": 160,
+    "j": 16,
+    "denominator_digits": 351,
+    "log_integer_form": 658.0904944313703,
+    "rate_n": 4.113065590196064,
+    "log_rational_error": -148.57521542023298
+  },
+  {
+    "n": 160,
+    "j": 40,
+    "denominator_digits": 380,
+    "log_integer_form": 573.7857280157899,
+    "rate_n": 3.5861608000986873,
+    "log_rational_error": -300.57211016846014
+  },
+  {
+    "n": 160,
+    "j": 80,
+    "denominator_digits": 427,
+    "log_integer_form": 488.51605739318325,
+    "rate_n": 3.053225358707395,
+    "log_rational_error": -492.4349965063349
+  },
+  {
+    "n": 160,
+    "j": 160,
+    "denominator_digits": 632,
+    "log_integer_form": 683.6808438723995,
+    "rate_n": 4.273005274202497,
+    "log_rational_error": -769.3064278211773
+  },
+  {
+    "n": 160,
+    "j": 320,
+    "denominator_digits": 974,
+    "log_integer_form": 1114.230641173506,
+    "rate_n": 6.963941507334412,
+    "log_rational_error": -1128.32435018415
+  },
+  {
+    "n": 160,
+    "j": 640,
+    "denominator_digits": 1617,
+    "log_integer_form": 2180.4972585059813,
+    "rate_n": 13.628107865662384,
+    "log_rational_error": -1541.1674018816145
+  }
+]

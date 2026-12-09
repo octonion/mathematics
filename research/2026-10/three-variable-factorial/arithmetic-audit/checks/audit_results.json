@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "seed": 20261008,
+  "checks": {
+    "boundary_identity_exact": 4,
+    "common_null_quadratic_transfer": 3,
+    "concurrent_cubic_transfer": 2,
+    "cubic_point_count_trace": 20,
+    "exponential_moment_reduction": 76,
+    "factorial_ratio_integrality": 240,
+    "factorial_ratio_truncation": 705,
+    "integral_divided_moments": 112,
+    "nonlinear_functoriality": 9,
+    "nonlinear_high_index_present": 2,
+    "powers_multiplier_identity": 6,
+    "prime_power_corner": 604,
+    "quadratic_determinant_formula": 25,
+    "quartic_point_count_trace": 20,
+    "repeated_knot_moments": 18,
+    "singular_cubic_corners": 15,
+    "triangle_bspline_moments": 28,
+    "weighted_normal_forms": 6,
+    "weighted_prime_power_countercheck": 1
+  },
+  "total_assertions": 1896,
+  "scope": "Exact regression checks, not a formal proof or independent external audit."
+}

@@ -1,0 +1,1130 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage{microtype,booktabs,tabularx,longtable,array}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Arithmetic obstructions to vanishing factorial moments},
+ pdfauthor={Christopher D. Long},
+ pdfsubject={Truncated exponentials, weighted initial forms, and a first joint FC(3) obstruction}}
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Arithmetic factorial moments}
+\fancyhead[R]{\small Working draft, 8 October 2026}
+\fancyfoot[C]{\thepage}
+\setlength{\parskip}{3pt}
+\setlist{nosep,leftmargin=1.6em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Open problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\Qbar}{\overline{\mathbb Q}}
+\newcommand{\Lfac}{\mathcal L}
+\newcommand{\Ecal}{\mathscr E}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Soc}{\operatorname{Soc}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\coef}[2]{[#1]#2}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\mfr}{\mathfrak m}
+\newcommand{\Rsum}{\mathsf R}
+\newcommand{\dd}{\,d}
+\newcommand{\status}[1]{\noindent\textbf{Status: #1.}\ }
+\title{Arithmetic obstructions to vanishing factorial moments\\
+\large Truncated exponentials, weighted initial forms, and a first joint FC(3) obstruction}
+\author{Christopher D. Long}
+\date{8 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give self-contained arithmetic nonvanishing arguments for several classes of
+polynomials under the product-factorial functional. The central construction is a
+coordinate-functorial exponential in the Frobenius-truncated local algebra. It makes
+sense at divided-power indices beyond the characteristic and yields a weighted
+socle criterion with unrestricted strictly higher-weight terms. Applications include
+large linear support, nonsingular quadratic lowest forms in every dimension,
+weighted normal forms (including ADE examples), and smooth or nodal ternary cubic
+lowest forms. We then combine the arithmetic criterion with an exact coordinate-face
+identity. This proves a common-null-direction transfer theorem, with applications
+to rank-two quadratic and concurrent-line cubic lowest forms. An elementary
+triangle Cauchy-transform argument completes an independent proof for every
+homogeneous ternary quadratic. The FC(2) smooth-square investigation is preserved,
+but suspended, in an appendix. General FC(3), general nonisolated germs, and a
+descent based only on the bottom and top forms remain unresolved.
+\end{abstract}
+
+\noindent\textbf{Reading contract.}
+Theorems in the main text have proofs supplied here; standard arithmetic inputs are
+identified and cited. This is a working research draft, not a refereed or formally
+verified proof. Exact regression checks accompany it. The suspended appendix
+separates proved identities from an uncompleted all-orders correspondence. No
+unverified FC(2), triangle-period, or monodromy manuscript is used as an input.
+
+\tableofcontents
+
+\section{Scope, notation, and the audit outcome}\label{sec:intro}
+For $a=(a_1,\ldots,a_m)\in\NN^m$, write $a!=\prod_i a_i!$ and
+$x^a=\prod_i x_i^{a_i}$. Define
+\[
+ \Lfac_m(x^a)=a!,\qquad
+ M_n(f)=\Lfac_m(f^n),\qquad c_n(f)=\frac{M_n(f)}{n!}.
+\]
+The Factorial Conjecture FC($m$) asserts that $M_n(f)=0$ for every $n\geq1$
+forces $f=0$. We shall usually prove the stronger, but not Strong-Factorial,
+conclusion that $M_n(f)\neq0$ for infinitely many $n$. We make no bound on gaps
+between successive nonzero moments.
+
+The main arithmetic results are Theorems~\ref{thm:linear}, \ref{thm:exp},
+\ref{thm:weighted}, \ref{thm:quadratic}, and~\ref{thm:cubic}.
+The first joint result is Theorem~\ref{thm:transfer}: a binary socle obstruction
+transfers to three variables through an exact face identity, provided the extra
+direction is transverse to the exponential density. Theorem~\ref{thm:allquad}
+settles the homogeneous ternary quadratic test, including the degenerate forms.
+
+\subsection{What is already in the literature}
+Van den Essen, Wright, and Zhao introduced FC and proved the monomial-times-unit,
+nonzero-constant-term, powers-of-linear-forms, binary homogeneous quadratic, and
+equal-degree diagonal cases; see \cite[\S4, Propositions 4.7--4.16]{EWZ}.
+Their Remark~4.5 already uses algebraic-coefficient reduction. Those conclusions
+are not claimed as new here. Edo--van den Essen formulate the Strong Factorial
+Conjecture and its connection with rigidity \cite{EE}. Rocks proves further strong
+special cases \cite{Rocks}. Liu--Sun prove the homogeneous binary FC
+\cite{LS}. The latter two references provide context, not premises in our proofs.
+
+The present candidates for a distinct contribution are the functorial truncated
+exponential presentation, its higher-weight stability, the uniform all-dimensional
+quadratic-lowest-form consequence, and the boundary-transfer formulation.
+\emph{Novelty of these precise formulations remains unestablished.} The literature
+check was selective, not exhaustive; the Rocks abstract and Liu--Sun bibliographic
+record were checked, but their full proofs were not re-audited in preparing this draft.
+
+\subsection{Three essential qualifications}
+First, $\Lfac_m$ is \emph{not} invariant under arbitrary changes of coordinates.
+Only a specified socle obstruction is transported. Second, all formal-coordinate
+hypotheses below can be witnessed by a fixed finite jet; we do not reduce an
+uncontrolled infinite list of denominators. Third, proper powers are not removed
+from the theorem statements. As explained in \S\ref{sec:powers}, propagation of a
+counterexample to its powers does not justify descent to its polynomial roots.
+
+\section{Integral coefficients, specialization, and lowest-form congruences}
+\label{sec:integrality}
+\begin{lemma}[Factorial ratios]\label{lem:ratio}
+Let $e_\nu\in\NN^m\setminus\{0\}$, $\kappa_\nu\in\NN$, and
+$a_i=\sum_\nu e_{\nu i}\kappa_\nu$. Then $a!/\kappa!$ is an integer, where
+$\kappa!=\prod_\nu\kappa_\nu!$. If every $|e_\nu|\geq2$, then, for every prime $p$,
+\[
+ \max_i a_i\geq p\quad\Longrightarrow\quad p\mid a!/\kappa!.
+\]
+\end{lemma}
+\begin{proof}
+For every $j\geq1$,
+\[
+ \sum_i\left\lfloor\frac{a_i}{p^j}\right\rfloor
+ \geq\sum_\nu |e_\nu|
+          \left\lfloor\frac{\kappa_\nu}{p^j}\right\rfloor.
+\]
+Legendre's formula therefore gives
+\[
+ v_p(a!)-v_p(\kappa!)
+ \geq\sum_\nu(|e_\nu|-1)v_p(\kappa_\nu!)\geq0.
+\]
+This proves integrality at every prime. If some $\kappa_\nu\geq p$ and
+$|e_\nu|\geq2$, the right-hand side is positive. Otherwise every
+$\kappa_\nu!$ is a $p$-adic unit, while some $a_i!$ is divisible by $p$.
+\end{proof}
+
+Consequently, if $f(0)=0$, then every $c_n(f)$ is an integral polynomial in the
+coefficients of $f$. In particular, reduction of $c_n(f)$ is meaningful even when
+$n\geq p$. It never means division by the zero element $n!$ in a residue field.
+
+\begin{lemma}[Finite-parameter specialization]\label{lem:specialize}
+Fix a degree bound, or any other finite polynomial parameter space defined over
+$\QQ$. Let $S$ be a $\QQ$-constructible subset, allowing auxiliary finite parameters.
+If a point of $S(\CC)$ satisfies $M_n(f)=0$ for all $n\geq N$, then such a point
+exists over $\Qbar$.
+\end{lemma}
+\begin{proof}
+The polynomials $M_n$ have integer coefficients. The ideal generated by the tail
+$\{M_n:n\geq N\}$ is finitely generated by noetherianity. Its intersection with
+$S$ is constructible over $\QQ$. A nonempty constructible set over $\QQ$ has a
+$\Qbar$-point: take a nonempty locally closed piece and a closed point after
+base change to the algebraic closure. Auxiliary parameters and nonvanishing
+conditions are retained in this construction.
+\end{proof}
+
+\begin{remark}
+One cannot preserve an arbitrarily prescribed transcendental polynomial as a
+fixed coefficient tuple. One can preserve support, rank, smoothness, specified
+polynomial identities, nonvanishing discriminants, and finite-jet coordinate
+conditions. This is the distinction needed for the later complex-coefficient
+statements. The nonzero counterexamples form a punctured constructible locus,
+not necessarily a closed subset of affine space.
+\end{remark}
+
+\begin{proposition}[Nonzero constant term; known FC case]\label{prop:constant}
+If $f(0)=c\neq0$, then $M_n(f)\neq0$ for infinitely many $n$, in every dimension.
+\end{proposition}
+\begin{proof}
+Let $R\subset\CC$ be the finitely generated $\ZZ$-algebra of coefficients.
+A maximal ideal of $R[1/c]$ has finite residue field of some characteristic $p$.
+For every $j\geq1$, Frobenius gives
+\[
+ f^{p^j}\equiv c^{p^j}+\sum_{a\neq0}c_a^{p^j}x^{p^ja}.
+\]
+Each nonconstant term has an exponent at least $p$, so its factorial image is
+zero in the residue field. Hence $M_{p^j}(f)\equiv c^{p^j}\neq0$.
+\end{proof}
+
+\begin{proposition}[Monomial times a unit; known case]\label{prop:monunit}
+If $f=x^a h$ with $h(0)\neq0$, then $M_n(f)\neq0$ for infinitely many $n$.
+\end{proposition}
+\begin{proof}
+Scale so that $h(0)=1$. For algebraic coefficients at a good prime $p$, expand
+$f^p$ by Frobenius before applying $\Lfac_m$. Divide the result by $(pa)!$.
+The term $(x^a)^p$ contributes $1$. Every other pure Frobenius term is
+$x^{pb}$ with $b\geq a$, $b\neq a$, and $(pb)!/(pa)!$ is an integer divisible
+by $p$. All mixed terms have a coefficient divisible by $p$ and an exponent
+coordinatewise at least $pa$, so their factorial ratios are integral. Thus
+$M_p(f)/(pa)!\equiv1$. This holds for arbitrarily large good $p$.
+Lemma~\ref{lem:specialize}, with the tail-vanishing equations, gives the complex
+case. This is the argument of \cite[Proposition 4.7]{EWZ}, recorded to prevent a
+false novelty claim.
+\end{proof}
+
+\begin{lemma}[Unweighted prime-power corner]\label{lem:ppcorner}
+Put $q=p^k$ and $V=m v_p((q-1)!)$. If $a_i\geq0$ and
+$|a|\geq m(q-1)$, then $v_p(a!)\geq V$, with equality only when
+$a=(q-1)\one$.
+\end{lemma}
+\begin{proof}
+For $1\leq j\leq k$ the sum of the remainders of the $a_i$ modulo $p^j$ is at
+most $m(p^j-1)$. Hence
+\[
+ \sum_i\lfloor a_i/p^j\rfloor\geq m(p^{k-j}-1).
+\]
+Their sum is $V$. If $a$ is not the corner, some $a_i\geq q$, so the inequality
+at $j=k$ is strict. Contributions from $j>k$ are nonnegative.
+\end{proof}
+
+If $f=f_d+f_{d+1}+\cdots$, $d>0$, and $n=m(q-1)/d$ is integral, this proves
+\begin{equation}\label{eq:ppcorner}
+ \frac{M_n(f)}{p^V}\equiv U_q^m
+ [x^{(q-1)\one}]f_d^n\pmod\pp,
+ \qquad U_q=\frac{(q-1)!}{p^{v_p((q-1)!)}}.
+\end{equation}
+Higher total-degree terms disappear. At $q=p$, Wilson's theorem gives
+$M_n(f)\equiv(-1)^m[x^{(p-1)\one}]f_d^n$.
+
+\begin{remark}[A false weighted prime-power extension]
+The valuation-isolation lemma cannot simply be weighted. For $p=5$, $q=25$,
+weights $(10,1,1)$, and $f=xyz+x^2$, the weighted initial form is $xyz$.
+In $f^{24}$, however, $v_5(48!)=10<12=3v_5(24!)$.
+The coordinate-functorial weighted theorem below is a \emph{prime-level}
+divided-factorial theorem, not this false prime-power assertion.
+\end{remark}
+
+\section{Linear support and the rational numerator}\label{sec:linear}
+Write
+\[
+ f=\ell+h,\qquad \ell=\sum_{i=1}^m\alpha_i x_i,\qquad
+ h=\sum_\nu b_\nu x^{e_\nu},\qquad |e_\nu|\geq2,
+\]
+and $C_f(T)=\sum_{n\geq0}c_n(f)T^n$. For $a=a(\kappa)=\sum\kappa_\nu e_\nu$,
+formal expansion in characteristic zero gives
+\begin{equation}\label{eq:linear-exact}
+ C_f(T)\prod_i(1-\alpha_iT)^p
+ =\sum_\kappa\frac{b^\kappa a!}{\kappa!}T^{|\kappa|}
+       \prod_i(1-\alpha_iT)^{p-1-a_i}.
+\end{equation}
+Indeed, $\Lfac_m(x^a e^{T\ell})=\prod_i a_i!/(1-\alpha_iT)^{a_i+1}$.
+By Lemma~\ref{lem:ratio}, the terms with any $a_i\geq p$ reduce to zero,
+including those whose displayed exponents are negative. The others give a finite
+polynomial $P_p(T)$. Thus
+\begin{equation}\label{eq:PQ}
+ C_f(T)\equiv\frac{P_p(T)}{Q_p(T)},\qquad
+ Q_p(T)=\prod_i(1-\alpha_i^pT^p).
+\end{equation}
+This equality is in the formal power-series ring, and its right side is rational.
+
+\begin{theorem}[At least $m-1$ active linear coefficients]\label{thm:linear}
+A nonzero polynomial whose linear part has at least $m-1$ nonzero coefficients
+has infinitely many nonzero factorial moments. The assertion includes arbitrary
+higher homogeneous terms.
+\end{theorem}
+\begin{proof}
+The constant-term case is already settled, so take $f(0)=0$. Work first over a
+number field and suppose that $C_f$ is a polynomial of degree $M$, which is
+exactly eventual moment vanishing.
+
+If all $m$ coefficients are nonzero, a term in $P_p$ has degree at most
+$m(p-1)+|\kappa|-|a|\leq m(p-1)$. This is less than $\deg Q_p=mp$,
+contradicting $P_p=Q_pC_f$.
+
+Suppose exactly $r=m-1$ coefficients are nonzero; call the missing coordinate
+$z$. Let $a_{\rm act}$ be the total exponent in the active coordinates. Each
+summand has degree at most
+\[
+ r(p-1)+|\kappa|-a_{\rm act}.
+\]
+If $f(0,\ldots,0,z)=0$, every nonlinear monomial uses an active coordinate,
+so $|\kappa|\leq a_{\rm act}$ and $\deg P_p\leq r(p-1)<rp$ (the
+nonzero-polynomial case here has $r>0$). This is again impossible.
+
+Otherwise write the restriction as $\gamma z^b+O(z^{b+1})$, with
+$\gamma\neq0$ and $b\geq2$. Choose arbitrarily large good primes
+$p\equiv1\pmod b$ and put $K=(p-1)/b$. The number of pure-$z$ factors is
+at most $K$, and all other factors contribute at most zero to
+$|\kappa|-a_{\rm act}$. The unique term attaining degree
+$r(p-1)+K$ consists of $K$ copies of $\gamma z^b$. To see uniqueness,
+these copies exhaust the $z$-budget; any additional degree-one-active monomial
+would also use $z$, and any monomial of active degree at least two lowers the
+claimed degree. Its leading coefficient is
+\[
+ \frac{(p-1)!}{K!}\gamma^K
+ \prod_{\alpha_i\neq0}(-\alpha_i)^{p-1},
+\]
+a unit. For $K>r+M$, this degree exceeds $rp+M$, contradicting
+$P_p=Q_pC_f$. When $m=1,r=0$, the same last argument proves the assertion
+for order at least two. Specialization by Lemma~\ref{lem:specialize} finishes.
+\end{proof}
+
+\section{The intrinsic truncated exponential and weighted initial forms}
+\label{sec:exp}
+Let $k$ be a field of characteristic $p$ and
+\[
+ A_{m,p}=k[x_1,\ldots,x_m]/(x_1^p,\ldots,x_m^p),\quad
+ \mfr=(x_1,\ldots,x_m),\quad S_m=(x_1\cdots x_m)^{p-1}.
+\]
+The Frobenius ideal is preserved by every formal substitution fixing the origin:
+the $p$th power of any series with zero constant term belongs to that ideal.
+
+\begin{theorem}[Truncated exponential]\label{thm:exp}
+For $f\in\mfr^2$ there is a unique $\Ecal_f(T)\in A_{m,p}[[T]]$ such that
+\begin{equation}\label{eq:exp-differential}
+ d_x\Ecal_f=T\Ecal_f\,d_xf,\qquad \Ecal_f|_{x=0}=1.
+\end{equation}
+It is a polynomial in $T$. It is functorial under formal substitutions fixing
+the origin, including noninvertible substitutions. Writing
+$\Ecal_f=\sum_n E_{f,n}T^n$, for any characteristic-zero lift with no linear or
+constant term,
+\begin{equation}\label{eq:exp-moment}
+ c_n(f)\equiv\Lfac_m(E_{\bar f,n})\pmod\pp.
+\end{equation}
+\end{theorem}
+\begin{proof}
+For a nonzero monomial $M=x^e$ of order at least two in $A_{m,p}$, put
+\[
+ B_M(T)=\sum_{j=0}^{J}\frac{T^jM^j}{j!},\qquad
+ J=\min_{e_i>0}\left\lfloor\frac{p-1}{e_i}\right\rfloor<p.
+\]
+The usual differential equation can fail only through $M^JdM$.
+For a nonzero component of this differential, all exponents of
+$x^{(J+1)e-\mathbf e_i}$ would have to be below $p$. Thus the first excluded
+exponent must occur only at $i$, with $(J+1)e_i=p$. Primality and $e_i<p$
+force $e_i=1,J=p-1$. Every other nonzero exponent would then also reach $p$.
+This would make $M=x_i$, contrary to its order. Hence the boundary term is zero.
+For $f=\sum b_e x^e$, the product $\prod_e B_{b_ex^e}(T)$ gives existence.
+
+All included $j!$ are units. A monomial surviving in the product has total
+$x$-degree at least twice its $T$-degree, so the degree in $T$ is at most
+$m(p-1)/2$. If $E_1,E_2$ are two solutions, their quotient is a unit with
+all $x$-derivatives zero. The common kernel of the partial derivatives on
+$A_{m,p}$ is $k$, since all variable exponents are less than $p$. The
+normalization makes the quotient $1$. The chain rule and uniqueness prove
+functoriality. Finally, expanding in monomial multiplicities and applying
+Lemma~\ref{lem:ratio} proves \eqref{eq:exp-moment}: precisely the terms killed
+by the factorial functional have been discarded.
+\end{proof}
+
+\begin{lemma}[Action on the socle]\label{lem:socle}
+If $\phi$ is a formal coordinate automorphism with linear part $B$, then
+\[
+ \phi^*S_m=(\det B)^{p-1}S_m.
+\]
+For a linear endomorphism the same identity holds, including singular $B$.
+\end{lemma}
+\begin{proof}
+Nonlinear terms have total degree larger than $m(p-1)$ and vanish. Diagonal
+matrices, permutations, and elementary shears give the formula directly and
+generate the invertible matrices. For arbitrary matrices it follows by a
+polynomial identity after extending to an infinite field, or by the vanishing
+of the top power on a proper linear subspace.
+\end{proof}
+
+\begin{theorem}[Weighted socle criterion]\label{thm:weighted}
+Suppose $f(0)=0$, $df(0)=0$, and, in formal coordinates $y$,
+\[
+ f(\phi(y))=q(y)+\text{terms of strictly greater weight},
+\]
+where all weights $w_i$ are positive rational numbers and $q$ has weighted
+degree $\delta>0$. For a good prime $p$, suppose
+\[
+ n\delta=(p-1)\sum_i w_i,
+ \qquad [T^n y^{(p-1)\one}]\Ecal_{\bar q}(T)=\lambda_p\neq0.
+\]
+Then $c_n(f)\not\equiv0\pmod\pp$. If this happens at arbitrarily large primes
+with $n\to\infty$, then $f$ has infinitely many nonzero factorial moments.
+For a $\QQ$-constructible finite-parameter family, the nonvanishing conclusion
+passes to complex coefficients if every algebraic member has such certificates
+at unbounded indices. The weighted-coordinate hypothesis itself is witnessed
+by a fixed finite jet.
+\end{theorem}
+\begin{proof}
+Every surviving monomial of $E_{f\circ\phi,n}$ has weight at least
+$n\delta$. The unique monomial of maximal weight in the truncated algebra is
+$S_m$, of weight $(p-1)\sum_iw_i$. Thus
+$E_{f\circ\phi,n}=\lambda_pS_m$, and all strictly higher-weight terms of the
+phase are irrelevant. By functoriality and Lemma~\ref{lem:socle},
+\begin{equation}\label{eq:weighted-value}
+ c_n(f)\equiv(-1)^m(\det D\phi(0))^{-(p-1)}\lambda_p.
+\end{equation}
+To justify good reduction uniformly, replace the formal map by a polynomial jet
+long enough to determine all phase monomials of weight at most $\delta$.
+This uses finitely many coefficients and keeps the same invertible linear part.
+For complex coefficients, append this jet and the nonzero coefficients as
+auxiliary parameters in Lemma~\ref{lem:specialize}; the low-weight identities
+are polynomial equations. The modular nonvanishing must then hold for every
+algebraic member of the chosen chart, as it does in the applications below.
+Specialization does not by itself preserve an arbitrary infinite pattern of
+modular nonvanishing.
+\end{proof}
+
+\begin{corollary}[Invertible exponent matrix]\label{cor:invertible}
+In Theorem~\ref{thm:weighted}, suppose
+$q=\sum_{j=1}^m b_j y^{e_j}$, with $b_j\neq0$, and the matrix $E$ with columns
+$e_j$ is invertible over $\QQ$. Suppose
+\[
+ \tau=E^{-1}\one\in[0,1]^m.
+\]
+Then $f$ has infinitely many nonzero factorial moments.
+\end{corollary}
+\begin{proof}
+Take large good primes $p\equiv1\pmod N$, where $N$ clears the denominators
+of $\tau$. The unique corner solution is $\kappa_j=(p-1)\tau_j$, each between
+$0$ and $p-1$. Put $n=\sum_j\kappa_j$. Weighted homogeneity gives the required
+weight equality, and
+\[
+ \lambda_p=\prod_j\frac{b_j^{\kappa_j}}{\kappa_j!}\neq0.
+\]
+The vector $\tau$ is not zero. Dirichlet's theorem supplies arbitrarily large
+such primes. The closed cube is intentional: the earlier strict inequalities
+$0<\tau_j<1$ were sufficient but unnecessary.
+\end{proof}
+
+For example, $x^a+y^b+z^c$ with $a,b,c\geq2$ qualifies, together with all
+\emph{strictly higher-weight} terms in the same finite formal-coordinate chart.
+This is not a statement about arbitrary total-degree perturbations of an
+arbitrarily weighted form. It covers non-ADE examples as well.
+
+\section{Quadratic, cubic, and weighted-singularity applications}
+\label{sec:applications}
+\begin{theorem}[Quadratic determinant formula in every dimension]\label{thm:quadratic}
+Let $f=x^{\mathsf T}Ax+O(|x|^3)$, with $A$ symmetric. For every odd good prime,
+put $k=(p-1)/2$ and $n=mk$. Then
+\begin{equation}\label{eq:detformula}
+ c_n(f)\equiv
+ \frac{(-1)^m(\det A)^k}{(k!)^m}\pmod\pp.
+\end{equation}
+The formula holds for singular $A$ as well. In particular, a nonsingular quadratic
+lowest form gives infinitely many nonzero factorial moments, with arbitrary tails.
+\end{theorem}
+\begin{proof}
+The total-degree wall shows that $E_{f,n}$ depends only on the quadratic part and
+lies in the socle. Over an algebraic closure of the residue field, diagonalize
+by congruence: $B^{\mathsf T}AB=D$. For nonsingular $D$, its socle coefficient is
+$\prod_i D_{ii}^k/(k!)^m$. Apply \eqref{eq:weighted-value} and
+$\det D=(\det B)^2\det A$. If the rank is $s<m$, the diagonal truncated
+exponential has $T$-degree at most $sk<mk$, so the coefficient is zero.
+Specialization gives the complex-coefficient nonvanishing conclusion.
+\end{proof}
+
+This proof avoids interpreting $f^n/n!$ by division in characteristic $p$ and
+avoids the earlier, less convenient divide-by-$p$ invariant-theoretic argument.
+For $m=3$ it gives exactly the ternary determinant formula discussed previously.
+
+\subsection{Cubic lowest forms}
+For a ternary cubic $F$ define
+\[
+ H_p(F)=[(xyz)^{p-1}]F^{p-1}.
+\]
+If $f=F+O(|x|^4)$, the ordinary corner congruence gives
+\begin{equation}\label{eq:cubiccorner}
+ M_{p-1}(f)\equiv-H_p(F)\pmod\pp.
+\end{equation}
+
+\begin{lemma}[The cubic Hasse coefficient]\label{lem:hasse}
+For a smooth plane cubic $C:F=0$ over $\FF_p$, put
+$a_p=p+1-\#C(\FF_p)$. Then $H_p(F)\equiv a_p\pmod p$.
+In particular, $H_p(F)\neq0$ at an ordinary prime.
+\end{lemma}
+\begin{proof}
+Let $N$ count zeros of $F$ in $\FF_p^3$. Then
+$N=1+(p-1)\#C(\FF_p)$. Modulo $p$,
+\[
+ N\equiv-\sum_{x,y,z\in\FF_p}F(x,y,z)^{p-1}.
+\]
+The sum of $t^j$ over $\FF_p$ is zero unless $j$ is a positive multiple of
+$p-1$, in which case it is $-1$; at $j=0$ the sum is also zero in the field.
+Total degree $3(p-1)$ therefore leaves only the central monomial. Its three
+power sums multiply to $-1$, so $N\equiv H_p(F)$. Hence
+$H_p(F)\equiv1-\#C(\FF_p)\equiv a_p$.
+This also identifies the coefficient with the usual genus-one Hasse invariant.
+For the application below it suffices to use the displayed congruence and the
+Hasse bound at the completely split primes constructed next.
+\end{proof}
+
+\begin{lemma}[Infinitely many ordinary primes]\label{lem:ordinary}
+An elliptic curve over a number field has ordinary reduction at infinitely many
+primes of distinct rational characteristics. Such primes can be chosen over
+rational primes splitting completely in a suitable finite Galois extension.
+\end{lemma}
+\begin{proof}
+Take a finite Galois extension $L/\QQ$ containing the coefficient field, the
+full $3$-torsion, and $\zeta_3$. At a sufficiently large rational prime splitting
+completely in $L$, the reduction is over $\FF_p$, its group has order divisible
+by $9$, and $p\equiv1\pmod3$. Thus its trace $a_p=p+1-\#E(\FF_p)$ is
+$2$ modulo $3$, so is not zero. If this reduction were supersingular, then
+$p\mid a_p$; the Hasse bound $|a_p|\leq2\sqrt p<p$ for $p>4$ would give
+$a_p=0$. This is impossible. There are infinitely many completely split primes
+by Chebotarev \cite[Theorem 8.31 and Corollary 8.32]{MilneANT}.
+The torsion, trace, and finite-field facts are standard elliptic-curve results;
+see \cite[Chapter IV]{MilneEC}. This argument works equally in the CM case
+and avoids a separate density-one theorem.
+\end{proof}
+
+\begin{theorem}[Smooth and nodal ternary cubic lowest forms]\label{thm:cubic}
+If the lowest homogeneous form of $f\in\CC[x,y,z]$ is a smooth or irreducible
+nodal ternary cubic, then $f$ has infinitely many nonzero factorial moments,
+regardless of all higher homogeneous layers. The same conclusion holds when the
+lowest cubic is linearly equivalent to $xyz$ or to $x(yz+x^2)$.
+\end{theorem}
+\begin{proof}
+For a smooth cubic over a number field, enlarge the field to choose a point and
+apply Lemmas~\ref{lem:hasse}--\ref{lem:ordinary} to the resulting elliptic curve.
+Equation~\eqref{eq:cubiccorner} gives nonvanishing at unbounded indices.
+
+For a nodal cubic, move its node to $[0:0:1]$. Its equation is
+$zQ_2(x,y)+Q_3(x,y)$, with $Q_2$ having two distinct linear factors. After
+linear changes, including adding a linear form in $x,y$ to $z$, it becomes
+$xyz+ax^3+by^3$. Its corner coefficient is $1$: the $z$-exponent forces all
+$p-1$ selected factors to be $xyz$. This argument also directly handles $xyz$
+and $x(yz+x^2)$. Socle covariance under a linear change preserves nonvanishing.
+All transformations involve only finitely many algebraic coefficients. Finally
+use Lemma~\ref{lem:specialize}; equivalence to each stated singular form is
+expressible with finitely many matrix parameters and nonvanishing conditions.
+\end{proof}
+
+\begin{remark}
+The cuspidal model $y^2z-x^3$ and the tangent conic--line model $x(xz+y^2)$
+have zero cubic corner coefficient at every odd prime. This does not make them
+counterexamples. Indeed the real models themselves have positive even moments.
+Nor does it justify applying their real positivity after arbitrary complex linear
+changes of the original factorial coordinates.
+\end{remark}
+
+\subsection{Weighted normal forms, not just ADE}
+The following corner multiplicities apply to the displayed three-variable forms.
+The two-variable examples are obtained by dropping the independent square and
+renaming variables where appropriate.
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+Type & Weighted initial form & $\tau$ in column order\\
+\midrule
+$A_k$ & $x^2+y^2+z^{k+1}$ & $(1/2,1/2,1/(k+1))$\\
+$D_k$ & $x^2+y^2z+z^{k-1}$ & $(1/2,1/2,1/(2(k-1)))$\\
+$E_6$ & $x^2+y^3+z^4$ & $(1/2,1/3,1/4)$\\
+$E_7$ & $x^2+y^3+yz^3$ & $(1/2,2/9,1/3)$\\
+$E_8$ & $x^2+y^3+z^5$ & $(1/2,1/3,1/5)$\\
+Beyond ADE & $x^a+y^b+z^c$ & $(1/a,1/b,1/c)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every entry is an application of Corollary~\ref{cor:invertible}, with strictly
+higher-weight terms permitted. For instance the $A_2$ index is $4(p-1)/3$,
+which exceeds $p$ for large $p$; its normalized moment is nevertheless a unit.
+
+\begin{corollary}[Rank-two quadratic and isolated critical point]\label{cor:A}
+If $f\in\CC[x,y,z]$ has quadratic part of rank two and an isolated critical
+point at the origin, it has infinitely many nonzero factorial moments.
+\end{corollary}
+\begin{proof}
+The formal splitting argument completes the two nondegenerate squares, giving
+$u^2+v^2+h(w)$ with $\ord h\geq3$. One can obtain this recursively by solving
+for the critical point in $(u,v)$ as a series in $w$, translating it, and
+eliminating each successive higher homogeneous term containing $u$ or $v$ using
+the invertible quadratic form. Isolation is equivalent to $h\not\equiv0$.
+If $h=aw^b$ times a unit, a formal $b$th-root change makes it $w^b$ after scaling.
+Only a finite jet is required for Theorem~\ref{thm:weighted}.
+\end{proof}
+
+\begin{proposition}[Useful binary transverse forms]\label{prop:binary}
+In two variables, a nonsingular quadratic lowest form, a squarefree homogeneous
+cubic lowest form, or a squarefree homogeneous quartic lowest form gives a nonzero
+socle coefficient at arbitrarily large primes, with arbitrary higher-degree tails.
+\end{proposition}
+\begin{proof}
+The quadratic case is Theorem~\ref{thm:quadratic}. A squarefree binary cubic is
+linearly equivalent over an algebraic extension to $uv(u-v)$. At
+$p\equiv1\pmod3$, let $j=(p-1)/3$ and $n=2j$. Its truncated-exponential socle
+coefficient is $(-1)^j/(j!)^2$, a unit. For a binary quartic $B$, put $b(u)=B(u,1)$ and $n=(p-1)/2$.
+After enlarging the number field choose a point on the smooth genus-one cover
+$s^2=B$, and use the completely split primes in Lemma~\ref{lem:ordinary}.
+Let $a_4$ be the coefficient of $u^4$ in $b$. The point count is
+\[
+ \#C(\FF_p)=p+1+\sum_{u\in\FF_p}\chi(b(u))+\chi(a_4),
+\]
+where $\chi(0)=0$; squarefreeness ensures $\deg b$ is three or four.
+Euler's criterion and the same power-sum calculation give
+$\sum_u b(u)^n\equiv-[u^{p-1}]b(u)^n-a_4^n$.
+Thus $[u^{p-1}v^{p-1}]B^n\equiv a_p$, which is nonzero at these primes.
+Here $n!$ is a unit. In each case the total-degree wall removes higher terms.
+\end{proof}
+
+\section{A joint obstruction from the actual coordinate faces}
+\label{sec:joint}
+Set $\Rsum=x+y+z$. We retain the original factorial coordinates throughout.
+A change of the phase without the associated face system is not allowed.
+
+\begin{lemma}[Exact face identity]\label{lem:face}
+For any polynomial $H$ in $m$ variables,
+\[
+ \Lfac_m(\partial_iH)=\Lfac_m(H)-\Lfac_{m-1}(H|_{x_i=0}).
+\]
+Consequently, with $\partial_v=\sum_i v_i\partial_i$ and $\sigma=\sum_i v_i$,
+\begin{equation}\label{eq:defect}
+ \sigma M_n(f)=\sum_i v_iM_n(f|_{x_i=0})
+             +n\Lfac_m((\partial_v f)f^{n-1}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Check the first identity on monomials: when the $i$th exponent is positive,
+$a_i(a_i-1)!=a_i!$; when it is zero the two terms on the right cancel.
+Apply it to $H=f^n$ and use the chain rule. Equivalently, this is integration
+by parts against $e^{-\Rsum}$ on the positive orthant; the algebraic proof also
+justifies arbitrary complex coefficients.
+\end{proof}
+
+\begin{theorem}[Codimension-one socle transfer]\label{thm:transfer}
+Let $U=a\cdot x$ and $V=b\cdot x$ be independent linear forms in three
+variables, put $v=a\times b$, and suppose
+\[
+ \sigma=v_1+v_2+v_3\neq0.
+\]
+Let $f(x)=h(U,V)$, where $h(0)=dh(0)=0$. Suppose that at a good odd prime
+\[
+ E_{h,n}=\lambda_p(uv)^{p-1}\quad\text{in }A_{2,p},\qquad\lambda_p\neq0.
+\]
+Then
+\begin{equation}\label{eq:transfer}
+ c_n(f)\equiv\lambda_p\sigma^{p-1}\neq0\pmod\pp.
+\end{equation}
+Thus any binary family with infinitely many such socle certificates transfers to
+this three-variable family. Complex coefficients are allowed for the finite-chart
+families considered above.
+\end{theorem}
+\begin{proof}
+We have $\partial_v f=0$. On the face $x_i=0$, the linear map from the two
+remaining coordinates to $(U,V)$ has determinant $(-1)^{i+1}v_i$. By
+Theorem~\ref{thm:exp} and Lemma~\ref{lem:socle}, its $n$th exponential
+coefficient is $\lambda_p v_i^{p-1}S_2$, including when $v_i=0$.
+Its divided factorial moment is therefore $\lambda_pv_i^{p-1}$.
+Divide \eqref{eq:defect} by $n!$; the derivative term is identically zero. This
+is an equality of integral coefficient expressions even if $n\geq p$. Reducing,
+\[
+ \sigma c_n(f)=\lambda_p\sum_i v_i^p=\lambda_p\sigma^p.
+\]
+Invert $\sigma$. The finite parameterizations $h,U,V$ allow specialization.
+\end{proof}
+
+\begin{corollary}[Rank-two quadratic lowest form with a common null direction]
+\label{cor:common-null}
+Let $f=f_2+f_3+\cdots\in\CC[x,y,z]$, with $f_2=x^{\mathsf T}Ax$ of rank
+two. Suppose a nonzero $v\in\ker A$ satisfies
+\[
+ v_1+v_2+v_3\neq0,\qquad \partial_v f_j=0\quad\text{for every }j.
+\]
+Then $f$ has infinitely many nonzero factorial moments. Over a number field,
+write $\operatorname{adj}(A)=\mu vv^{\mathsf T}$, with $\mu\neq0$. For every
+large odd good prime, $k=(p-1)/2$,
+\begin{equation}\label{eq:rank2formula}
+ c_{p-1}(f)\equiv
+ \frac{\mu^k(v_1+v_2+v_3)^{p-1}}{(k!)^2}\neq0.
+\end{equation}
+\end{corollary}
+\begin{proof}
+A polynomial killed by a nonzero constant derivation is a polynomial in two
+independent linear forms annihilating that direction. Apply
+Theorem~\ref{thm:transfer} and the binary quadratic formula. Alternatively,
+the determinant of the quadratic part on face $i$ is the principal cofactor
+$\mu v_i^2$. Substituting the binary determinant formula at index $p-1$
+into \eqref{eq:defect} gives \eqref{eq:rank2formula} directly.
+\end{proof}
+
+\begin{corollary}[Concurrent-line cubic lowest forms]\label{cor:concurrent}
+Suppose $f=h(U,V)$ as in Theorem~\ref{thm:transfer} and $h$ has a squarefree
+homogeneous binary cubic lowest form. Then $f$ has infinitely many nonzero
+factorial moments, even with arbitrary higher layers in $h$.
+\end{corollary}
+\begin{proof}
+Use Proposition~\ref{prop:binary} at $n=2(p-1)/3$, $p\equiv1\pmod3$.
+The same transfer applies to its quadratic and quartic cases, or to any other
+binary weighted socle certificate.
+\end{proof}
+
+This is a genuine joint compatibility result: the lowest form supplies the
+arithmetic certificate, while the \emph{entire} polynomial, including its leading
+form, must preserve the same direction. It is not a theorem using only the two
+endpoint forms while ignoring intermediate layers. The transversality condition
+is equivalently $\det(a,b,\one)\neq0$.
+
+\subsection{The homogeneous quadratic test: the tangent case}
+For homogeneous $F$ of degree $D$, direct radial integration gives
+\begin{equation}\label{eq:simplex}
+ \frac{M_n(F)}{(Dn+2)!}
+ =\int_{\Delta}F(u,v,1-u-v)^n\dd u\dd v,
+ \qquad\Delta=\{u,v\geq0:u+v\leq1\}.
+\end{equation}
+This is an identity of polynomials in the coefficients and needs no reality
+assumption on $F$.
+
+\begin{lemma}[A quadratic in one barycentric linear form]\label{lem:triangle}
+Let $L=a_1u+a_2v+a_3(1-u-v)$, with not all $a_i$ equal. Let $A\neq0$ and
+$\eta\in\CC$. The Cauchy transform
+\[
+ J(w)=\int_\Delta\frac{\dd u\dd v}{w-\eta-A L^2}
+\]
+has a nonrational analytic continuation. In particular the moments of
+$\eta+A L^2$ are not eventually zero.
+\end{lemma}
+\begin{proof}
+First suppose the $a_i$ are distinct and put
+$D_i=\prod_{j\neq i}(a_i-a_j)$. For every function $H$ analytic on a sufficiently
+large disk, the elementary divided-difference identity is
+\begin{equation}\label{eq:bspline}
+ \int_\Delta H(L)\dd u\dd v
+ =\sum_{i=1}^3\frac1{D_i}\int_0^{a_i}(a_i-t)H(t)\dd t.
+\end{equation}
+It follows by checking monomials: both sides for $H(t)=t^j$ equal
+$h_j(a_1,a_2,a_3)/((j+1)(j+2))$, where $h_j$ is the complete homogeneous
+symmetric polynomial. Use it for $H(t)=(w-\eta-A t^2)^{-1}$ near infinity.
+Put $s^2=(w-\eta)/A$. The integral with endpoint $a$ is
+\begin{equation}\label{eq:I}
+ I(a,w)=\frac{a}{2As}\log\frac{s+a}{s-a}
+       +\frac1{2A}\log\frac{s^2-a^2}{s^2}.
+\end{equation}
+The branches are initially fixed by the integral; the expression is even in $a$.
+Choose any nonzero $a_i=a$, and continue near
+$\lambda=\eta+Aa^2$, taking the local root with $s(\lambda)=a$.
+The coefficient of $\log(w-\lambda)$ in $J$ is
+\begin{equation}\label{eq:logcoef}
+ \frac{B_a}{2A}\left(1-\frac a{s(w)}\right),\qquad
+ B_a=\sum_{a_i^2=a^2}\frac1{D_i}.
+\end{equation}
+If the group has one member, $B_a\neq0$. If it has two, the three distinct
+knots are $a,-a,b$, and direct calculation gives
+$B_a=1/(a^2-b^2)\neq0$. The germ \eqref{eq:logcoef} has a simple zero,
+not an identical zero. Thus a nonzero logarithmic monodromy survives, even
+when $\lambda=0$. A rational function cannot have this monodromy.
+
+Now suppose two knots equal $a$ and the other is $b\neq a$. The transform is
+\[
+ J(w)=\frac1{(b-a)^2}\int_a^b\frac{b-t}{w-\eta-A t^2}\dd t.
+\]
+If $a\neq0$, the nonzero endpoint weight $b-a$ gives a logarithmic coefficient
+nonzero at $w=\eta+Aa^2$. If $b=-a$ the other endpoint has the same value,
+but its weight vanishes there, so cannot cancel this coefficient.
+If $a=0$, use \eqref{eq:I} with endpoint $b$: as $s\to0$, its first term
+has a nonzero multiple of $s^{-1}$, since any limiting branch of
+$\log((s+b)/(s-b))$ is an odd multiple of $\pi i$. The second term has at
+most a logarithm and cannot cancel that half-integral singularity.
+Finally, eventual moment vanishing would make the Laurent expansion of $J$
+at infinity finite, hence $J$ rational, a contradiction.
+\end{proof}
+
+\begin{lemma}[Powers of a linear form; known case]\label{lem:linear-power}
+For $\ell\neq0$ linear and every integer $d\geq1$, the sequence
+$M_n(\ell^d)$ is nonzero infinitely often.
+\end{lemma}
+\begin{proof}
+The series $C_\ell(T)=\prod_{\alpha_i\neq0}(1-\alpha_iT)^{-1}$ is strictly
+proper rational. Averaging $C_\ell(\zeta T)$ over the $d$th roots of unity
+keeps exactly the coefficients with index divisible by $d$. If these
+coefficients were eventually zero, the average would be a polynomial. Every
+summand tends to zero at infinity, whereas the average has constant coefficient
+$1$. This is impossible. The FC consequence was already proved in
+\cite[Proposition 4.11]{EWZ}.
+\end{proof}
+
+\begin{theorem}[All homogeneous ternary quadratics]\label{thm:allquad}
+Every nonzero homogeneous quadratic $Q\in\CC[x,y,z]$ has infinitely many
+nonzero factorial moments.
+\end{theorem}
+\begin{proof}
+Rank three is Theorem~\ref{thm:quadratic}; rank one is
+Lemma~\ref{lem:linear-power}. In rank two choose $v\in\ker A\setminus\{0\}$.
+If $v_1+v_2+v_3\neq0$, use Corollary~\ref{cor:common-null}.
+
+Otherwise $\Rsum=x+y+z$ annihilates $v$, and $Q$ is a binary homogeneous
+quadratic in $\Rsum$ and a linear form $L$ independent of $\Rsum$. If the
+coefficient of $L^2$ is nonzero, complete the square to write
+$Q=A(L+c\Rsum)^2+\eta\Rsum^2$. Restricting to $\Rsum=1$ gives
+Lemma~\ref{lem:triangle}, and \eqref{eq:simplex} proves the claim.
+If that coefficient is zero, $Q=\Rsum\ell$ with $\ell\neq0$ linear.
+For every homogeneous $H$ of degree $d$,
+\begin{equation}\label{eq:radial-lift}
+ \Lfac_m(\Rsum^jH)=\frac{(d+j+m-1)!}{(d+m-1)!}\Lfac_m(H).
+\end{equation}
+This follows from the same radial integration, or by a multinomial identity.
+Apply it to $H=\ell^n$, $j=n$, and use Lemma~\ref{lem:linear-power}.
+\end{proof}
+
+\begin{corollary}[Homogeneous radial lifts of quadratics]\label{cor:radial}
+For every $D\geq2$ and nonzero homogeneous ternary quadratic $Q$, the form
+$\Rsum^{D-2}Q$ has infinitely many nonzero factorial moments.
+\end{corollary}
+\begin{proof}
+Apply \eqref{eq:radial-lift} to $Q^n$ and $j=(D-2)n$.
+\end{proof}
+
+\section{What the joint test proves, and what it does not}\label{sec:limits}
+\subsection{A concrete remaining defect, not a second corner at the top}
+Suppose the quadratic part of $f$ has rank two, with null vector $v$ and
+$\sigma=\sum_i v_i\neq0$. Put
+$\operatorname{adj}(A)=\mu vv^{\mathsf T}$. If all factorial moments of $f$
+vanish, the same face calculation, without assuming $\partial_vf=0$, gives
+for every sufficiently large odd good prime
+\begin{equation}\label{eq:forced-defect}
+ \frac{\Lfac_3((\partial_vf)f^{p-2})}{(p-2)!}
+ \equiv-\frac{\mu^{(p-1)/2}\sigma^p}{(((p-1)/2)!)^2}\neq0\pmod\pp.
+\end{equation}
+This is a precise higher-layer compatibility requirement. It follows from
+\eqref{eq:defect} at $n=p-1$, not from differentiating a counterexample with
+respect to arbitrary coefficients. In particular the derivative insertion is
+\emph{not} zero merely because the original scalar moments vanish.
+
+The common-null-direction theorem is the case in which the left side is
+identically zero, yielding a contradiction. In general $\partial_v f$ depends
+on the higher layers. Its minimum total degree does not push every contribution
+outside the three-variable Frobenius box. A general contradiction has not been
+proved. This is the next concrete joint obstruction to investigate.
+
+Wilson's coefficient formula
+\[
+ \Lfac_m(G)\equiv(-1)^m[x^{(p-1)\one}]
+ G\prod_i\left(\sum_{j=0}^{p-1}\frac{(-x_i)^j}{j!}\right)
+\]
+explains why there is no automatic reversed argument isolating the highest
+homogeneous form: complementary exponents have reciprocal-factorial weights,
+which are units. This rules out the naive reversal, not every conceivable
+arithmetic technique involving the leading form.
+
+\subsection{Powers and the absence of a root descent}\label{sec:powers}
+If $f$ is a counterexample then $f^r$ is one for every $r\geq1$. More precisely,
+for $f(0)=0$,
+\begin{equation}\label{eq:powers}
+ c_n(f^r)=\frac{(rn)!}{n!}\,c_{rn}(f).
+\end{equation}
+The multiplier is an integer. Thus a nonzero reduction of $c_n(f^r)$ supplies
+no moment obstruction not already present in the full divided-moment sequence
+of $f$ at index $rn$; if the multiplier is divisible by $p$, the powered test
+is weaker. This statement concerns the specified divided-factorial tests, not
+all possible differently normalized valuation arguments.
+
+Conversely, from $f=g^r$ and $M_n(f)=0$ one obtains only
+$M_{rn}(g)=0$. There is no proved implication that every moment of $g$ vanishes.
+Consequently neither minimal degree nor the powers observation permits us to
+assume a counterexample is not a proper power. All exclusion theorems above
+remain stated for arbitrary polynomials.
+
+\subsection{The precise surviving homogeneous test families}
+The quadratic test is complete by Theorem~\ref{thm:allquad}. The ternary cubic
+situation is not. Smooth, nodal, triangle, and transverse line--conic lowest forms
+are handled in Theorem~\ref{thm:cubic}. Concurrent squarefree cubic cones are
+handled by Corollary~\ref{cor:concurrent} when their null direction is transverse
+to $\Rsum$. Powers of a single linear form are known. The present joint argument
+does not complete the arbitrary complex-coordinate cuspidal, tangent conic--line,
+repeated-line, or tangent-null concurrent-line families.
+
+The next structured questions are whether a suitable analogue of
+Lemma~\ref{lem:triangle} handles the tangent-null cubic cones, and whether the
+forced defect \eqref{eq:forced-defect} can be combined with the global moment
+equations for genuinely nonhomogeneous nonisolated germs. Neither question is
+settled by the present draft. ``Nonisolated'' or ``has moduli'' is not by itself
+an exact description of the surviving locus: many members of both categories
+already have a usable weighted socle certificate.
+
+\subsection{Relation to the pre-existing geometric program}
+The supplied merged FC(3) context records compact observability, actual-puncture,
+retained-holomorphic-history, and descent-termination gaps. They remain untouched
+as general statements. The exact identity \eqref{eq:defect} uses actual coordinate
+faces and no added moving boundaries. Its successful applications do not assert
+that arbitrary silent factors descend, that all nonflat cases are solved, or that
+only a flat period problem remains. Likewise this draft does not invoke the
+unaudited all-cubic triangle-period claim in that context.
+
+\appendix
+\section{Preserved but suspended: smooth squares in FC(2)}\label{app:squares}
+\status{Suspended investigation; not a premise in the main text}
+This appendix preserves the useful identities and the unresolved correspondence.
+It does not continue the jet hierarchy or claim a general arithmetic proof for
+smooth squares.
+
+\subsection{Parity and degree obstructions that are proved}
+Let $g(0)=0$, and write $C_g=P_p/Q_p$ as in \eqref{eq:PQ}. If
+$M_{2n}(g)=0$ for every $n\geq1$, then for odd $p$
+\begin{equation}\label{eq:parity}
+ P_p(T)Q_p(-T)+P_p(-T)Q_p(T)=2Q_p(T)Q_p(-T).
+\end{equation}
+If $r$ linear coefficients are nonzero and $\deg P_p<rp=\deg Q_p$, the
+left side has degree below $2rp$, whereas the right side has that degree.
+Thus smooth squares are excluded whenever every variable appears in the linear
+part, or whenever $g$ vanishes on the complementary coordinate subspace.
+More generally, the same degree conclusion excludes $g^s$ for every fixed
+$s\geq2$: average $C_g(\zeta T)$ over $s$th roots of unity, in characteristic
+$p\nmid s$, and use properness at infinity. Coprimeness of these denominators is
+unnecessary for this degree argument.
+
+In two variables, suppose $g=\alpha x+O(|x,y|^2)$ with $\alpha\neq0$.
+Then $Q_p=1-\alpha^pT^p$, which is coprime to $Q_p(-T)$ at odd primes.
+Reducing \eqref{eq:parity} modulo $Q_p$ gives
+\begin{equation}\label{eq:pole}
+ Q_p\mid P_p,\qquad C_g\equiv H_p\in k[T],\qquad H_p(T)+H_p(-T)=2.
+\end{equation}
+If $g(0,y)=\gamma y^b+O(y^{b+1})$, $b\geq2$, then
+\[
+ \deg P_p\leq p-1+\left\lfloor\frac{p-1}{b}\right\rfloor,\qquad
+ \deg H_p\leq\left\lfloor\frac{p-1}{b}\right\rfloor-1.
+\]
+In particular $c_n(g)\equiv0$ in the whole range
+$\lfloor(p-1)/b\rfloor\leq n\leq p-1$, not only at the even indices.
+If $g(0,y)=0$ identically, the numerator has degree below $p$ and
+\eqref{eq:pole} is immediately impossible.
+
+For even $b$, choose primes $p\equiv b+1\pmod{2b}$. Then
+$K=(p-1)/b$ is odd. The unique top term of $P_p$ has nonzero coefficient and
+odd degree $p-1+K>p$ for large $p$. Writing the parity identity as
+\[
+ P_{p,\mathrm{even}}+\alpha^pT^pP_{p,\mathrm{odd}}
+       =1-\alpha^{2p}T^{2p}
+\]
+produces a nonzero term above degree $2p$, a contradiction.
+
+\subsection{The first odd-transverse-order condition}
+For odd $b\geq3$, write
+\[
+ g(0,y)=\gamma y^b(1+w_1y+O(y^2)),\quad
+ g_x(0,y)=\alpha+u_1y+O(y^2).
+\]
+For $p\equiv2\pmod b$, put $K=(p-2)/b$. The top degree is
+$L=p-1+K$, and direct coefficient extraction gives
+\begin{equation}\label{eq:firstodd}
+ [T^L]P_p=\frac{\alpha^{p-1}\gamma^K}{K!}
+ \left(1+\frac{2w_1}{b}+\frac{u_1}{\alpha}\right)\pmod\pp.
+\end{equation}
+Here $(p-2)!=1$ modulo $p$. The only contributions come from $K$ copies of
+$y^b$, replacement of one by $y^{b+1}$, and addition of one $xy$ factor.
+They respectively give the factors $1$, $-Kw_1=2w_1/b$, and $u_1/\alpha$.
+Since $K$ and $L$ are odd, parity forces this coefficient to vanish. Infinitely
+many primes in this residue class, followed by specialization, give the necessary
+characteristic-zero condition
+\[
+ 1+\frac{2w_1}{b}+\frac{u_1}{\alpha}=0.
+\]
+It is a restriction, not a contradiction. Further coefficients introduce further
+jets.
+
+\subsection{The formal fibre-period identity that is proved}
+Use coordinates
+\[
+ t=g(x,y)-g(0,y),\qquad v=y\,w(y)^{1/b},\qquad g=t+\gamma v^b,
+\]
+where $w(0)=1$, and write
+$e^{-x-y}\dd x\dd y=R(t,v)\dd t\dd v$ with
+$R=\sum_{k,l}R_{k,l}t^kv^l$. Define
+\[
+ J(\tau)=\int_0^{(\tau/\gamma)^{1/b}}
+ R(\tau-\gamma v^b,v)\dd v
+\]
+as a formal ramified integral. For $0\leq r<b$, put
+\begin{equation}\label{eq:anr}
+ a_{n,r}=\sum_{s=0}^n\frac{(n-s)!}{(\gamma b)^s}
+ \prod_{j=0}^{s-1}(r+1+bj)\,R_{n-s,r+bs}.
+\end{equation}
+Termwise beta integration proves
+\begin{equation}\label{eq:Jseries}
+ J(\tau)=\sum_{r=0}^{b-1}\sum_{n\geq0}
+ \frac{\Gamma((r+1)/b)}
+ {b\gamma^{(r+1)/b}\Gamma(n+1+(r+1)/b)}
+ a_{n,r}\tau^{n+(r+1)/b}.
+\end{equation}
+Indeed, substitute $v=(\tau/\gamma)^{1/b}z$ in each monomial, then $u=z^b$.
+The beta factor is $\Gamma(k+1)\Gamma((l+1)/b)/\Gamma(k+1+(l+1)/b)$.
+Regroup $l=r+bs$ and $n=k+s$ to obtain \eqref{eq:Jseries}.
+
+\subsection{The modular all-orders correspondence remains an outline here}
+\status{Proof outline retained; not promoted to a proved theorem}
+For fixed $n$ and large $p\equiv r+1\pmod b$, let $K=(p-1-r)/b$.
+The proposed correspondence is
+\begin{equation}\label{eq:outline}
+ [T^{p+K-1-n}]P_p\equiv
+ (-1)^{n+1}\frac{\alpha^p\gamma^K}{K!}\,a_{n,r}\pmod\pp.
+\end{equation}
+The Frobenius factor is $\alpha^p$, not $\alpha$; tests with rational
+coefficients cannot distinguish them. The recorded proof plan separates the
+pure-$y$ factors, expands the formal $x$-Laplace transform at infinity, changes
+to $v$, and uses Euclidean division $P_p=Q_pH+N$, $\deg N<p$.
+The unresolved write-up obligation is a uniform finite-coefficient justification
+for exchanging the auxiliary nonlinear expansion, the expansion at infinity,
+and reduction. No such unproved exchange is used elsewhere in this draft.
+
+Conditional on \eqref{eq:outline}, even-moment vanishing forces
+$a_{n,r}=0$ when $n+r$ is odd and $\gcd(r+1,b)=1$. Put $F(\theta)=J(\theta^b)$.
+The correct conclusion is
+\[
+ \Pi_{\mathrm{prim}}\bigl(F(\theta)+F(-\theta)\bigr)=0,
+\]
+where the projection retains powers whose exponents modulo $b$ are coprime to
+$b$. If $b$ is an odd prime, this says
+$F(\theta)+F(-\theta)\in\CC[[\theta^{2b}]]$, \emph{not} that $F$ is odd.
+The residue $r=b-1$ is inaccessible because it would require unbounded primes
+dividing $b$. For example $b=3$, $\gamma=1$, and $R=1+\lambda tv^2$ give
+$F(\theta)=\theta+\lambda\theta^6/6$, which satisfies the primitive restriction
+without being odd. This is a formal density, not an asserted polynomial-phase
+counterexample.
+
+\subsection{Why this appendix is parked}
+Exact evenness of the density is stronger than the primitive-period restriction;
+neither has been derived from the other. For polynomial $g$, exact evenness is
+in fact impossible. The inverse coordinate functions $x(t,v),y(v)$ and their
+Jacobian $A(t,v)$ are algebraic, and $R=Ae^{-x-y}$. If $R(t,v)=R(-t,-v)$,
+then $e^{S(t,v)-S(-t,-v)}=A(t,v)/A(-t,-v)$ with $S=x+y$. But
+$S(t,v)=t/\alpha+v+O((t,v)^2)$, so the algebraic exponent is nonconstant.
+An exponential of a nonconstant algebraic function cannot be algebraic: restrict
+to a suitable algebraic curve and use its pole on a smooth projective
+compactification, where the exponential has an essential singularity. This
+contradiction concerns exact evenness only, not the weaker primitive-period
+condition. Symmetric formal densities show that a
+formal jet hierarchy alone need not be inconsistent. Polynomiality is an
+additional global restriction. One-dimensional polynomial-line EIT cannot be
+silently applied to periods on arbitrary nonlinear fibres with moving endpoints.
+
+A single low modular coefficient also needs caution. For $g=x(1-y)$,
+\[
+ M_{p-1}(g)\equiv-\sum_{j=0}^{p-1}j!\pmod p.
+\]
+This is a left-factorial sum; no universal nondivisibility assertion about it is
+needed. In characteristic zero
+$M_n(g)=(-1)^n n!D_n$, where $D_n$ is the derangement number, so its even
+moments are already nonzero. The example warns against a single-index strategy,
+not against every aggregate modular argument. Further smooth-square research
+is suspended in favor of the joint FC(3) targets in \S\ref{sec:limits}.
+
+\section{Audit record and reproducibility}\label{app:audit}
+\subsection{Corrections incorporated}
+\begin{enumerate}
+\item Known constant-term and monomial-times-unit results are credited to
+\cite{EWZ}; the same source already treats powers of linear forms and diagonal
+forms of equal degree.
+\item The factorial-ratio divisibility proof is replaced by a direct Legendre
+inequality. Numerical evidence is not its justification.
+\item The truncated exponential is defined by its differential equation and a
+monomial-product construction, not by illegal division by $n!$ in characteristic
+$p$. Its boundary term is checked explicitly.
+\item Coordinate invariance is restricted to the actual truncated object and
+socle certificate. The factorial functional and simplex are not declared invariant.
+\item The quadratic determinant formula is proved for all ranks and all dimensions
+by the same construction. Higher tails are removed by an explicit degree wall.
+\item The required ordinary-prime existence is proved from completely split
+$3$-torsion primes and Chebotarev, covering CM and non-CM curves uniformly.
+\item The weighted prime-power valuation extension is rejected with an exact
+countercheck. Positive weights in the main theorem have a strictly higher-weight
+tail hypothesis and a finite-jet witness.
+\item Proper powers are not removed from the counterexample search without a
+separate root-descent theorem. The precise redundant moment test is
+\eqref{eq:powers}.
+\item The new boundary transfer keeps all actual coordinate faces and displays
+the insertion defect when the common-direction hypothesis is dropped.
+\item The suspended smooth-square correspondence retains $\alpha^p$ and only the
+primitive-character consequence. Its all-orders assertion is not a premise.
+\end{enumerate}
+
+\subsection{Exact checks performed}
+The accompanying script \texttt{checks/audit\_checks.py} uses integer polynomial
+arithmetic and SymPy, with fixed seed $20261008$. It passed $1896$ assertions.
+These include $705$ factorial-ratio divisibility checks, $604$ prime-power corner
+checks, $76$ comparisons of truncated-exponential coefficients with exact
+characteristic-zero factorial sums, and $25$ determinant-formula checks in
+dimensions two through four. It also checks nonlinear functoriality, six weighted
+normal forms (including indices at least $p$), exact boundary identities, the
+common-null quadratic and concurrent-cubic transfers, and distinct/repeated-knot
+triangle moment formulas. Forty direct finite-field point-count comparisons
+check the cubic and quartic Hasse-coefficient congruences. The JSON report supplies the complete counts.
+
+These are regression tests of the stated formulas, not a proof for all inputs.
+The mathematical proof is the text above. No external independent reviewer or
+proof assistant has certified the draft. In particular the numerical checks do
+not independently certify the all-orders assertion in the suspended appendix.
+
+\subsection{Provenance and continuation boundary}
+The input was the discussion through 8 October 2026 and the supplied
+\path{fc3_context_merged_2026-10-08.md}. The input file is preserved
+unchanged; its SHA-256 hash is in the accompanying audit memorandum. The merged
+context's labels describe prior manuscripts and are not upgraded here by citation.
+The arithmetic main text and the homogeneous quadratic argument were reconstructed
+for this draft. The next general target is the nonzero forced insertion
+\eqref{eq:forced-defect}; merely observing that its order is high is insufficient.
+
+\begin{thebibliography}{99}
+\bibitem{EWZ}
+A. van den Essen, D. Wright, and W. Zhao,
+\emph{On the Image Conjecture}, arXiv:1008.3962 (2010), especially \S4.
+\url{https://arxiv.org/abs/1008.3962}.
+
+\bibitem{EE}
+E. Edo and A. van den Essen,
+\emph{The Strong Factorial Conjecture},
+J. Algebra \textbf{397} (2014), 443--456; arXiv:1304.3956v2.
+\url{https://arxiv.org/abs/1304.3956}.
+
+\bibitem{Rocks}
+B. Rocks,
+\emph{On the incompatibility of diophantine equations arising from the Strong
+Factorial Conjecture}, J. Algebra \textbf{478} (2017), 341--352.
+\url{https://doi.org/10.1016/j.jalgebra.2017.01.039}.
+
+\bibitem{LS}
+D. Liu and X. Sun,
+\emph{The factorial conjecture and images of locally nilpotent derivations},
+Bull. Aust. Math. Soc. \textbf{101} (2020), 71--79.
+\url{https://doi.org/10.1017/S0004972719000546}.
+
+\bibitem{MilneANT}
+J. S. Milne, \emph{Algebraic Number Theory}, version 3.08 (2020),
+Theorem 8.31 and Corollary 8.32.
+\url{https://www.jmilne.org/math/CourseNotes/ANT.pdf}.
+
+\bibitem{MilneEC}
+J. S. Milne, \emph{Elliptic Curves}, author-hosted text, especially Chapter IV
+on elliptic curves over finite fields and torsion.
+\url{https://www.jmilne.org/math/Books/ectext6.pdf}.
+
+\end{thebibliography}
+\end{document}
