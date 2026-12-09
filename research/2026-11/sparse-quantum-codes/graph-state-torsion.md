@@ -459,8 +459,8 @@ This is not merely an analogy with Green’s argument. It has the same three sep
 
 $$
 \begin{array}{c}
-\text{independent nonvanishing / rank certificate},\$$2mm]
-\text{archimedean size bound from }Z,\$$2mm]
+\text{independent nonvanishing / rank certificate},\\[2mm]
+\text{archimedean size bound from }Z,\\[2mm]
 \text{many layers of modular degeneracy}.
 \end{array}
 $$

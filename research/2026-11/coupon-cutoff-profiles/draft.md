@@ -211,9 +211,9 @@ $$
 \boxed{
 K(\alpha)=
 \begin{cases}
-0,&\alpha=0,\$$2pt]
+0,&\alpha=0,\\[2pt]
 \displaystyle\frac1{\alpha(r_\alpha-1)^2},
-&0<\alpha<\infty,\$$6pt]
+&0<\alpha<\infty,\\[6pt]
 \frac12,&\alpha=\infty,
 \end{cases}
 }
