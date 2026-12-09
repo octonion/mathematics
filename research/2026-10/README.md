@@ -42,3 +42,5 @@ Recovered research sources and associated verification programs. Each entry link
 - [Factorial moments on a three-monomial support and an elliptic differential](factorial-support-and-elliptic-form/).
 
 - [Laguerre, Dirichlet and odd-zeta determinants](zeta-and-euler-determinants/), including the corrected fifth-derivative tail.
+
+- [FC(3) trace submotives and collapsed monodromy packets](three-variable-factorial/trace-and-packets/).
